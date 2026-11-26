@@ -64,3 +64,11 @@ Unity Play Mode checks:
 - Full project Unity compilation includes the PlayerInfo bridge. MultiModePlayer now persists movement-noise and target components; its replicated transport mode selects wheelchair versus scooter at runtime. Multi-client Fusion authority/transport was not exercised in this local AI fixture.
 
 Repeat the noise scenario with executeMethod `Asylum.Enemies.Editor.EnemyNoisePlayVerification.Run` and no `-quit` flag. Repeat the generic/Freddy regression with `Asylum.Enemies.Editor.EnemyNoisePlayVerification.RunRegression`. Both require the project to be closed in other Editor instances and exit Unity automatically on completion/failure.
+
+## Rock trap room death/respawn — 2026-11-26
+
+Unity batch Play Mode: `outputs/RockRoom/play.log` recorded `ROCK_ROOM_VERIFY_PASS`.
+
+Verified a real timeout/update-driven fall against two AI monsters in room 2 plus an excluded monster in room 3. Both room victims received exactly one death and one respawn callback, returned directly to spawn, and a running Attack action was cancelled. Landing and cooldown remained intact. A second armed trap exercised the collision-entry handler (delivered directly by the test fixture) and duplicate-entry exclusion. Unassigned room 0 performed no room kills. The generic navigation fixture also passed its 111 checks.
+
+The NetworkRockFall authority branch is connected to the same tested room effect; multi-peer Fusion replication was not simulated by this local fixture.

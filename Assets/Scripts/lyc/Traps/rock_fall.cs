@@ -63,8 +63,15 @@ public class rock_fall : MonoBehaviour
             other.transform.IsChildOf(ropeGrab.rock_rope.transform) ||
             other.transform.IsChildOf(ropeGrab.This_rope.transform)) return;
 
-        armed = false;
-        falling = true;
+        BeginFall();
+    }
+
+    private void BeginFall()
+    {
+        if(falling) return;
+        armed=false; falling=true;
+        var room=GetComponentInParent<RockTrapRoom>();
+        if(room!=null) room.TriggerRoomDeaths();
     }
 
     public bool Falling()
@@ -78,8 +85,7 @@ public class rock_fall : MonoBehaviour
     {
         if (armed && Time.time >= deadline)
         {
-            armed = false;
-            falling = true;
+            BeginFall();
         }
 
         if (falling && !Falling())

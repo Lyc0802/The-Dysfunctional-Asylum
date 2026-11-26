@@ -7,7 +7,7 @@ namespace Asylum.Enemies
 {
     public enum EnemyAction { Waiting, Patrol, Chase, LastSeen, ReturnToPoint, Vent, ReturnToSpawn, Departed, Custom, NoiseChase, LastHeard, Searching }
 
-    [RequireComponent(typeof(NavMeshAgent))]
+    [RequireComponent(typeof(NavMeshAgent),typeof(EnemyDeathRespawn))]
     public class EnemyPatrolBrain : MonoBehaviour
     {
         public EnemyPatrolPoint[] points;
@@ -74,6 +74,21 @@ namespace Asylum.Enemies
         private float searchStarted;
         private Quaternion searchFacing;
         private bool searchTurning, savedUpdateRotation;
+        public bool CanRespawn => isActiveAndEnabled && agent!=null && path!=null && spawnPoint!=null && action!=EnemyAction.Departed;
+
+        public bool RespawnAfterDeath()
+        {
+            if(!CanRespawn) return false;
+            // Death supersedes an Attack/custom action and its return continuation.
+            if(activeAction!=null) EndAction(true,false);
+            if(!isActiveAndEnabled) return false;
+            pendingActionResume=false; returnAfterAction=false;
+            ventEntry=null; ventIndex=0;
+            if(!agent.enabled) agent.enabled=true;
+            LastSeenPosition=default; LastHeardPosition=default;
+            ReturnToSpawn();
+            return enabled && agent.isOnNavMesh;
+        }
 
         public bool TryStartAction(string id)
         {

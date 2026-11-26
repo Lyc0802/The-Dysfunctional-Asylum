@@ -137,3 +137,15 @@ EnemyPatrolBrain 的可調參數：
 搜索結束或被感知打斷時，會恢復 NavMeshAgent 的旋轉控制。通風管期間不更新聲音記憶，也不觸發搜尋或聲源追擊。
 
 導航實作參照專案套件文件 `Documentation~/NavMoveToDestination.md`；新增狀態附加於原本 enum 末尾，保留既有場景序號。
+
+## Rock_trap 房間擊殺與重生
+
+Rock_trap 根物件新增 RockTrapRoom：設定 Room Id 為陷阱所屬房間（1～10）。0 代表未設定，不執行房間傷害。Test_traps 場景的本機陷阱與 `Assets/Prefabs/Network/Traps/Rock_trap - Network.prefab` 都已加入；請依正式關卡配置填寫實際編號。
+
+Collider 提前觸發與倒數到期自動落石，都在開始落石時呼叫同一個房間死亡流程。時間到自動觸發原本就存在，保留原有計時、落下與落地後冷卻規則。Network 版僅由 State Authority 呼叫房間效果，避免各連線端重複執行。
+
+每次啟動會先按實際房間範圍拍下當下受影響的所有啟用中 EnemyPatrolBrain；不依賴可能尚未更新的 CurrentRoom、巡邏目標或 Collider 數量。通風管中的怪物與已離場／停用的怪物不在房間受擊名單內。
+
+EnemyDeathRespawn 提供 onDeath／onRespawn 事件。現在的實際流程為發出死亡事件 → 取消 Attack／自訂 action、清除視覺與聲音記憶 → 立即傳送出生點、重設房間與朝向、恢復出生點等待 → 發出重生事件。未加入死亡動畫延遲；可將特效掛到事件，請勿在事件中 Destroy 怪物根物件。此流程處理 AI 怪物，不會將玩家目標的 alive 欄位改成死亡。
+
+房間擊殺僅在每次開始落石時執行一次；重生在同房間也不會因同一次下落反覆死亡。重新拉繩並再次觸發則是另一次陷阱啟動。

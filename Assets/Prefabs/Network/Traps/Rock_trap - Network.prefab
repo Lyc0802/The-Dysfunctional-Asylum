@@ -596,6 +596,7 @@ GameObject:
   m_Component:
   - component: {fileID: 9149454871271747125}
   - component: {fileID: 5039234426936383813}
+  - component: {fileID: 8948044269760457367}
   m_Layer: 0
   m_Name: Rock_trap - Network
   m_TagString: Untagged
@@ -644,6 +645,19 @@ MonoBehaviour:
   - {fileID: 6596735634070902527}
   - {fileID: 3889246722401317510}
   ForceRemoteRenderTimeframe: 0
+--- !u!114 &8948044269760457367
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1013658261827445927}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b465cb31d49d45149864699429f5e824, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RockTrapRoom
+  roomId: 0
 --- !u!1 &1161706489363549909
 GameObject:
   m_ObjectHideFlags: 0
