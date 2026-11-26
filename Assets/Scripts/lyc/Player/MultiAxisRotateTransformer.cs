@@ -1,4 +1,3 @@
-
 using System;
 using UnityEngine;
 using Oculus.Interaction;
@@ -22,83 +21,121 @@ public class MultiAxisRotateTransformer : MonoBehaviour, ITransformer
     [SerializeField] private AxisSettings yAxis = new AxisSettings();
     [SerializeField] private AxisSettings zAxis = new AxisSettings();
 
+    [Header("Debug")]
+    [SerializeField] private bool debugMode;
+    [SerializeField] private Vector3 debugAngles;
+
     private IGrabbable grabbable;
-    private Vector3 previousGrabPosition;
+    private Transform target;
+    private Vector3 previousGrabDirection;
+    private Vector3 initialLocalPosition;
     private Quaternion initialLocalRotation;
     private bool isTransforming;
 
     public void Initialize(IGrabbable grabbable)
     {
         this.grabbable = grabbable;
-        initialLocalRotation = grabbable.Transform.localRotation;
+        target = grabbable.Transform;
+
+        initialLocalPosition = target.localPosition;
+        initialLocalRotation = target.localRotation;
 
         xAxis.angle = 0f;
         yAxis.angle = 0f;
         zAxis.angle = 0f;
     }
 
+    private void LateUpdate()
+    {
+        if (!debugMode || target == null) return;
+
+        SetAxisAngle(xAxis, debugAngles.x);
+        SetAxisAngle(yAxis, debugAngles.y);
+        SetAxisAngle(zAxis, debugAngles.z);
+
+        ApplyTransform();
+    }
+
     public void BeginTransform()
     {
-        if (grabbable.GrabPoints.Count == 0) return;
+        if (grabbable.GrabPoints.Count < 2) return;
 
-        previousGrabPosition = grabbable.GrabPoints[0].position;
+        previousGrabDirection = grabbable.GrabPoints[1].position - grabbable.GrabPoints[0].position;
         isTransforming = true;
     }
 
     public void UpdateTransform()
     {
-        if (!isTransforming || grabbable.GrabPoints.Count == 0) return;
+        if (debugMode || !isTransforming || grabbable.GrabPoints.Count < 2) return;
 
-        Transform target = grabbable.Transform;
-        Vector3 currentGrabPosition = grabbable.GrabPoints[0].position;
-        Quaternion previousRotation = target.rotation;
-        Vector3 previousPosition = target.position;
+        Vector3 currentGrabDirection = grabbable.GrabPoints[1].position - grabbable.GrabPoints[0].position;
 
-        UpdateAxisAngle(yAxis, Vector3.up, currentGrabPosition);
-        UpdateAxisAngle(xAxis, Vector3.right, currentGrabPosition);
-        UpdateAxisAngle(zAxis, Vector3.forward, currentGrabPosition);
+        UpdateAxis(yAxis, Vector3.up, currentGrabDirection);
+        UpdateAxis(xAxis, Vector3.right, currentGrabDirection);
+        UpdateAxis(zAxis, Vector3.forward, currentGrabDirection);
 
-        Quaternion localRotation = initialLocalRotation;
-        if (yAxis.enabled) localRotation *= Quaternion.AngleAxis(yAxis.angle, Vector3.up);
-        if (xAxis.enabled) localRotation *= Quaternion.AngleAxis(xAxis.angle, Vector3.right);
-        if (zAxis.enabled) localRotation *= Quaternion.AngleAxis(zAxis.angle, Vector3.forward);
+        ApplyTransform();
 
-        target.localRotation = localRotation;
-
-        ApplyPivotPosition(yAxis, Vector3.up, previousRotation, previousPosition);
-        ApplyPivotPosition(xAxis, Vector3.right, previousRotation, previousPosition);
-        ApplyPivotPosition(zAxis, Vector3.forward, previousRotation, previousPosition);
-
-        previousGrabPosition = currentGrabPosition;
+        previousGrabDirection = currentGrabDirection;
+        debugAngles = new Vector3(xAxis.angle, yAxis.angle, zAxis.angle);
     }
 
-    private void UpdateAxisAngle(AxisSettings settings, Vector3 axis, Vector3 currentGrabPosition)
+    private void UpdateAxis(AxisSettings settings, Vector3 axis, Vector3 currentGrabDirection)
     {
         if (!settings.enabled) return;
 
-        Transform target = grabbable.Transform;
-        Vector3 pivotPosition = settings.pivot != null ? settings.pivot.position : target.position;
-        Vector3 rotationAxis = target.TransformDirection(axis);
+        Vector3 rotationAxis = settings.useLocal ? target.TransformDirection(axis) : axis;
 
-        Vector3 from = Vector3.ProjectOnPlane(previousGrabPosition - pivotPosition, rotationAxis);
-        Vector3 to = Vector3.ProjectOnPlane(currentGrabPosition - pivotPosition, rotationAxis);
+        Vector3 from = Vector3.ProjectOnPlane(previousGrabDirection, rotationAxis);
+        Vector3 to = Vector3.ProjectOnPlane(currentGrabDirection, rotationAxis);
 
         if (from.sqrMagnitude < 0.0004f || to.sqrMagnitude < 0.0004f) return;
 
         float deltaAngle = Vector3.SignedAngle(from, to, rotationAxis);
-        settings.angle = Mathf.Clamp(settings.angle + deltaAngle, settings.minAngle, settings.maxAngle);
+        SetAxisAngle(settings, settings.angle + deltaAngle);
     }
 
-    private void ApplyPivotPosition(AxisSettings settings, Vector3 axis, Quaternion previousRotation, Vector3 previousPosition)
+    private void SetAxisAngle(AxisSettings settings, float angle)
     {
-        if (!settings.enabled || settings.pivot == null) return;
+        settings.angle = settings.enabled ? Mathf.Clamp(angle, settings.minAngle, settings.maxAngle) : 0f;
+    }
 
-        Transform target = grabbable.Transform;
-        Vector3 pivotPosition = settings.pivot.position;
-        Vector3 rotationAxis = previousRotation * axis;
+    private void ApplyTransform()
+    {
+        Quaternion parentRotation = target.parent != null ? target.parent.rotation : Quaternion.identity;
+        Quaternion localRotation = initialLocalRotation;
+        Vector3 position = target.parent != null ? target.parent.TransformPoint(initialLocalPosition) : initialLocalPosition;
 
-        Quaternion deltaRotation = target.rotation * Quaternion.Inverse(previousRotation);
-        target.position = pivotPosition + deltaRotation * (previousPosition - pivotPosition);
+        ApplyAxis(yAxis, Vector3.up, parentRotation, ref localRotation, ref position);
+        ApplyAxis(xAxis, Vector3.right, parentRotation, ref localRotation, ref position);
+        ApplyAxis(zAxis, Vector3.forward, parentRotation, ref localRotation, ref position);
+
+        target.position = position;
+        target.localRotation = localRotation;
+    }
+
+    private void ApplyAxis(AxisSettings settings, Vector3 axis, Quaternion parentRotation, ref Quaternion localRotation, ref Vector3 position)
+    {
+        if (!settings.enabled) return;
+
+        Vector3 worldAxis = settings.useLocal ? parentRotation * localRotation * axis : axis;
+
+        if (settings.pivot != null)
+        {
+            Vector3 pivotPosition = settings.pivot.position;
+            Quaternion orbitRotation = Quaternion.AngleAxis(settings.angle, worldAxis);
+            position = pivotPosition + orbitRotation * (position - pivotPosition);
+        }
+
+        if (settings.useLocal)
+        {
+            localRotation *= Quaternion.AngleAxis(settings.angle, axis);
+        }
+        else
+        {
+            Vector3 parentAxis = Quaternion.Inverse(parentRotation) * axis;
+            localRotation = Quaternion.AngleAxis(settings.angle, parentAxis) * localRotation;
+        }
     }
 
     public void EndTransform()
