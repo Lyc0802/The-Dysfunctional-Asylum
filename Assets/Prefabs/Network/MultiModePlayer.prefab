@@ -151,6 +151,8 @@ GameObject:
   - component: {fileID: -5541825741506868037}
   - component: {fileID: -598020981094977627}
   - component: {fileID: 1833184659148640545}
+  - component: {fileID: 1705412936287502704}
+  - component: {fileID: 2008036467441429978}
   m_Layer: 3
   m_Name: MultiModePlayer
   m_TagString: Untagged
@@ -581,3 +583,41 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6376dd7fc23b3764483a7349b58502e2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: PhotonVoice.Fusion::Photon.Voice.Fusion.VoiceNetworkObject
+--- !u!114 &1705412936287502704
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9016506478830814873}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2a00a7d806f64431bfa8252542022c5e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Asylum.Enemies.PlayerMovementNoise
+  transport: 0
+  wheelchairRadius: 1
+  scooterRadius: 5
+  minimumMoveSpeed: 0.05
+  minimumTurnSpeed: 5
+  signalHoldSeconds: 0.15
+  teleportCutoff: 2
+  owner: {fileID: 2008036467441429978}
+--- !u!114 &2008036467441429978
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9016506478830814873}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2f6ce71d91b646d4bed831cb512cea8d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Asylum.Enemies.EnemyTarget
+  sightPoint: {fileID: 0}
+  navigationPoint: {fileID: 0}
+  alive: 1
+  onCaptured:
+    m_PersistentCalls:
+      m_Calls: []

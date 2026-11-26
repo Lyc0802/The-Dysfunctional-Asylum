@@ -15,17 +15,20 @@ namespace Asylum.Enemies.Editor
             BuildAndVerify();
         }
         public static void BuildAndVerify()
+        { BuildScene("Assets/Scenes/EnemyPatrolTest.unity",null); }
+        public static void BuildScene(string scenePath,Action<EnemyPatrolDemo> configure)
         {
             var scene=EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Single);
             var root=new GameObject("Enemy Patrol Test");
             var demo=root.AddComponent<EnemyPatrolDemo>(); demo.Build();
+            configure?.Invoke(demo);
             const string folder="Assets/Scenes/EnemyPatrolTestData";
             if(!AssetDatabase.IsValidFolder(folder)) AssetDatabase.CreateFolder("Assets/Scenes","EnemyPatrolTestData");
             var data=demo.surface.navMeshData;
             string dataPath=folder+"/DemoNavMesh.asset";
             // Generate a new asset path when rebuilding, preserving existing assets.
             AssetDatabase.CreateAsset(data,AssetDatabase.GenerateUniqueAssetPath(dataPath));
-            EditorSceneManager.SaveScene(scene,"Assets/Scenes/EnemyPatrolTest.unity");
+            EditorSceneManager.SaveScene(scene,scenePath);
             AssetDatabase.SaveAssets();
             Verify(demo);
         }

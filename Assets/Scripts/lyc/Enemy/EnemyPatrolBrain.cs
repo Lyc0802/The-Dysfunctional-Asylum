@@ -5,7 +5,7 @@ using UnityEngine.Events;
 
 namespace Asylum.Enemies
 {
-    public enum EnemyAction { Waiting, Patrol, Chase, LastSeen, ReturnToPoint, Vent, ReturnToSpawn, Departed }
+    public enum EnemyAction { Waiting, Patrol, Chase, LastSeen, ReturnToPoint, Vent, ReturnToSpawn, Departed, Custom, NoiseChase, LastHeard, Searching }
 
     [RequireComponent(typeof(NavMeshAgent))]
     public class EnemyPatrolBrain : MonoBehaviour
@@ -24,12 +24,18 @@ namespace Asylum.Enemies
         public float aggression;
         [Header("Vision")]
         public Transform eye;
-        [Min(.1f)] public float sightDistance = 15;
-        [Range(1,360)] public float fieldOfView = 110;
+        [Min(.1f)] public float sightDistance = 45;
+        [Range(1,360)] public float fieldOfView = 140;
         [Tooltip("Include walls and closed doors. Exclude enemy/player bodies.")]
         public LayerMask obstructionMask = 1;
         [Min(.05f)] public float visionInterval = .15f;
         [Min(.1f)] public float captureDistance = 1;
+        [Header("Search at last known position")]
+        [Min(0)] public float minimumSearchSeconds=3;
+        [Min(0)] public float maximumSearchSeconds=5;
+        [Range(0,180)] public float searchTurnAngle=60;
+        [Min(0)] public float searchTurnSpeed=90;
+        public Vector3 LastHeardPosition { get; private set; }
         [Header("Navigation")]
         [Min(.05f)] public float arrivalTolerance = .3f;
         [Min(.1f)] public float stuckSeconds = 5;
@@ -37,6 +43,10 @@ namespace Asylum.Enemies
         public UnityEvent onCapture = new UnityEvent();
         public UnityEvent onDeparted = new UnityEvent();
         public bool disableOnDeparture = true;
+        [Header("Optional actions")]
+        public EnemyActionState captureAction;
+        [SerializeField] private string customActionId;
+        public string CurrentActionId => activeAction!=null ? customActionId : action.ToString();
         [SerializeField] private EnemyAction action;
         [SerializeField] private int currentRoom;
         public EnemyAction Action => action;
@@ -58,6 +68,63 @@ namespace Asylum.Enemies
         private readonly List<float> weights = new List<float>();
         private NavMeshPath path;
         private Vector3 spawnPosition;
+        private EnemyActionState activeAction;
+        private bool returnAfterAction, pendingActionResume, endingAction;
+        private float searchUntil;
+        private float searchStarted;
+        private Quaternion searchFacing;
+        private bool searchTurning, savedUpdateRotation;
+
+        public bool TryStartAction(string id)
+        {
+            EnemyActionState found=null;
+            foreach(var state in GetComponents<EnemyActionState>())
+            {
+                if(state.ActionId!=id || !state.isActiveAndEnabled) continue;
+                if(found!=null) return false; // Ambiguous IDs must not select arbitrarily.
+                found=state;
+            }
+            return TryStartAction(found);
+        }
+        public bool TryStartAction(EnemyActionState state)
+        {
+            if(!isActiveAndEnabled || agent==null || !agent.enabled || !agent.isOnNavMesh ||
+                activeAction!=null || endingAction || pendingActionResume || action==EnemyAction.Vent ||
+                action==EnemyAction.Departed || action==EnemyAction.ReturnToSpawn) return false;
+            return BeginAction(state,false);
+        }
+        private bool BeginAction(EnemyActionState state,bool returnToSpawn)
+        {
+            if(state==null || state.gameObject!=gameObject || !state.isActiveAndEnabled) return false;
+            Stop(); target=null; returnAfterAction=returnToSpawn;
+            activeAction=state; customActionId=state.ActionId; action=EnemyAction.Custom;
+            try { state.Enter(this); }
+            catch(System.Exception error) { Debug.LogException(error,this); EndAction(true,true); }
+            return true;
+        }
+        public bool CancelAction()
+        {
+            if(activeAction==null) return false;
+            EndAction(true,true); return true;
+        }
+        public bool TryMoveDuringAction(Vector3 destination)
+        { return activeAction!=null && action==EnemyAction.Custom && Navigate(destination); }
+        public bool ActionDestinationReached => activeAction!=null && Arrived();
+        private void EndAction(bool cancelled,bool resume)
+        {
+            var previous=activeAction; activeAction=null; customActionId="";
+            endingAction=true;
+            try { if(previous!=null) previous.Exit(this,cancelled); }
+            catch(System.Exception error) { Debug.LogException(error,this); }
+            finally { endingAction=false; }
+            if(!resume || !isActiveAndEnabled) { pendingActionResume=true; return; }
+            if(returnAfterAction) ReturnToSpawn(); else Recover();
+        }
+        private void OnDisable()
+        {
+            EndSearchTurn();
+            if(activeAction!=null) { Stop(); EndAction(true,false); }
+        }
 
         private void Start()
         {
@@ -77,8 +144,7 @@ namespace Asylum.Enemies
             if (!agent.isOnNavMesh && NavMesh.SamplePosition(transform.position,out var hit,2,agent.areaMask)) agent.Warp(hit.position);
             if (!agent.isOnNavMesh) { Debug.LogError("Enemy is not on a baked NavMesh.",this); enabled=false; return; }
             currentRoom = EnemyRoomVolume.FindRoom(transform.position);
-            if (Navigate(spawnPosition)) { action=EnemyAction.ReturnToSpawn; TargetPoint=spawnPoint; }
-            else WaitAt(spawnPoint);
+            ReturnToSpawn();
         }
 
         private EnemyPatrolPoint RoomPoint(int room)
@@ -90,6 +156,19 @@ namespace Asylum.Enemies
             currentRoom = action==EnemyAction.Vent ? 0 : EnemyRoomVolume.FindRoom(transform.position);
             if (action==EnemyAction.Vent) { UpdateVent(); return; }
             if (!agent.enabled || !agent.isOnNavMesh) return;
+            if(pendingActionResume)
+            {
+                pendingActionResume=false;
+                if(returnAfterAction) ReturnToSpawn(); else Recover();
+                return;
+            }
+            if(action==EnemyAction.Custom)
+            {
+                if(activeAction==null || !activeAction.isActiveAndEnabled) { EndAction(true,true); return; }
+                try { if(activeAction.Tick(this,Time.deltaTime)) EndAction(false,true); }
+                catch(System.Exception error) { Debug.LogException(error,this); EndAction(true,true); }
+                return;
+            }
             if (action!=EnemyAction.ReturnToSpawn && Time.time>=nextVision)
             {
                 nextVision=Time.time+Mathf.Max(.05f,visionInterval);
@@ -101,18 +180,42 @@ namespace Asylum.Enemies
                     if(Vector3.Distance(transform.position-Vector3.up*agent.baseOffset,visible.NavigationPosition)<=captureDistance)
                     { CaptureTarget(); return; }
                 }
-                else if(action==EnemyAction.Chase) { action=EnemyAction.LastSeen; nextRepath=0; }
+                else
+                {
+                    var heard=PlayerMovementNoise.NearestAudible(transform.position-Vector3.up*agent.baseOffset);
+                    if(heard!=null)
+                    {
+                        target=null; LastHeardPosition=heard.Position;
+                        if(action!=EnemyAction.NoiseChase) { action=EnemyAction.NoiseChase; nextRepath=0; }
+                    }
+                    else if(action==EnemyAction.Chase) { action=EnemyAction.LastSeen; nextRepath=0; }
+                    else if(action==EnemyAction.NoiseChase) { action=EnemyAction.LastHeard; nextRepath=0; }
+                }
             }
-            if(action==EnemyAction.Chase || action==EnemyAction.LastSeen)
+            if(action==EnemyAction.Chase || action==EnemyAction.LastSeen || action==EnemyAction.NoiseChase || action==EnemyAction.LastHeard)
             {
                 if(Time.time>=nextRepath)
                 {
                     nextRepath=Time.time+.25f;
-                    if(!Navigate(LastSeenPosition, false)) { Recover(); return; }
+                    Vector3 destination=action==EnemyAction.NoiseChase || action==EnemyAction.LastHeard ? LastHeardPosition : LastSeenPosition;
+                    if(!Navigate(destination, false)) { BeginSearch(); return; }
                 }
-                if(action==EnemyAction.LastSeen && Arrived()) { Recover(); return; }
+                if((action==EnemyAction.LastSeen || action==EnemyAction.LastHeard) && Arrived()) { BeginSearch(); return; }
             }
-            if(navigating && Stuck()) { Recover(); return; }
+            if(action==EnemyAction.Searching)
+            {
+                float angle=Mathf.Clamp(searchTurnAngle,0,180);
+                float yaw=angle>.001f ? Mathf.PingPong((Time.time-searchStarted)*Mathf.Max(0,searchTurnSpeed)+angle,angle*2)-angle : 0;
+                transform.rotation=searchFacing*Quaternion.Euler(0,yaw,0);
+                if(Time.time>=searchUntil) Recover();
+                return;
+            }
+            if(navigating && Stuck())
+            {
+                if(action==EnemyAction.Chase || action==EnemyAction.LastSeen || action==EnemyAction.NoiseChase || action==EnemyAction.LastHeard) BeginSearch();
+                else Recover();
+                return;
+            }
             if(action==EnemyAction.Waiting)
             {
                 if(Time.time<waitUntil) return;
@@ -121,6 +224,22 @@ namespace Asylum.Enemies
             }
             else if((action==EnemyAction.Patrol || action==EnemyAction.ReturnToPoint || action==EnemyAction.ReturnToSpawn) && Arrived())
                 WaitAt(TargetPoint);
+        }
+
+        private void BeginSearch()
+        {
+            Stop(); target=null; action=EnemyAction.Searching;
+            agent.velocity=Vector3.zero;
+            searchStarted=Time.time; searchFacing=transform.rotation;
+            savedUpdateRotation=agent.updateRotation; agent.updateRotation=false; searchTurning=true;
+            float minimum=Mathf.Max(0,minimumSearchSeconds);
+            searchUntil=Time.time+Random.Range(minimum,Mathf.Max(minimum,maximumSearchSeconds));
+        }
+        private void EndSearchTurn()
+        {
+            if(!searchTurning) return;
+            if(agent!=null) agent.updateRotation=savedUpdateRotation;
+            searchTurning=false;
         }
 
         private EnemyTarget FindVisible()
@@ -148,8 +267,24 @@ namespace Asylum.Enemies
         {
             // Change state first: event listeners may disable actors or update gameplay.
             var captured=target; target=null; Stop(); action=EnemyAction.ReturnToSpawn;
-            captured.Capture(); onCapture.Invoke(); TargetPoint=spawnPoint;
-            if(!Navigate(spawnPosition)) { agent.Warp(spawnPosition); WaitAt(spawnPoint); }
+            captured.Capture(); onCapture.Invoke();
+            if(!BeginAction(captureAction,true)) ReturnToSpawn();
+        }
+        private void ReturnToSpawn()
+        {
+            Stop(); target=null;
+            if(!agent.Warp(spawnPosition))
+            {
+                Debug.LogError("Cannot teleport enemy to spawn: ensure the spawn point is on the NavMesh.",this);
+                enabled=false;
+                return;
+            }
+            transform.rotation=spawnPoint.transform.rotation;
+            currentRoom=EnemyRoomVolume.FindRoom(transform.position);
+            nextVision=0;
+            returnAfterAction=false;
+            pendingActionResume=false;
+            WaitAt(spawnPoint);
         }
         private bool Reachable(Vector3 candidate, out Vector3 destination)
         {
@@ -160,6 +295,7 @@ namespace Asylum.Enemies
         }
         private bool Navigate(Vector3 destination, bool resetProgress=true)
         {
+            EndSearchTurn();
             if(!Reachable(destination,out var sampled)) return false;
             agent.isStopped=false;
             if(!agent.SetDestination(sampled)) return false;
@@ -175,7 +311,7 @@ namespace Asylum.Enemies
             { lastProgress=Time.time; progressPosition=transform.position; bestRemaining=remaining; }
             return Time.time-lastProgress>Mathf.Max(.1f,stuckSeconds);
         }
-        private void Stop() { navigating=false; if(agent.enabled && agent.isOnNavMesh) { agent.ResetPath(); agent.isStopped=true; } }
+        private void Stop() { EndSearchTurn(); navigating=false; if(agent.enabled && agent.isOnNavMesh) { agent.ResetPath(); agent.isStopped=true; } }
         private void WaitAt(EnemyPatrolPoint point)
         {
             Stop(); CurrentPoint=point; TargetPoint=null; recovering=false;

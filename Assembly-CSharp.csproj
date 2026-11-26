@@ -55,6 +55,7 @@
     <Compile Include="Assets\Scripts\lyc\Player\VRCameraSeatFollower.cs" />
     <Compile Include="Assets\Scripts\lyc\Traps\bear_trap_trigger.cs" />
     <Compile Include="Assets\Scripts\lyc\ghostmove\Freddy.cs" />
+    <Compile Include="Assets\Scripts\lyc\Enemy\EnemyTimedAction.cs" />
     <Compile Include="Assets\Scripts\lyc\Network\GrabSync.cs" />
     <Compile Include="Assets\Scripts\lyc\Vehicle\WheelchairWheel.cs" />
     <Compile Include="Assets\Scripts\lyc\Network\NetworkManager.cs" />
@@ -67,8 +68,10 @@
     <Compile Include="Assets\Scripts\lyc\Player\CustomHandVisual.cs" />
     <Compile Include="Assets\Scripts\lyc\Network\PlayerSpawner.cs" />
     <Compile Include="Assets\Scripts\lyc\Player\Monitor.cs" />
+    <Compile Include="Assets\Scripts\lyc\Enemy\PlayerMovementNoise.cs" />
     <Compile Include="Assets\Scripts\lyc\Player\VRPlayerColliderHeight.cs" />
     <Compile Include="Assets\Scripts\lyc\Enemy\EnemyPatrolNetwork.cs" />
+    <Compile Include="Assets\Scripts\lyc\Enemy\FreddyEnemy.cs" />
     <Compile Include="Assets\Scripts\lyc\Traps\GeneratorLocalSlide.cs" />
     <Compile Include="Assets\Scripts\lyc\Network\RigAnchor.cs" />
     <Compile Include="Assets\Scripts\lyc\Network\GameManager.cs" />
@@ -122,6 +125,7 @@
     <Compile Include="Assets\Scripts\lyc\Traps\Rope_pulling.cs" />
     <Compile Include="Assets\Scripts\lyc\Player\PokeButton.cs" />
     <Compile Include="Assets\Scripts\lyc\Network\PlayerInputData.cs" />
+    <Compile Include="Assets\Scripts\lyc\Enemy\EnemyActionState.cs" />
     <Compile Include="Assets\Scripts\lyc\Traps\Flash_light_recharge.cs" />
     <Compile Include="Assets\Scripts\lyc\Enemy\NewMonoBehaviourScript.cs" />
   </ItemGroup>

@@ -39,3 +39,28 @@ The previous fixture observed Chase only briefly and manually enlarged captureDi
 - Set the demo's foot-rooted agent baseOffset explicitly to zero; Unity had assigned 1 automatically when the agent was added to the capsule.
 - Strengthened the fixture: settle the player through CharacterController.Move, require sustained Chase plus actual movement toward the player, and keep the default captureDistance of 1.
 - After the fix: `outputs/EnemyAICheck/chase-after.log` contains `ENEMY_PATROL_VERIFY_PASS checks=111` and `ENEMY_PLAY_VERIFY_PASS ... frames=40021`, including default-distance capture and all five vent routes.
+
+## Freddy AI and action extension — 2026-11-26
+
+Unity batch Play Mode run: `outputs/FreddyAI/play.log`.
+
+- Freddy humanoid model/avatar and existing move/attack controller resolved; prefab built without player controller or CharacterController.
+- 111 navigation/room graph checks passed.
+- Patrol, sustained grounded-player chase, last-seen recovery, capture, Attack action pause, return to spawn, all five vent routes, and departure passed.
+- Added a fresh action component during the run, without changing the enum: completed normally, cancelled once (duplicate cancellation rejected), cancelled on brain disable, and resumed correctly on re-enable.
+- Starting Attack while traversing a vent was rejected.
+- `FREDDY_CUSTOM_ACTION_VERIFY_PASS` and `ENEMY_PLAY_VERIFY_PASS` recorded after 32,131 advancing engine frames.
+
+The test validates animation references/parameters and disabled root motion; it does not assert rendered pose quality, final attack damage presentation, or multiplayer synchronization.
+
+## Noise and search — 2026-11-26
+
+Unity Play Mode checks:
+
+- `outputs/NoiseAI/play5.log`: `NOISE_PLAY_VERIFY_PASS`, 3,750 advancing frames. Verified moving wheelchair/scooter radii (1m/5m), outside-radius exclusion, hearing through a wall, nearest audible source and source switching, visual priority, actual stop-to-silence, LastHeard navigation and memory, stationary randomized 3-5 second search, both left/right scan directions, hearing interruption, visual reacquisition during the natural scan, and vent immunity.
+- `outputs/NoiseAI/regression.log`: 111 navigation checks plus full Freddy regression and custom-action lifecycle passed, including `ENEMY_SPAWN_TELEPORT_VERIFY_PASS`; 32,119 advancing frames.
+- Search initially drifted after stopping the agent; clearing agent velocity on entering Searching fixed the stationary-search regression.
+- Test-only occlusion geometry is disabled before navigation assertions (it was not part of the baked fixture); arrival is checked against the NavMesh projection and configured arrival tolerance.
+- Full project Unity compilation includes the PlayerInfo bridge. MultiModePlayer now persists movement-noise and target components; its replicated transport mode selects wheelchair versus scooter at runtime. Multi-client Fusion authority/transport was not exercised in this local AI fixture.
+
+Repeat the noise scenario with executeMethod `Asylum.Enemies.Editor.EnemyNoisePlayVerification.Run` and no `-quit` flag. Repeat the generic/Freddy regression with `Asylum.Enemies.Editor.EnemyNoisePlayVerification.RunRegression`. Both require the project to be closed in other Editor instances and exit Unity automatically on completion/failure.

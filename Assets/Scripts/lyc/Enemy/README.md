@@ -30,7 +30,7 @@
 
 - 移動和等待時都可偵測同房或相鄰房間內的玩家，還需滿足視距、視角與無遮擋。
 - 房間鄰接讀取普通房間點位的所有普通房間連線，包含權重 0；通風管不授予跨管視野。
-- 看見玩家持續更新最後目擊位置，失去視線後前往該位置；抵達／不可達／卡住則結束追擊。
+- 看見玩家持續更新最後目擊位置；沒看見玩家時可追蹤最近的可聽聲源。失去訊號後前往最後目擊／聽見位置，抵達後原地搜索 3～5 秒並左右掃視，再返回房間巡邏點。不可達／卡住時在目前可站位置搜索後返回。
 - 追擊失敗返回目前實際房間的點位，走廊則選路徑距離最近的可達普通點位；不依原本巡邏來源或目標判斷。
 - 進管後 CurrentRoom=0，Action=Vent，清除舊追擊目標並停止偵測；出管後更新房間、恢復偵測、步行前往出口房間的點位。
 - 入口 11、12 等待 0 秒；13、14、15 基礎等待 5 秒。其他時間照清單。
@@ -39,7 +39,7 @@
 - AI level 開始時取樣一次：速度倍率 `min(maximumSpeedMultiplier, 1 + level * 0.08)`；Forward 權重倍率 `1 + level * 0.15`；等待倍率 `1 / (1 + level * 0.15)`。正等待時間受 minimumWait 限制；0 秒保持 0。
 - V 權重乘 ventWeight；F 權重乘前進倍率；B、S 保持基礎權重。walkSpeed／ventSpeed 保存敵人種類基礎值。
 - aggression 保留數值，目前不影響任何行為。
-- 回出生點途中不重新追玩家；到達出生點後恢復一般巡邏。
+- 捕獲流程結束後直接 Warp 傳送到出生點，重設房間與朝向，開始出生點等待後恢復巡邏；不沿路走回。
 - 本版為獨立、本機功能測試，尚未接 Photon Fusion 的權威端 AI、位置同步或玩家死亡 RPC。正式多人遊戲應僅讓權威端驅動，其他端同步結果。
 
 ## 驗證
@@ -52,3 +52,88 @@ dotnet run --project Tests/EnemyPatrol/PatrolWeightChecks.csproj
 
 檢查零權重、全無效連線、邊界抽樣、Vent／Forward 倍率，以及固定種子的 100,000 次分布。
 Editor 建立工具另檢查房間判定、通風管出口與普通連線 NavMesh 可達性。2026-11-12 已通過 111 項場景檢查與實際 Play Mode 自動流程測試，包含巡邏、追擊、返回、捕獲、五條通風管及離場；詳見 Tests/EnemyPatrol/VERIFICATION.md。
+
+## Freddy 敵人與額外 Action
+
+- Prefab：`Assets/Prefabs/Enemies/FreddyEnemy.prefab`
+- 測試場景：`Assets/Scenes/FreddyEnemyTest.unity`
+- Editor 選單：`Tools > Asylum > Create Freddy Enemy Test Scene`
+
+FreddyEnemy 使用現有 Freddy 模型與 Animator Controller，將模型標準化為約 1.8 公尺、原點放在腳底。NavMeshAgent 負責移動，Kinematic Rigidbody／CapsuleCollider 負責碰撞；Animator Root Motion 關閉，`move` bool 跟隨實際移動。此 Prefab 不包含玩家控制版的 Freddy、CharacterController 或攝影機；原本 MultiModePlayer 與 Freddy.cs 保留原用途。
+
+場景已接好 15 點與出生點。拖入正式關卡時，仍需在 EnemyPatrolBrain 指定該關卡的 points、spawnPoint 與正確的 obstructionMask。Freddy 預設 walkSpeed=3，其他難度與通風管設定由通用 AI 管理。
+
+捕獲時依原規則先標記玩家被捕獲並發出事件，再進入 `Attack` action，停止導航並觸發 `attack` 動畫；預設等待 1 秒後直接傳送回出生點，重設出生朝向與房間，依出生點等待時間恢復巡邏。可在 EnemyTimedAction 的 duration 調整攻擊停留時間。真正的死亡畫面與傷害同步仍由捕獲事件接入。
+
+### 新增 Action 不必修改原有 enum 或巡邏流程
+
+原本 EnemyAction 的序號保持不變，末尾增加 Custom。內建巡邏、追擊、通風管等流程繼續使用原狀態；額外行為以 EnemyActionState 元件管理，`CurrentActionId`／Inspector 的 customActionId 可辨識目前的實際名稱，例如 Attack。
+
+簡單等待或播放動畫：
+
+1. 在敵人根物件新增 EnemyTimedAction。
+2. 設定唯一的 Action Id（例如 Stunned）、duration、可選的 Animator trigger，以及開始／結束事件。
+3. 呼叫 `brain.TryStartAction("Stunned")`。方法回傳是否成功開始。
+4. 結束後會回到實際所在房間的巡邏點；可用 `brain.CancelAction()` 提前取消。
+
+需要額外邏輯時，建立新的 EnemyActionState 子類並掛在敵人根物件，實作：
+
+```csharp
+public override void Enter(EnemyPatrolBrain brain) { /* 開始一次 */ }
+public override bool Tick(EnemyPatrolBrain brain, float deltaTime)
+{
+    // 每幀執行；true 表示完成，false 表示繼續。
+    return finished;
+}
+public override void Exit(EnemyPatrolBrain brain, bool cancelled)
+{
+    // 完成／取消／停用時清理。
+}
+```
+
+上例為接口示意，`finished` 由你的子類自行定義。Action 需要尋路時可呼叫 `TryMoveDuringAction(position)`，並透過 `ActionDestinationReached` 判斷抵達；不必直接操作 Agent 的停止／啟用狀態。進入額外 action 後，一般視覺追擊暫停，避免自訂行為每幀被覆蓋；自己的 Tick 負責決定何時結束。
+
+約束：
+
+- 同一時間只能有一個額外 action；同名多個啟用元件會拒絕啟動。
+- action 必須掛在同一敵人根物件，且元件啟用。
+- 通風管、離場、回出生點期間不接受外部 action；捕獲用的 captureAction 由內部流程接管。
+- 捕獲 action 結束或取消後直接傳送回出生點；一般 action 則返回巡邏點。
+- 腦部停用時會取消目前 action 並呼叫 Exit，重新啟用後恢復相應的返回流程。
+
+### 自動驗證
+
+`Asylum.Enemies.Editor.EnemyPatrolPlayVerification.RunFreddy` 會建立 Freddy 測試場景並進入 Play Mode。2026-11-26 已通過 111 項路網檢查及巡邏、實際追擊、捕獲後 Attack 停留、回出生點、五條通風管與離場測試；另驗證臨時新增 action 的完成、取消、停用／重新啟用及通風管期間拒絕插入 action。成功標記為 `FREDDY_CUSTOM_ACTION_VERIFY_PASS` 與 `ENEMY_PLAY_VERIFY_PASS`。
+
+這仍是本機 AI 整合；未加入 Photon Fusion 的權威端 AI 或動畫／位置同步。
+
+## 移動噪音、記憶與左右搜索
+
+`PlayerMovementNoise` 提供 AI 聽覺訊號。輪椅預設 1 公尺，電動滑板預設 5 公尺，可在元件的 Wheelchair Radius／Scooter Radius 調整。範圍使用世界距離，不做遮擋射線檢查，也不受房間相鄰清單限制。
+
+噪音由角色根物件的實際水平移動或原地轉向產生；站立、垂直貼地修正、頭部追蹤本身不產生載具噪音。停下後預設保留 0.15 秒訊號以平滑網路更新間隔；大幅瞬移不計為移動聲音。被捕獲的 EnemyTarget 不再發聲。
+
+正式玩家 Prefab `Assets/Prefabs/Network/MultiModePlayer.prefab` 已加入 PlayerMovementNoise 與 EnemyTarget。PlayerInfo 會依已同步的 UsingMotor 切換噪音類型，只有 VR 載具玩家會啟用噪音與感知目標；PC 的 Freddy／Glitch 等角色不會因此變成怪物的玩家目標。使用監視器時暫停載具噪音。這個接線不等於已完成 AI 的網路權威或死亡同步。
+
+測試場景：WASD／方向鍵移動，1 選輪椅噪音，2 選電動滑板噪音，R 重置玩家。1／2 在這裡只切換噪音規格，玩家外觀仍是測試膠囊。
+
+感知順序：
+
+1. 看得見玩家：Chase，持續更新 LastSeenPosition，聲音不改變目的地。
+2. 看不見玩家但聽得見聲音：NoiseChase，選擇範圍內距離最近的聲源，持續更新 LastHeardPosition；可切換至更近的聲源。
+3. 視線與聲音都消失：LastSeen／LastHeard，前往最後已知位置。
+4. 抵達可站立的 NavMesh 位置後：Searching，清除移動速度、原地左右轉向；隨機等待 3～5 秒後返回目前房間點位。
+5. 搜索中重新看見玩家立即轉入 Chase；無視覺目標時，新噪音會轉入 NoiseChase。
+6. Vent、Attack 等自訂 action 與離場期間保留各自的流程，不被噪音打斷。捕獲仍需視覺確認，不會隔牆只憑聲音直接捕獲。
+
+EnemyPatrolBrain 的可調參數：
+
+- Field Of View：140 度。
+- Sight Distance：45 公尺；視覺仍保留同房／相鄰房間、視角與遮擋條件。
+- Minimum／Maximum Search Seconds：3／5 秒。
+- Search Turn Angle：左右各 60 度。
+- Search Turn Speed：90 度／秒。
+
+搜索結束或被感知打斷時，會恢復 NavMeshAgent 的旋轉控制。通風管期間不更新聲音記憶，也不觸發搜尋或聲源追擊。
+
+導航實作參照專案套件文件 `Documentation~/NavMoveToDestination.md`；新增狀態附加於原本 enum 末尾，保留既有場景序號。

@@ -154,6 +154,7 @@ namespace Asylum.Enemies
             var playerObject=GameObject.CreatePrimitive(PrimitiveType.Capsule); playerObject.name="Player target (WASD or arrow keys)"; playerObject.layer=2;
             playerObject.transform.SetParent(transform,false); playerObject.transform.position=positions[2]+Vector3.up;
             player=playerObject.AddComponent<EnemyTarget>(); player.sightPoint=playerObject.transform;
+            playerObject.AddComponent<PlayerMovementNoise>().owner=player;
             var controller=playerObject.AddComponent<CharacterController>(); controller.radius=.35f; controller.height=2;
             DestroyCollider(playerObject.GetComponent<CapsuleCollider>());
             playerObject.AddComponent<EnemyDemoPlayer>();

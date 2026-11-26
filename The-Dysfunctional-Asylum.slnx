@@ -1,4 +1,5 @@
 ﻿<Solution>
+  <Project Path="Assembly-CSharp-Editor.csproj" />
   <Project Path="SingularityGroup.HotReload.Editor.csproj" />
   <Project Path="Fusion.Unity.Editor.csproj" />
   <Project Path="Fusion.Unity.csproj" />
@@ -7,7 +8,6 @@
   <Project Path="SingularityGroup.HotReload.Runtime.csproj" />
   <Project Path="GDC.Metaverse.csproj" />
   <Project Path="SingularityGroup.HotReload.Runtime.Public.csproj" />
-  <Project Path="Assembly-CSharp-Editor.csproj" />
   <Project Path="GDC.Metaverse.Editor.csproj" />
   <Project Path="Unity.Fusion.CodeGen.csproj" />
 </Solution>

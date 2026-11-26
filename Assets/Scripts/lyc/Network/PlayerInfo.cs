@@ -18,6 +18,8 @@ public class PlayerInfo : NetworkBehaviour
 
     private RunnerPeerSettings rps;
     private bool _modelSpawned;
+    private Asylum.Enemies.PlayerMovementNoise movementNoise;
+    private Asylum.Enemies.EnemyTarget perceptionTarget;
 
     [Header("Movement")]
     [SerializeField] private NetworkCharacterController networkCharacterController;
@@ -78,6 +80,13 @@ public class PlayerInfo : NetworkBehaviour
 
     private void Awake()
     {
+        movementNoise=GetComponent<Asylum.Enemies.PlayerMovementNoise>();
+        if(movementNoise==null) movementNoise=gameObject.AddComponent<Asylum.Enemies.PlayerMovementNoise>();
+        movementNoise.enabled=false;
+        perceptionTarget=GetComponent<Asylum.Enemies.EnemyTarget>();
+        if(perceptionTarget==null) perceptionTarget=gameObject.AddComponent<Asylum.Enemies.EnemyTarget>();
+        perceptionTarget.enabled=false;
+        movementNoise.owner=perceptionTarget;
         if (networkCharacterController == null)
             networkCharacterController = GetComponent<NetworkCharacterController>();
 
@@ -393,6 +402,11 @@ public class PlayerInfo : NetworkBehaviour
 
     public override void Render()
     {
+        // The replicated vehicle mode is also available on observer instances.
+        movementNoise.transport=UsingMotor ? Asylum.Enemies.PlayerTransport.ElectricScooter : Asylum.Enemies.PlayerTransport.Wheelchair;
+        movementNoise.enabled=Device==DeviceType.VR && !isUsingMonitor;
+        perceptionTarget.enabled=Device==DeviceType.VR;
+        if(perceptionTarget.sightPoint==null && headAnchor!=null) perceptionTarget.sightPoint=headAnchor;
         if (HasInputAuthority || Device != DeviceType.VR) return;
 
         if (headAnchor != null)
