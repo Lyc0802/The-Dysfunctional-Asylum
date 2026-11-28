@@ -8257,7 +8257,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2959941728615038550, guid: 6f201b2f530722d46a2340c54aa0c786, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3040075513484355167, guid: 6f201b2f530722d46a2340c54aa0c786, type: 3}
       propertyPath: m_LocalPosition.x
@@ -8417,6 +8417,9 @@ MonoBehaviour:
     pivot: {fileID: 3013183312359038456}
     minAngle: -35
     maxAngle: 35
+  debugMode: 1
+  debugAngles: {x: 0, y: 0, z: 0}
+  debugTarget: {fileID: 78905665988730568}
 --- !u!54 &3074017478964102590
 Rigidbody:
   m_ObjectHideFlags: 0

@@ -1,9 +1,14 @@
 fileFormatVersion: 2
-guid: bf2e21dc36acce04d98da8e3cc697d77
+guid: 8d995261c3f27154bbd4a113688c2f37
 ModelImporter:
   serializedVersion: 24300
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: ElectricScooter
+    second: {fileID: 2100000, guid: 577db11caa8949847aa288eb0db79ff4, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
