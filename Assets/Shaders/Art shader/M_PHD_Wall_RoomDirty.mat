@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: M_PHD_Wall_RoomDirty
+  m_Shader: {fileID: 4800000, guid: 3391ee1eade0d23cb9d796f4f1c45930, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs: []
+    m_Ints: []
+    m_Floats:
+    - _FloorHeight: 1
+    - _GrimeHeight: 2.5
+    - _MoldAmount: 0.426
+    - _PeelAmount: 0.283
+    - _Smoothness: 0.324
+    - _StainAmount: 0.188
+    - _StreakAmount: 0.5
+    - _StreakLength: 12
+    - _StreakTop: 21
+    - _StripeWidth: 0.24
+    - _WainscotHeight: 4.3
+    m_Colors:
+    - _GrimeColor: {r: 0.1897, g: 0.168, b: 0.1232, a: 1}
+    - _LowerColor: {r: 0.5271, g: 0.6097, b: 0.5371, a: 1}
+    - _MoldColor: {r: 0.0999, g: 0.1232, b: 0.0785, a: 1}
+    - _PeelColor: {r: 0.4845, g: 0.4731, b: 0.4492, a: 1}
+    - _StainColor: {r: 0.2934, g: 0.0702, b: 0.0507, a: 1}
+    - _StreakColor: {r: 0.3811, g: 0.2717, b: 0.1601, a: 1}
+    - _StripeColor: {r: 0.2934, g: 0.3811, b: 0.3811, a: 1}
+    - _UpperColor: {r: 0.7858, g: 0.7674, b: 0.6652, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

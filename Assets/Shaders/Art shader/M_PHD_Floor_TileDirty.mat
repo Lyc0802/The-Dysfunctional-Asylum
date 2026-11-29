@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: M_PHD_Floor_TileDirty
+  m_Shader: {fileID: 4800000, guid: dab90c4fdefacecacbdacebb5badb126, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs: []
+    m_Ints: []
+    m_Floats:
+    - _CellSize: 0.75
+    - _GroutWidth: 0.04
+    - _DirtAmount: 0.5
+    - _DirtScale: 3
+    - _PuddleAmount: 0.35
+    - _PuddleScale: 6
+    - _BrokenTiles: 0.08
+    - _Smoothness: 0.45
+    m_Colors:
+    - _ColorA: {r: 0.8095, g: 0.7977, b: 0.7484, a: 1.0000}
+    - _ColorB: {r: 0.7220, g: 0.7220, b: 0.6800, a: 1.0000}
+    - _Offset: {r: 0, g: 0, b: 0, a: 0}
+    - _GroutColor: {r: 0.1284, g: 0.1121, b: 0.0861, a: 1.0000}
+    - _DirtColor: {r: 0.2478, g: 0.2209, b: 0.1517, a: 1.0000}
+    - _ConcreteColor: {r: 0.3959, g: 0.3886, b: 0.3656, a: 1.0000}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1
