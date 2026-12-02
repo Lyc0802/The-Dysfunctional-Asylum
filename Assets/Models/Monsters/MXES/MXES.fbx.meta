@@ -1,24 +1,9 @@
 fileFormatVersion: 2
-guid: 6f86eff5419675143b2fd5dfc81b0ec6
+guid: b64e6ed3c56993146ba068ece4b71445
 ModelImporter:
   serializedVersion: 24300
   internalIDToNameTable: []
-  externalObjects:
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: MAT_DLC_Rabbit_WithPupil
-    second: {fileID: 2100000, guid: 89388140554bba341b3334ee3e685d1c, type: 2}
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: Material
-    second: {fileID: 2100000, guid: 206e1e42450644644b3d415f9e554949, type: 2}
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: Material.001
-    second: {fileID: 2100000, guid: 348ec58577e0daf419db34d1fa09fdb1, type: 2}
+  externalObjects: {}
   materials:
     materialImportMode: 2
     materialName: 0

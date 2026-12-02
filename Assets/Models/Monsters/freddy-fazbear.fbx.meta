@@ -1,29 +1,9 @@
 fileFormatVersion: 2
-guid: 98ff4ac92404c134c8595819cf536361
+guid: 4467b54529c618d46ba47847bc30c71b
 ModelImporter:
   serializedVersion: 24300
   internalIDToNameTable: []
-  externalObjects:
-  - first:
-      type: UnityEngine:Texture2D
-      assembly: UnityEngine.CoreModule
-      name: FreddyNormal
-    second: {fileID: 2800000, guid: 3e48909c1cdee3944b8f2ddfe53d6b30, type: 3}
-  - first:
-      type: UnityEngine:Texture2D
-      assembly: UnityEngine.CoreModule
-      name: Freddy_Body
-    second: {fileID: 2800000, guid: f7c349cb934bb6b4b8a30a33ff5c8c9e, type: 3}
-  - first:
-      type: UnityEngine:Texture2D
-      assembly: UnityEngine.CoreModule
-      name: Freddy_Head
-    second: {fileID: 2800000, guid: 37eb5cb3c6fffc946b215078c35a043b, type: 3}
-  - first:
-      type: UnityEngine:Texture2D
-      assembly: UnityEngine.CoreModule
-      name: Freddy_skeleton
-    second: {fileID: 2800000, guid: 57394b22dcca94d4285d4543f0d728a2, type: 3}
+  externalObjects: {}
   materials:
     materialImportMode: 2
     materialName: 0
@@ -119,9 +99,9 @@ ModelImporter:
     skeletonHasParents: 1
   lastHumanDescriptionAvatarSource: {instanceID: 0}
   autoGenerateAvatarMappingIfUnspecified: 1
-  animationType: 3
+  animationType: 2
   humanoidOversampling: 1
-  avatarSetup: 1
+  avatarSetup: 0
   addHumanoidExtraRootOnlyWhenUsingAvatar: 1
   importBlendShapeDeformPercent: 1
   remapMaterialsIfMaterialImportModeIsNone: 0
