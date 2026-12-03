@@ -7258,7 +7258,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2a652c9e867541e49b5ab3e132bea2e8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MotorcycleController
-  handlebar: {fileID: 8472713354520946934}
+  handlebar: {fileID: 5826405463632871935}
   grabbable: {fileID: 2999028017570643816}
   motor: {fileID: 0}
   maxThrottleAngle: 45
