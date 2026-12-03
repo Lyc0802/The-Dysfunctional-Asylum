@@ -53,6 +53,7 @@
     <Compile Include="Assets\Scripts\lyc\Network\Traps\NetworkRockGrab.cs" />
     <Compile Include="Assets\Scripts\lyc\Player\MonitorEffectController.cs" />
     <Compile Include="Assets\Scripts\lyc\Player\VRCameraSeatFollower.cs" />
+    <Compile Include="Assets\Scripts\lyc\Network\Traps\NetworkRock.cs" />
     <Compile Include="Assets\Scripts\lyc\Traps\bear_trap_trigger.cs" />
     <Compile Include="Assets\Scripts\lyc\ghostmove\Freddy.cs" />
     <Compile Include="Assets\Scripts\lyc\Enemy\EnemyTimedAction.cs" />
