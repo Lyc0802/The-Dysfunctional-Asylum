@@ -38,6 +38,19 @@ public class DoorFloorImpact : MonoBehaviour
     }
     public Vector3 ResolveMovement(Vector3 desiredPosition,float deltaTime)
     {
+        Vector3 position = ResolveMovement(desiredPosition, deltaTime, out float volume);
+        if (volume > 0f) PlayImpact(volume);
+        return position;
+    }
+
+    public void PlayImpact(float volume)
+    {
+        if (impactClip != null) audioSource.PlayOneShot(impactClip, volume);
+    }
+
+    public Vector3 ResolveMovement(Vector3 desiredPosition,float deltaTime,out float impactVolume)
+    {
+        impactVolume = 0f;
         Vector3 movement=desiredPosition-transform.position;
         if(box==null || !box.enabled || deltaTime<=0) return desiredPosition;
         if(Vector3.Dot(movement,Vector3.up)>=0)
@@ -72,7 +85,7 @@ public class DoorFloorImpact : MonoBehaviour
             float volume=VolumeForSpeed(speed);
             if(volume>0 && impactClip!=null && Time.time>=nextSoundTime)
             {
-                audioSource.PlayOneShot(impactClip,volume);
+                impactVolume = volume;
                 nextSoundTime=Time.time+Mathf.Max(0,soundCooldown);
             }
         }

@@ -52,9 +52,19 @@ public class NetworkBearTrapTrigger : NetworkBehaviour
 
     private void OnCollisionEnter(Collision collision)
     {
+        TryActivate(collision.collider);
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        TryActivate(other);
+    }
+
+    private void TryActivate(Collider other)
+    {
         if (!ready || !isActiveAndEnabled || !HasStateAuthority || IsActivated) return;
-        if ((targetLayers.value & (1 << collision.gameObject.layer)) == 0) return;
-        if (collision.transform.IsChildOf(Object.transform)) return;
+        if ((targetLayers.value & (1 << other.gameObject.layer)) == 0) return;
+        if (other.transform.IsChildOf(Object.transform)) return;
         Trap_activate();
         // Damage/death handling is intentionally unspecified, as in the original.
     }
@@ -66,6 +76,7 @@ public class NetworkBearTrapTrigger : NetworkBehaviour
         {
             IsActivated = true;
             activationPending = false;
+            RPC_PlaySnap();
         }
 
         if (IsActivated)
@@ -77,6 +88,12 @@ public class NetworkBearTrapTrigger : NetworkBehaviour
     public override void Render()
     {
         if (ready && isActiveAndEnabled) ApplyPose();
+    }
+
+    [Rpc(RpcSources.StateAuthority, RpcTargets.All)]
+    private void RPC_PlaySnap()
+    {
+        if (TryGetComponent<AudioSource>(out var source)) source.Play();
     }
 
     private void ApplyPose()

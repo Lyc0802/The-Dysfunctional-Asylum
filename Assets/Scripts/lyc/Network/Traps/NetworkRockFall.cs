@@ -71,6 +71,7 @@ public class NetworkRockFall : NetworkBehaviour
         {
             IsArmed = false;
             IsFalling = true;
+            RPC_PlayFall();
             TriggerTimer = TickTimer.None;
             var room=GetComponentInParent<RockTrapRoom>();
             if(room!=null) room.TriggerRoomDeaths();
@@ -84,6 +85,13 @@ public class NetworkRockFall : NetworkBehaviour
             IsFalling = false;
             CooldownTimer = TickTimer.CreateFromSeconds(Runner, Mathf.Max(0f, cooldownSeconds));
         }
+    }
+
+    [Rpc(RpcSources.StateAuthority, RpcTargets.All)]
+    private void RPC_PlayFall()
+    {
+        if (ropeGrab != null && ropeGrab.Rock != null &&
+            ropeGrab.Rock.TryGetComponent<AudioSource>(out var source)) source.Play();
     }
 
     private void OnDisable()

@@ -43,10 +43,12 @@ public class NetworkDoorSlide : NetworkBehaviour, ITransformer
     private bool ready;
     private bool trackingReady;
     private float startDistance;
+    private DoorFloorImpact floorImpact;
 
     public override void Spawned()
     {
         if (!isActiveAndEnabled) return;
+        floorImpact = GetComponent<DoorFloorImpact>();
         if (handleA == null || handleB == null || handleA == handleB ||
             !handleA.IsChildOf(transform) || !handleB.IsChildOf(transform))
         {
@@ -165,7 +167,20 @@ public class NetworkDoorSlide : NetworkBehaviour, ITransformer
             if (!heldA && !heldB && AutoReturn)
                 SlideDistance = Mathf.MoveTowards(SlideDistance, 0f, Mathf.Max(0f, returnSpeed) * Runner.DeltaTime);
         }
+        if (floorImpact != null && floorImpact.isActiveAndEnabled)
+        {
+            Vector3 desired = TopPosition + DownDirection * SlideDistance;
+            Vector3 resolved = floorImpact.ResolveMovement(desired, Runner.DeltaTime, out float volume);
+            SlideDistance = Mathf.Clamp(Vector3.Dot(resolved - TopPosition, DownDirection), 0f, maxSlideDistance);
+            if (volume > 0f) RPC_PlayImpact(volume);
+        }
         ApplyPose();
+    }
+
+    [Rpc(RpcSources.StateAuthority, RpcTargets.All)]
+    private void RPC_PlayImpact(float volume)
+    {
+        if (floorImpact != null) floorImpact.PlayImpact(volume);
     }
 
     public override void Render()
