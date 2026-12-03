@@ -58,7 +58,8 @@ public class MultiAxisRotateTransformer : MonoBehaviour, ITransformer
 
     public void BeginTransform()
     {
-        if (grabbable.GrabPoints.Count < 2) return;
+        isTransforming = false;
+        if (grabbable == null || grabbable.GrabPoints.Count < 2) return;
 
         previousGrabDirection = grabbable.GrabPoints[1].position - grabbable.GrabPoints[0].position;
         isTransforming = true;
@@ -70,9 +71,20 @@ public class MultiAxisRotateTransformer : MonoBehaviour, ITransformer
 
         Vector3 currentGrabDirection = grabbable.GrabPoints[1].position - grabbable.GrabPoints[0].position;
 
-        UpdateAxis(yAxis, Vector3.up, currentGrabDirection);
-        UpdateAxis(xAxis, Vector3.right, currentGrabDirection);
-        UpdateAxis(zAxis, Vector3.forward, currentGrabDirection);
+        // Sample every axis from the SAME pre-update pose used by ApplyTransform.
+        // target.TransformDirection includes later rotations (e.g. Z rotates X),
+        // so it does not describe the axis of the corresponding Y -> X -> Z joint.
+        Quaternion parentRotation = target.parent != null ? target.parent.rotation : Quaternion.identity;
+        Quaternion frame = initialLocalRotation;
+        Vector3 yWorldAxis = GetWorldAxis(yAxis, Vector3.up, parentRotation, frame);
+        frame = ApplyRotation(yAxis, Vector3.up, parentRotation, frame);
+        Vector3 xWorldAxis = GetWorldAxis(xAxis, Vector3.right, parentRotation, frame);
+        frame = ApplyRotation(xAxis, Vector3.right, parentRotation, frame);
+        Vector3 zWorldAxis = GetWorldAxis(zAxis, Vector3.forward, parentRotation, frame);
+
+        UpdateAxis(yAxis, yWorldAxis, currentGrabDirection);
+        UpdateAxis(xAxis, xWorldAxis, currentGrabDirection);
+        UpdateAxis(zAxis, zWorldAxis, currentGrabDirection);
 
         ApplyTransform();
 
@@ -80,11 +92,13 @@ public class MultiAxisRotateTransformer : MonoBehaviour, ITransformer
         debugAngles = new Vector3(xAxis.angle, yAxis.angle, zAxis.angle);
     }
 
-    private void UpdateAxis(AxisSettings settings, Vector3 axis, Vector3 currentGrabDirection)
+    private void UpdateAxis(AxisSettings settings, Vector3 rotationAxis, Vector3 currentGrabDirection)
     {
-        if (!settings.enabled) return;
-
-        Vector3 rotationAxis = settings.useLocal ? target.TransformDirection(axis) : axis;
+        if (!settings.enabled)
+        {
+            settings.angle = 0f;
+            return;
+        }
 
         Vector3 from = Vector3.ProjectOnPlane(previousGrabDirection, rotationAxis);
         Vector3 to = Vector3.ProjectOnPlane(currentGrabDirection, rotationAxis);
@@ -118,7 +132,7 @@ public class MultiAxisRotateTransformer : MonoBehaviour, ITransformer
     {
         if (!settings.enabled) return;
 
-        Vector3 worldAxis = settings.useLocal ? parentRotation * localRotation * axis : axis;
+        Vector3 worldAxis = GetWorldAxis(settings, axis, parentRotation, localRotation);
 
         if (settings.pivot != null)
         {
@@ -127,15 +141,24 @@ public class MultiAxisRotateTransformer : MonoBehaviour, ITransformer
             position = pivotPosition + orbitRotation * (position - pivotPosition);
         }
 
+        localRotation = ApplyRotation(settings, axis, parentRotation, localRotation);
+    }
+
+    private static Vector3 GetWorldAxis(AxisSettings settings, Vector3 axis,
+        Quaternion parentRotation, Quaternion localRotation)
+    {
+        return settings.useLocal ? parentRotation * localRotation * axis : axis;
+    }
+
+    private static Quaternion ApplyRotation(AxisSettings settings, Vector3 axis,
+        Quaternion parentRotation, Quaternion localRotation)
+    {
+        if (!settings.enabled) return localRotation;
         if (settings.useLocal)
-        {
-            localRotation *= Quaternion.AngleAxis(settings.angle, axis);
-        }
-        else
-        {
-            Vector3 parentAxis = Quaternion.Inverse(parentRotation) * axis;
-            localRotation = Quaternion.AngleAxis(settings.angle, parentAxis) * localRotation;
-        }
+            return localRotation * Quaternion.AngleAxis(settings.angle, axis);
+
+        Vector3 parentAxis = Quaternion.Inverse(parentRotation) * axis;
+        return Quaternion.AngleAxis(settings.angle, parentAxis) * localRotation;
     }
 
     public void EndTransform()
