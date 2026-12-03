@@ -7534,8 +7534,8 @@ MonoBehaviour:
     XAxis:
       ConstrainAxis: 1
       AxisRange:
-        Min: 0.1950562
-        Max: 0.1950562
+        Min: 0
+        Max: 0
     YAxis:
       ConstrainAxis: 1
       AxisRange:
@@ -7544,8 +7544,8 @@ MonoBehaviour:
     ZAxis:
       ConstrainAxis: 1
       AxisRange:
-        Min: 0.2994826
-        Max: 0.2994826
+        Min: 0
+        Max: 0
   _rotationConstraints:
     XAxis:
       ConstrainAxis: 1
