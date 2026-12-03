@@ -1,168 +1,115 @@
 using System;
-using UnityEngine;
 using Oculus.Interaction;
+using UnityEngine;
 
-public class MultiAxisRotateTransformer : MonoBehaviour, ITransformer
+/// <summary>
+/// Uses GrabFreeTransformer's rotation and rotation constraints only.
+/// Hand translation and scaling are discarded. Each parent-local Euler axis
+/// independently chooses whether its rotation also orbits an anchor.
+/// Assign this component to Grabbable's one/two grab transformer slots.
+/// </summary>
+public class MultiAxisRotateTransformer : GrabFreeTransformer, ITransformer
 {
     [Serializable]
-    public class AxisSettings
+    public class AxisAnchor
     {
-        public bool enabled = false;
-        public bool useLocal = true;
-        public Transform pivot;
-        public float minAngle = -45f;
-        public float maxAngle = 45f;
-
-        [NonSerialized] public float angle;
+        [Tooltip("Orbit the anchor when this rotation axis changes. Otherwise rotate in place.")]
+        public bool useAnchor;
+        public Transform anchor;
     }
 
-    [Header("Rotation Constraints")]
-    [SerializeField] private AxisSettings xAxis = new AxisSettings();
-    [SerializeField] private AxisSettings yAxis = new AxisSettings();
-    [SerializeField] private AxisSettings zAxis = new AxisSettings();
-
-    [Header("Debug")]
-    [SerializeField] private bool debugMode;
-    [SerializeField] private Vector3 debugAngles;
+    [Header("Per-axis Anchors (parent-local rotation axes)")]
+    [Tooltip("Rotation limits are configured above in Rotation Constraints. Position and Scale Constraints are ignored.")]
+    [SerializeField] private AxisAnchor xAxis = new AxisAnchor();
+    [SerializeField] private AxisAnchor yAxis = new AxisAnchor();
+    [SerializeField] private AxisAnchor zAxis = new AxisAnchor();
 
     private IGrabbable grabbable;
     private Transform target;
-    private Vector3 previousGrabDirection;
-    private Vector3 initialLocalPosition;
-    private Quaternion initialLocalRotation;
-    private bool isTransforming;
+    private bool transforming;
+    private int grabCount;
 
-    public void Initialize(IGrabbable grabbable)
+    // SDK methods are non-virtual; reimplement the interface used by Grabbable.
+    public new void Initialize(IGrabbable grabbable)
     {
+        EndTransform();
         this.grabbable = grabbable;
         target = grabbable.Transform;
-
-        initialLocalPosition = target.localPosition;
-        initialLocalRotation = target.localRotation;
-
-        xAxis.angle = 0f;
-        yAxis.angle = 0f;
-        zAxis.angle = 0f;
+        base.Initialize(grabbable);
     }
 
-    private void LateUpdate()
+    public new void BeginTransform()
     {
-        if (!debugMode || target == null) return;
-
-        SetAxisAngle(xAxis, debugAngles.x);
-        SetAxisAngle(yAxis, debugAngles.y);
-        SetAxisAngle(zAxis, debugAngles.z);
-
-        ApplyTransform();
+        EndTransform();
+        if (grabbable == null || grabbable.GrabPoints.Count == 0) return;
+        grabCount = grabbable.GrabPoints.Count;
+        base.BeginTransform();
+        transforming = true;
     }
 
-    public void BeginTransform()
+    public new void UpdateTransform()
     {
-        isTransforming = false;
-        if (grabbable == null || grabbable.GrabPoints.Count < 2) return;
-
-        previousGrabDirection = grabbable.GrabPoints[1].position - grabbable.GrabPoints[0].position;
-        isTransforming = true;
-    }
-
-    public void UpdateTransform()
-    {
-        if (debugMode || !isTransforming || grabbable.GrabPoints.Count < 2) return;
-
-        Vector3 currentGrabDirection = grabbable.GrabPoints[1].position - grabbable.GrabPoints[0].position;
-
-        // Sample every axis from the SAME pre-update pose used by ApplyTransform.
-        // target.TransformDirection includes later rotations (e.g. Z rotates X),
-        // so it does not describe the axis of the corresponding Y -> X -> Z joint.
-        Quaternion parentRotation = target.parent != null ? target.parent.rotation : Quaternion.identity;
-        Quaternion frame = initialLocalRotation;
-        Vector3 yWorldAxis = GetWorldAxis(yAxis, Vector3.up, parentRotation, frame);
-        frame = ApplyRotation(yAxis, Vector3.up, parentRotation, frame);
-        Vector3 xWorldAxis = GetWorldAxis(xAxis, Vector3.right, parentRotation, frame);
-        frame = ApplyRotation(xAxis, Vector3.right, parentRotation, frame);
-        Vector3 zWorldAxis = GetWorldAxis(zAxis, Vector3.forward, parentRotation, frame);
-
-        UpdateAxis(yAxis, yWorldAxis, currentGrabDirection);
-        UpdateAxis(xAxis, xWorldAxis, currentGrabDirection);
-        UpdateAxis(zAxis, zWorldAxis, currentGrabDirection);
-
-        ApplyTransform();
-
-        previousGrabDirection = currentGrabDirection;
-        debugAngles = new Vector3(xAxis.angle, yAxis.angle, zAxis.angle);
-    }
-
-    private void UpdateAxis(AxisSettings settings, Vector3 rotationAxis, Vector3 currentGrabDirection)
-    {
-        if (!settings.enabled)
+        if (!transforming) return;
+        if (grabbable.GrabPoints.Count == 0)
         {
-            settings.angle = 0f;
+            EndTransform();
             return;
         }
+        if (grabbable.GrabPoints.Count != grabCount) BeginTransform();
 
-        Vector3 from = Vector3.ProjectOnPlane(previousGrabDirection, rotationAxis);
-        Vector3 to = Vector3.ProjectOnPlane(currentGrabDirection, rotationAxis);
-
-        if (from.sqrMagnitude < 0.0004f || to.sqrMagnitude < 0.0004f) return;
-
-        float deltaAngle = Vector3.SignedAngle(from, to, rotationAxis);
-        SetAxisAngle(settings, settings.angle + deltaAngle);
-    }
-
-    private void SetAxisAngle(AxisSettings settings, float angle)
-    {
-        settings.angle = settings.enabled ? Mathf.Clamp(angle, settings.minAngle, settings.maxAngle) : 0f;
-    }
-
-    private void ApplyTransform()
-    {
+        Vector3 position = target.position;
+        Vector3 scale = target.localScale;
+        Vector3 before = target.localEulerAngles;
         Quaternion parentRotation = target.parent != null ? target.parent.rotation : Quaternion.identity;
-        Quaternion localRotation = initialLocalRotation;
-        Vector3 position = target.parent != null ? target.parent.TransformPoint(initialLocalPosition) : initialLocalPosition;
 
-        ApplyAxis(yAxis, Vector3.up, parentRotation, ref localRotation, ref position);
-        ApplyAxis(xAxis, Vector3.right, parentRotation, ref localRotation, ref position);
-        ApplyAxis(zAxis, Vector3.forward, parentRotation, ref localRotation, ref position);
+        // Snapshot before the SDK temporarily moves the target, including anchors
+        // that are children of it. External anchors are read again every update.
+        Vector3 pivotX = GetPivot(xAxis);
+        Vector3 pivotY = GetPivot(yAxis);
+        Vector3 pivotZ = GetPivot(zAxis);
 
+        base.UpdateTransform();
+        Vector3 after = target.localEulerAngles;
+        target.localScale = scale;
+
+        // Unity Euler rotation is Y * X * Z. Replace Y, then X, then Z:
+        // the X delta uses the NEW Y frame, and Z uses NEW Y and X.
+        // Consequently, when all axes share one anchor, the combined orbit is
+        // exactly finalRotation * inverse(previousRotation), not raw hand motion.
+        Quaternion yFrame = parentRotation * Quaternion.AngleAxis(after.y, Vector3.up);
+        Quaternion xFrame = yFrame * Quaternion.AngleAxis(after.x, Vector3.right);
+        Orbit(yAxis, pivotY, parentRotation * Vector3.up,
+            Mathf.DeltaAngle(before.y, after.y), ref position);
+        Orbit(xAxis, pivotX, yFrame * Vector3.right,
+            Mathf.DeltaAngle(before.x, after.x), ref position);
+        Orbit(zAxis, pivotZ, xFrame * Vector3.forward,
+            Mathf.DeltaAngle(before.z, after.z), ref position);
+
+        // No anchor means no positional contribution from that axis.
+        // Never apply the SDK's free hand translation or position constraints.
         target.position = position;
-        target.localRotation = localRotation;
     }
 
-    private void ApplyAxis(AxisSettings settings, Vector3 axis, Quaternion parentRotation, ref Quaternion localRotation, ref Vector3 position)
+    private static Vector3 GetPivot(AxisAnchor settings)
     {
-        if (!settings.enabled) return;
-
-        Vector3 worldAxis = GetWorldAxis(settings, axis, parentRotation, localRotation);
-
-        if (settings.pivot != null)
-        {
-            Vector3 pivotPosition = settings.pivot.position;
-            Quaternion orbitRotation = Quaternion.AngleAxis(settings.angle, worldAxis);
-            position = pivotPosition + orbitRotation * (position - pivotPosition);
-        }
-
-        localRotation = ApplyRotation(settings, axis, parentRotation, localRotation);
+        return settings != null && settings.useAnchor && settings.anchor != null
+            ? settings.anchor.position : Vector3.zero;
     }
 
-    private static Vector3 GetWorldAxis(AxisSettings settings, Vector3 axis,
-        Quaternion parentRotation, Quaternion localRotation)
+    private static void Orbit(AxisAnchor settings, Vector3 pivot, Vector3 worldAxis,
+        float delta, ref Vector3 position)
     {
-        return settings.useLocal ? parentRotation * localRotation * axis : axis;
+        if (settings == null || !settings.useAnchor || settings.anchor == null) return;
+        position = pivot + Quaternion.AngleAxis(delta, worldAxis) * (position - pivot);
     }
 
-    private static Quaternion ApplyRotation(AxisSettings settings, Vector3 axis,
-        Quaternion parentRotation, Quaternion localRotation)
+    public new void EndTransform()
     {
-        if (!settings.enabled) return localRotation;
-        if (settings.useLocal)
-            return localRotation * Quaternion.AngleAxis(settings.angle, axis);
-
-        Vector3 parentAxis = Quaternion.Inverse(parentRotation) * axis;
-        return Quaternion.AngleAxis(settings.angle, parentAxis) * localRotation;
+        if (!transforming) return;
+        base.EndTransform();
+        transforming = false;
+        grabCount = 0;
     }
 
-    public void EndTransform()
-    {
-        isTransforming = false;
-    }
+    private void OnDisable() => EndTransform();
 }
