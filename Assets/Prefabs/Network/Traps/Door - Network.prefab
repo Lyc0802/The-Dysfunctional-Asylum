@@ -641,7 +641,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 001cb700b22571c4f998df5149560956, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GrabSync
-  grabbable: {fileID: 0}
+  grabbable: {fileID: 7135763104591370125}
   controllerGrabs: []
   handGrabs: []
 --- !u!114 &7135763104591370125
@@ -934,7 +934,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 001cb700b22571c4f998df5149560956, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GrabSync
-  grabbable: {fileID: 0}
+  grabbable: {fileID: 8694227800009951221}
   controllerGrabs: []
   handGrabs: []
 --- !u!114 &8694227800009951221
