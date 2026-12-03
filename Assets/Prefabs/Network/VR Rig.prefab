@@ -7458,26 +7458,66 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 88864ec7f10811c4ca17ec36f63d9479, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MultiAxisRotateTransformer
+  _positionConstraints:
+    ConstraintsAreRelative: 1
+    XAxis:
+      ConstrainAxis: 0
+      AxisRange:
+        Min: 0
+        Max: 0
+    YAxis:
+      ConstrainAxis: 0
+      AxisRange:
+        Min: 0
+        Max: 0
+    ZAxis:
+      ConstrainAxis: 0
+      AxisRange:
+        Min: 0
+        Max: 0
+  _rotationConstraints:
+    XAxis:
+      ConstrainAxis: 0
+      AxisRange:
+        Min: 0
+        Max: 0
+    YAxis:
+      ConstrainAxis: 1
+      AxisRange:
+        Min: -45
+        Max: 0
+    ZAxis:
+      ConstrainAxis: 1
+      AxisRange:
+        Min: -35
+        Max: 35
+  _scaleConstraints:
+    ConstraintsAreRelative: 0
+    XAxis:
+      ConstrainAxis: 0
+      AxisRange:
+        Min: 1
+        Max: 1
+    YAxis:
+      ConstrainAxis: 0
+      AxisRange:
+        Min: 1
+        Max: 1
+    ZAxis:
+      ConstrainAxis: 0
+      AxisRange:
+        Min: 1
+        Max: 1
+  _resetScaleResponsivenessOnConstraintOvershoot: 0
   xAxis:
-    enabled: 0
-    useLocal: 1
-    pivot: {fileID: 0}
-    minAngle: 0
-    maxAngle: 0
+    useAnchor: 0
+    anchor: {fileID: 0}
   yAxis:
-    enabled: 1
-    useLocal: 1
-    pivot: {fileID: 0}
-    minAngle: -45
-    maxAngle: 0
+    useAnchor: 0
+    anchor: {fileID: 0}
   zAxis:
-    enabled: 1
-    useLocal: 1
-    pivot: {fileID: 7605791587727112751}
-    minAngle: -35
-    maxAngle: 35
-  debugMode: 0
-  debugAngles: {x: 0, y: 0, z: 0}
+    useAnchor: 1
+    anchor: {fileID: 7605791587727112751}
 --- !u!54 &426319628265490167
 Rigidbody:
   m_ObjectHideFlags: 0
