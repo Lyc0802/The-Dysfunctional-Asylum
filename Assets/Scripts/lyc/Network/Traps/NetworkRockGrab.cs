@@ -50,17 +50,7 @@ public class NetworkRockGrab : NetworkBehaviour
         {
             Debug.LogError("Assign rock, ropes, Grabbable, GrabSync and NetworkRockFall.", this);
             enabled = false;
-            return;
         }
-        initialRockPosition = Rock.transform.position;
-        initialRopePosition = rock_rope.transform.position;
-        initialRopeScale = rock_rope.transform.localScale;
-        initialHandlePosition = This_rope.transform.position;
-        unitsPerScale = rock_rope.transform.TransformVector(Vector3.up).magnitude /
-            Mathf.Max(Mathf.Abs(initialRopeScale.y), 0.0001f);
-        unitsPerScale = Mathf.Max(unitsPerScale, 0.0001f);
-        maximumHeight = Mathf.Min(Mathf.Max(0f, maxLiftHeight),
-            Mathf.Max(0f, initialRopeScale.y * 2f * unitsPerScale - 0.01f));
     }
 
     public override void Spawned()
@@ -72,6 +62,18 @@ public class NetworkRockGrab : NetworkBehaviour
             enabled = false;
             return;
         }
+
+        initialRockPosition = Rock.transform.position;
+        initialRopePosition = rock_rope.transform.position;
+        initialRopeScale = rock_rope.transform.localScale;
+        initialHandlePosition = This_rope.transform.position;
+
+        unitsPerScale = rock_rope.transform.TransformVector(Vector3.up).magnitude /
+            Mathf.Max(Mathf.Abs(initialRopeScale.y), 0.0001f);
+        unitsPerScale = Mathf.Max(unitsPerScale, 0.0001f);
+        maximumHeight = Mathf.Min(Mathf.Max(0f, maxLiftHeight),
+            Mathf.Max(0f, initialRopeScale.y * 2f * unitsPerScale - 0.01f));
+
         Ready = true;
         ApplyRockPose();
     }
