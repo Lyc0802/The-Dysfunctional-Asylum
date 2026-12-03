@@ -8,6 +8,14 @@ public class GeneratorLocalSlide : MonoBehaviour, ITransformer
     public float minOffset = -0.5f;
     public float maxOffset = 1.5f;
 
+    private NetworkGenerator networkGenerator;
+    private bool wasApproved;
+
+    public Vector3 Origin => origin;
+    public Vector3 Axis => axis;
+    public Quaternion Rotation => rotation;
+    public bool IsInitialized => grabbable != null;
+
     private IGrabbable grabbable;
     private Transform railFrame;
     private Vector3 origin;
@@ -19,6 +27,7 @@ public class GeneratorLocalSlide : MonoBehaviour, ITransformer
     public void Initialize(IGrabbable target)
     {
         grabbable = target;
+        networkGenerator = target.Transform.GetComponentInParent<NetworkGenerator>();
         railFrame = target.Transform.parent;
         origin = target.Transform.localPosition;
         rotation = target.Transform.localRotation;
@@ -30,6 +39,7 @@ public class GeneratorLocalSlide : MonoBehaviour, ITransformer
 
     public void BeginTransform()
     {
+        wasApproved = false;
         if (grabbable.GrabPoints.Count == 0) return;
         grabStart = Vector3.Dot(ToRailSpace(grabbable.GrabPoints[0].position), axis);
         offsetStart = Vector3.Dot(grabbable.Transform.localPosition - origin, axis);
@@ -38,6 +48,19 @@ public class GeneratorLocalSlide : MonoBehaviour, ITransformer
     public void UpdateTransform()
     {
         if (grabbable.GrabPoints.Count == 0) return;
+        if (networkGenerator != null)
+        {
+            if (!networkGenerator.CanMoveHandle)
+            {
+                wasApproved = false;
+                return;
+            }
+            if (!wasApproved)
+            {
+                BeginTransform();
+                wasApproved = true;
+            }
+        }
         float handPosition = Vector3.Dot(ToRailSpace(grabbable.GrabPoints[0].position), axis);
         float offset = Mathf.Clamp(offsetStart + handPosition - grabStart,
             Mathf.Min(minOffset, maxOffset), Mathf.Max(minOffset, maxOffset));
@@ -45,5 +68,5 @@ public class GeneratorLocalSlide : MonoBehaviour, ITransformer
         grabbable.Transform.localRotation = rotation;
     }
 
-    public void EndTransform() { }
+    public void EndTransform() { wasApproved = false; }
 }

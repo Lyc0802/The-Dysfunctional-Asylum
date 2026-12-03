@@ -22,6 +22,13 @@ public class GrabSync : NetworkBehaviour
     [Networked] public PlayerRef CurrentGrabber { get; private set; }
     [Networked] private int GrabRequestId { get; set; }
 
+    // Include the reservation ID in gameplay messages to reject an older grab's input.
+    public int CurrentRequestId => ready ? GrabRequestId : 0;
+
+    public bool OwnsReservation(PlayerRef player, int requestId) =>
+        ready && isActiveAndEnabled && player != PlayerRef.None && requestId != 0 &&
+        CurrentGrabber == player && GrabRequestId == requestId && IsVRPlayer(player);
+
     public bool IsOccupied => ready && CurrentGrabber != PlayerRef.None;
     public bool CanApplyGrab => ready && isActiveAndEnabled && localRequestActive &&
         approvedRequestId == localRequestId && CurrentGrabber == Runner.LocalPlayer &&
