@@ -20,6 +20,8 @@ public class NetworkBearTrapTrigger : NetworkBehaviour
     private bool activationPending;
     private Quaternion initialRotation1;
     private Quaternion initialRotation2;
+    [SerializeField] private AudioSource audioSource;
+
 
     private void Awake()
     {
@@ -66,6 +68,7 @@ public class NetworkBearTrapTrigger : NetworkBehaviour
         if ((targetLayers.value & (1 << other.gameObject.layer)) == 0) return;
         if (other.transform.IsChildOf(Object.transform)) return;
         Trap_activate();
+        RPC_PlayAudio();
         // Damage/death handling is intentionally unspecified, as in the original.
     }
 
@@ -109,5 +112,11 @@ public class NetworkBearTrapTrigger : NetworkBehaviour
     {
         ready = false;
         activationPending = false;
+    }
+
+    [Rpc(RpcSources.StateAuthority, RpcTargets.All)]
+    public void RPC_PlayAudio()
+    {
+        audioSource.Play();
     }
 }

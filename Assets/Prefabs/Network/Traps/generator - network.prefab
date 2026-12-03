@@ -238,7 +238,6 @@ GameObject:
   - component: {fileID: 1029947834533408492}
   - component: {fileID: 5665899282429618740}
   - component: {fileID: 1776331622346108228}
-  - component: {fileID: 4455688761162649302}
   - component: {fileID: 46531751464443068}
   - component: {fileID: 4025178124276632702}
   - component: {fileID: 6170773315799985878}
@@ -247,6 +246,7 @@ GameObject:
   - component: {fileID: 8700963961678947193}
   - component: {fileID: 6330908262262728323}
   - component: {fileID: 7331017229618635825}
+  - component: {fileID: 5874278963097911904}
   m_Layer: 0
   m_Name: handle
   m_TagString: Untagged
@@ -349,29 +349,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &4455688761162649302
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6230130925777845055}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6dd5e14c61642c04ebf090b23905018c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: '::'
-  slider: {fileID: 3173799961917577368}
-  battery: 0
-  minimumSpeed: 0.8
-  chargePerUnit: 20
-  feedbackInterval: 0.2
-  onCharge:
-    m_PersistentCalls:
-      m_Calls: []
-  onBatteryChanged:
-    m_PersistentCalls:
-      m_Calls: []
 --- !u!114 &46531751464443068
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -525,7 +502,7 @@ MonoBehaviour:
   _whenSelect:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 4455688761162649302}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: generator, Assembly-CSharp
         m_MethodName: BeginHold
         m_Mode: 1
@@ -540,7 +517,7 @@ MonoBehaviour:
   _whenUnselect:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 4455688761162649302}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: generator, Assembly-CSharp
         m_MethodName: EndHold
         m_Mode: 1
@@ -558,7 +535,7 @@ MonoBehaviour:
   _whenCancel:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 4455688761162649302}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: generator, Assembly-CSharp
         m_MethodName: EndHold
         m_Mode: 1
@@ -598,6 +575,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   _HandleOffset: 0
+  audioSource: {fileID: 0}
 --- !u!114 &7331017229618635825
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -613,6 +591,103 @@ MonoBehaviour:
   grabbable: {fileID: 6170773315799985878}
   controllerGrabs: []
   handGrabs: []
+--- !u!82 &5874278963097911904
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6230130925777845055}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 8300000, guid: c9d5a8fb88999f14eb39947224496e95, type: 3}
+  m_PlayOnAwake: 1
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &6476690144273282450
 GameObject:
   m_ObjectHideFlags: 0

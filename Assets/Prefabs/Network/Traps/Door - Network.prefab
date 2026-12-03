@@ -243,8 +243,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NetworkDoorSlide
   handleA: {fileID: 1064888602}
   handleB: {fileID: 1704020701}
-  grabSyncA: {fileID: 0}
-  grabSyncB: {fileID: 0}
+  grabSyncA: {fileID: 3000000004}
+  grabSyncB: {fileID: 3000000014}
   maxSlideDistance: 3
   maxSlideSpeed: 0.3
   autoReturn: 1

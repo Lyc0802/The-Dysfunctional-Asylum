@@ -52,11 +52,33 @@ public class NetworkGenerator : NetworkBehaviour
     private bool ManagerReady => gameManager != null && gameManager.Object != null &&
         gameManager.Object.IsValid && gameManager.Runner == Runner;
 
+    [Header("Handle movement audio (uses AudioSource.clip)")]
+    [SerializeField] private AudioSource audioSource;
+    [SerializeField, Min(0.001f)] private float audioMovementThreshold = 0.002f;
+    [SerializeField, Min(0f)] private float audioHoldSeconds = 0.12f;
+    [SerializeField, Min(0.01f)] private float audioFadeSeconds = 0.1f;
+
+    private float audioVolume;
+    private float audioOffset;
+    private float audioMovingUntil;
+    private bool audioSampling;
+    private PlayerRef audioGrabber;
+    private int audioRequest;
+
+
     private void Awake()
     {
         if (slider == null) slider = transform;
         if (slide == null) slide = slider.GetComponent<GeneratorLocalSlide>();
         if (grabSync == null) grabSync = GetComponent<GrabSync>();
+        if (audioSource == null) audioSource = GetComponent<AudioSource>();
+        if (audioSource != null)
+        {
+            audioVolume = audioSource.volume;
+            audioSource.playOnAwake = false;
+            audioSource.loop = true;
+            StopMovementAudio();
+        }
     }
 
     public override void Spawned()
@@ -88,7 +110,12 @@ public class NetworkGenerator : NetworkBehaviour
 
     private void LateUpdate()
     {
-        if (!ready || !slide.IsInitialized) return;
+        if (!ready || !slide.IsInitialized)
+        {
+            StopMovementAudio();
+            return;
+        }
+        UpdateMovementAudio();
         if (gameManager == null) gameManager = GameManager.Instance;
 
         if (!CanMoveHandle)
@@ -178,11 +205,64 @@ public class NetworkGenerator : NetworkBehaviour
         }
     }
 
-    private void OnDisable() { sampling = false; }
+    private void UpdateMovementAudio()
+    {
+        if (audioSource == null || audioSource.clip == null) return;
+
+        // Local hands respond immediately; other peers use the already replicated
+        // offset. No audio RPC or battery/charging event is needed.
+        float offset = CanMoveHandle ? ReadOffset() : HandleOffset;
+        bool held = grabSync.isActiveAndEnabled && grabSync.IsOccupied;
+        if (!held)
+        {
+            audioSampling = false;
+            audioMovingUntil = 0f;
+        }
+        else if (!audioSampling || audioGrabber != grabSync.CurrentGrabber ||
+            audioRequest != grabSync.CurrentRequestId)
+        {
+            // Establish a baseline on spawn/regrab, without sounding a position snap.
+            audioSampling = true;
+            audioGrabber = grabSync.CurrentGrabber;
+            audioRequest = grabSync.CurrentRequestId;
+            audioOffset = offset;
+            audioMovingUntil = 0f;
+        }
+        else if (Mathf.Abs(offset - audioOffset) >= Mathf.Max(0.001f, audioMovementThreshold))
+        {
+            audioOffset = offset;
+            // Bridge gaps between replicated samples; also lets slow movement
+            // accumulate past the jitter threshold independently of charging speed.
+            float hold = Mathf.Max(audioHoldSeconds, 2f / Mathf.Clamp(updatesPerSecond, 5f, 60f));
+            audioMovingUntil = Time.unscaledTime + hold;
+        }
+
+        bool moving = held && Time.unscaledTime < audioMovingUntil;
+        if (moving && !audioSource.isPlaying) audioSource.Play();
+        audioSource.volume = Mathf.MoveTowards(audioSource.volume, moving ? audioVolume : 0f,
+            audioVolume * Time.unscaledDeltaTime / Mathf.Max(0.01f, audioFadeSeconds));
+        if (!moving && audioSource.volume <= 0f && audioSource.isPlaying) audioSource.Stop();
+    }
+
+    private void StopMovementAudio()
+    {
+        audioSampling = false;
+        audioMovingUntil = 0f;
+        if (audioSource == null) return;
+        audioSource.Stop();
+        audioSource.volume = 0f;
+    }
+
+    private void OnDisable()
+    {
+        sampling = false;
+        StopMovementAudio();
+    }
 
     public override void Despawned(NetworkRunner runner, bool hasState)
     {
         ready = false;
         sampling = false;
+        StopMovementAudio();
     }
 }

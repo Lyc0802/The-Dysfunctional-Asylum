@@ -37,7 +37,7 @@ public class MotorcycleController : MonoBehaviour
     private void LateUpdate()
     {
         if (grabbable == null || handlebar == null) return;
-        // UpdateHandlebar(Time.deltaTime);
+        UpdateHandlebar(Time.deltaTime);
     }
 
     public void UpdateHandlebar(float dt)
