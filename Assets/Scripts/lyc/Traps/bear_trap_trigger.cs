@@ -8,6 +8,11 @@ public class bear_trap_trigger : MonoBehaviour
 
     private LayerMask targetLayers;
 
+    private void Awake()
+    {
+        targetLayers = LayerMask.GetMask("Player", "Enemy");
+    }
+
     private bool F = false;
     private float time_start = 0f;
 
@@ -15,34 +20,26 @@ public class bear_trap_trigger : MonoBehaviour
 
     public void Trap_activate()
     {
+        if (F) return;
         F = true;
         time_start = Time.time;
+        if (TryGetComponent<AudioSource>(out var source)) source.Play();
     }
 
 
     public void OnCollisionEnter(Collision collision)
     {
-        
-        if ((targetLayers.value &
-             (1 << collision.gameObject.layer)) == 0)
-        {
-            return;
-        }
-        
-        if (F)
-        {
-            return;
-        }
-        Trap_activate();
-        //add kill script here
+        TryActivate(collision.gameObject);
     }
 
-
-
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    private void OnTriggerEnter(Collider other)
     {
-        
+        TryActivate(other.gameObject);
+    }
+
+    private void TryActivate(GameObject other)
+    {
+        if ((targetLayers.value & (1 << other.layer)) != 0) Trap_activate();
     }
 
     // Update is called once per frame

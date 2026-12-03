@@ -88,6 +88,7 @@
     <Compile Include="Assets\Scripts\lyc\Player\VRModel.cs" />
     <Compile Include="Assets\Scripts\lyc\Network\PlayerVoiceAudio.cs" />
     <Compile Include="Assets\Scripts\lyc\Enemy\EnemyPatrolDemo.cs" />
+    <Compile Include="Assets\Scripts\lyc\Network\Traps\NetworkGenerator.cs" />
     <Compile Include="Assets\Scripts\lyc\Player\MultiAxisRotateTransformer.cs" />
     <Compile Include="Assets\Scripts\lyc\Player\TransformTunneling.cs" />
     <Compile Include="Assets\Scripts\Map\DoorCutter.cs" />
@@ -108,6 +109,7 @@
     <Compile Include="Assets\MRTK-Keyboard-main\MRTK\SDK\Experimental\NonNativeKeyboard\Scripts\AxisSlider.cs" />
     <Compile Include="Assets\MRTK-Keyboard-main\MRTK\SDK\Experimental\NonNativeKeyboard\Scripts\CapsLockHighlight.cs" />
     <Compile Include="Assets\Scripts\lyc\Enemy\EnemyDemoPlayer.cs" />
+    <Compile Include="Assets\Scripts\lyc\Traps\DoorFloorImpact.cs" />
     <Compile Include="Assets\Scripts\lyc\Menu\MainMenuPC.cs" />
     <Compile Include="Assets\Scripts\lyc\Network\VoiceChatManager.cs" />
     <Compile Include="Assets\Scripts\lyc\Enemy\EnemyDeathRespawn.cs" />

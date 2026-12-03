@@ -28,11 +28,13 @@ public class Door_slide : MonoBehaviour, ITransformer
     private float startDistance;
     private float slideDistance;
     private bool trackingReady;
+    private DoorFloorImpact floorImpact;
 
     private void Awake()
     {
         topPosition = transform.position;
         downDirection = -transform.up.normalized;
+        floorImpact=GetComponent<DoorFloorImpact>();
         if (handleA == null || handleB == null || handleA == handleB ||
             !handleA.IsChildOf(transform) || !handleB.IsChildOf(transform))
         {
@@ -95,7 +97,10 @@ public class Door_slide : MonoBehaviour, ITransformer
             if (!heldA && !heldB && autoReturn)
                 slideDistance = Mathf.MoveTowards(slideDistance, 0f, Mathf.Max(0f, returnSpeed) * Time.deltaTime);
         }
-        transform.position = topPosition + downDirection * slideDistance;
+        Vector3 desiredPosition=topPosition+downDirection*slideDistance;
+        transform.position=floorImpact!=null && floorImpact.isActiveAndEnabled
+            ? floorImpact.ResolveMovement(desiredPosition,Time.deltaTime) : desiredPosition;
+        slideDistance=Mathf.Clamp(Vector3.Dot(transform.position-topPosition,downDirection),0,maxSlideDistance);
     }
 
     public void EnableAutoReturn() => autoReturn = true;

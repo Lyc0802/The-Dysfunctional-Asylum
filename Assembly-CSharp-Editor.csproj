@@ -52,6 +52,7 @@
     <Compile Include="Assets\Scripts\lyc\Enemy\Editor\EnemyNoisePlayVerification.cs" />
     <Compile Include="Assets\Scripts\lyc\Enemy\Editor\FreddyEnemyBuilder.cs" />
     <Compile Include="Assets\TutorialInfo\Scripts\Editor\ReadmeEditor.cs" />
+    <Compile Include="Assets\Scripts\lyc\Traps\Editor\DoorImpactSetup.cs" />
     <Compile Include="Assets\Editor\CustomHandVisualEditor.cs" />
     <Compile Include="Assets\Scripts\lyc\Enemy\Editor\EnemyPatrolPlayVerification.cs" />
     <Compile Include="Assets\Scripts\lyc\Enemy\Editor\EnemyPatrolDemoBuilder.cs" />
