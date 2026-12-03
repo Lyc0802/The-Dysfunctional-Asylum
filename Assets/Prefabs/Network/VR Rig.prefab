@@ -7382,6 +7382,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: escooter-t
       objectReference: {fileID: 0}
+    - target: {fileID: 7295652041483278707, guid: 55984b9bfbcb00c4495555e007416d47, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 9112401980833329473, guid: 55984b9bfbcb00c4495555e007416d47, type: 3}
       propertyPath: m_LocalRotation.w
       value: 1
@@ -7472,7 +7476,7 @@ MonoBehaviour:
     pivot: {fileID: 7605791587727112751}
     minAngle: -35
     maxAngle: 35
-  debugMode: 1
+  debugMode: 0
   debugAngles: {x: 0, y: 0, z: 0}
 --- !u!54 &426319628265490167
 Rigidbody:
