@@ -74,7 +74,7 @@ public class NetworkRockFall : NetworkBehaviour
             RPC_PlayFall();
             TriggerTimer = TickTimer.None;
             var room=GetComponentInParent<RockTrapRoom>();
-            if(room!=null) room.TriggerRoomDeaths();
+            if(room!=null) room.TriggerRoomDeaths(transform.position);
         }
         triggerPending = false;
         if (!IsFalling) return;

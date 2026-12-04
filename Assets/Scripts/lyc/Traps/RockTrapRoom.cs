@@ -5,13 +5,19 @@ using Asylum.Enemies;
 [DisallowMultipleComponent]
 public class RockTrapRoom : MonoBehaviour
 {
-    [Tooltip("Room number affected when falling starts. 0 leaves room damage unconfigured.")]
+    [Tooltip("Room affected when falling starts. 0 detects the room containing the fall trigger.")]
     [Range(0,10)] public int roomId;
     private bool triggering;
 
     public int TriggerRoomDeaths()
     {
-        if(roomId<=0 || triggering) return 0;
+        return TriggerRoomDeaths(transform.position);
+    }
+
+    public int TriggerRoomDeaths(Vector3 triggerPosition)
+    {
+        int affectedRoom = roomId > 0 ? roomId : EnemyRoomVolume.FindRoom(triggerPosition);
+        if(affectedRoom<=0 || triggering) return 0;
         triggering=true;
         try
         {
@@ -22,8 +28,8 @@ public class RockTrapRoom : MonoBehaviour
         var victims=new System.Collections.Generic.List<EnemyPatrolBrain>();
         foreach(var enemy in enemies)
         {
-            if(!enemy.CanRespawn || enemy.Action==EnemyAction.Vent || enemy.Action==EnemyAction.Departed) continue;
-            if(EnemyRoomVolume.FindRoom(enemy.transform.position)==roomId) victims.Add(enemy);
+            if(!enemy.CanRespawn) continue;
+            if(EnemyRoomVolume.FindRoom(enemy.transform.position)==affectedRoom) victims.Add(enemy);
         }
         foreach(var enemy in victims)
         {

@@ -1,4 +1,4 @@
-using Unity.Collections;
+using Asylum.Enemies;
 using UnityEngine;
 
 public class bear_trap_trigger : MonoBehaviour
@@ -15,12 +15,21 @@ public class bear_trap_trigger : MonoBehaviour
 
     private bool F = false;
     private float time_start = 0f;
+    private EnemyDeathRespawn victim;
+    private int capturedDeathCount;
 
 
 
     public void Trap_activate()
     {
         if (F) return;
+        Activate(EnemyDeathRespawn.FindTouchingEnemy(GetComponent<Collider>()));
+    }
+
+    private void Activate(EnemyDeathRespawn enemy)
+    {
+        victim = enemy;
+        if (victim != null) capturedDeathCount = victim.DeathCount;
         F = true;
         time_start = Time.time;
         if (TryGetComponent<AudioSource>(out var source)) source.Play();
@@ -29,22 +38,30 @@ public class bear_trap_trigger : MonoBehaviour
 
     public void OnCollisionEnter(Collision collision)
     {
-        TryActivate(collision.gameObject);
+        TryActivate(collision.collider);
     }
 
     private void OnTriggerEnter(Collider other)
     {
-        TryActivate(other.gameObject);
+        TryActivate(other);
     }
 
-    private void TryActivate(GameObject other)
+    private void TryActivate(Collider other)
     {
-        if ((targetLayers.value & (1 << other.layer)) != 0) Trap_activate();
+        if (F) return;
+        var enemy = EnemyDeathRespawn.FromCollider(other);
+        if (enemy != null || (targetLayers.value & (1 << other.gameObject.layer)) != 0) Activate(enemy);
     }
 
     // Update is called once per frame
     void Update()
     {
+        if (victim != null && Time.time - time_start >= 0.5f)
+        {
+            var captured = victim;
+            victim = null;
+            if (captured.DeathCount == capturedDeathCount) captured.DieAndRespawn();
+        }
         if(F==true && Time.time-time_start<=0.5)
         {
             Trap_1.transform.localRotation = Quaternion.Euler(0f, 90*Time.time-time_start/0.5f, 0f);

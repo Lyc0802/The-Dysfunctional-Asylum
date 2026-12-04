@@ -1,4 +1,6 @@
 using UnityEngine;
+using Asylum.Enemies;
+using System.Collections.Generic;
 
 // Door_slide supplies its intended displacement before moving the Transform.
 // Sweeping the box catches floor impacts even when a fast pull crosses the floor
@@ -8,6 +10,9 @@ using UnityEngine;
 public class DoorFloorImpact : MonoBehaviour
 {
     public AudioClip impactClip;
+    [Min(0f), Tooltip("Maximum gap in metres between the door and the floor for contact to kill an enemy.")]
+    public float killFloorDistance = 0.3f;
+    public AudioClip killClip;
     [Tooltip("Optional explicit floor; when empty, use Floor Layers and upward-facing surfaces.")]
     public Collider floorCollider;
     public LayerMask floorLayers=1;
@@ -24,6 +29,9 @@ public class DoorFloorImpact : MonoBehaviour
     private AudioSource audioSource;
     private bool grounded;
     private float lifted,nextSoundTime;
+    private Collider[] contacts = new Collider[16];
+    private readonly HashSet<EnemyDeathRespawn> touching = new HashSet<EnemyDeathRespawn>();
+    private readonly HashSet<EnemyDeathRespawn> killed = new HashSet<EnemyDeathRespawn>();
 
     private void Awake()
     {
@@ -48,6 +56,72 @@ public class DoorFloorImpact : MonoBehaviour
         if (impactClip != null) audioSource.PlayOneShot(impactClip, volume);
     }
 
+    public void PlayKillSound()
+    {
+        if (killClip != null) audioSource.PlayOneShot(killClip);
+    }
+
+    public bool KillTouchingEnemies()
+    {
+        if (box == null || !box.enabled) return false;
+        Vector3 center = box.transform.TransformPoint(box.center);
+        Vector3 half = WorldHalfExtents() + Vector3.one * Physics.defaultContactOffset;
+        int count;
+        while ((count = Physics.OverlapBoxNonAlloc(center, half, contacts, box.transform.rotation,
+                   Physics.AllLayers, QueryTriggerInteraction.Collide)) == contacts.Length)
+            System.Array.Resize(ref contacts, contacts.Length * 2);
+
+        touching.Clear();
+        for (int i = 0; i < count; i++)
+        {
+            var enemy = EnemyDeathRespawn.FromCollider(contacts[i]);
+            if (enemy != null) touching.Add(enemy);
+        }
+        killed.IntersectWith(touching);
+        if (touching.Count == 0) return false;
+        float skin = Mathf.Max(.001f, contactSkin);
+        if (float.IsPositiveInfinity(FloorHitDistance(Vector3.down, Mathf.Max(0f, killFloorDistance) + skin, skin)))
+        {
+            killed.Clear();
+            return false;
+        }
+        bool anyKilled = false;
+        foreach (var enemy in touching)
+        {
+            if (enemy != null && !killed.Contains(enemy) && enemy.DieAndRespawn())
+            {
+                killed.Add(enemy);
+                anyKilled = true;
+            }
+        }
+        return anyKilled;
+    }
+
+    private Vector3 WorldHalfExtents()
+    {
+        Vector3 scale = box.transform.lossyScale;
+        return Vector3.Scale(box.size * .5f, new Vector3(Mathf.Abs(scale.x), Mathf.Abs(scale.y), Mathf.Abs(scale.z)));
+    }
+
+    private float FloorHitDistance(Vector3 direction, float length, float skin)
+    {
+        Vector3 half = Vector3.Max(Vector3.one * .001f, WorldHalfExtents() - Vector3.one * skin);
+        Vector3 center = box.transform.TransformPoint(box.center);
+        int mask = floorCollider != null ? 1 << floorCollider.gameObject.layer : floorLayers.value;
+        var hits = Physics.BoxCastAll(center, half, direction, box.transform.rotation, length, mask,
+            QueryTriggerInteraction.Ignore);
+        float distance = float.PositiveInfinity;
+        foreach (var hit in hits)
+        {
+            if (hit.collider.transform.IsChildOf(transform)) continue;
+            if (floorCollider != null && hit.collider != floorCollider) continue;
+            if (floorCollider == null && hit.collider.GetComponentInParent<EnemyPatrolBrain>() != null) continue;
+            if (Vector3.Dot(hit.normal, Vector3.up) < .5f) continue;
+            distance = Mathf.Min(distance, hit.distance);
+        }
+        return distance;
+    }
+
     public Vector3 ResolveMovement(Vector3 desiredPosition,float deltaTime,out float impactVolume)
     {
         impactVolume = 0f;
@@ -62,20 +136,7 @@ public class DoorFloorImpact : MonoBehaviour
         float length=movement.magnitude;
         if(length<.000001f) return desiredPosition;
         float skin=Mathf.Max(.001f,contactSkin);
-        Vector3 scale=box.transform.lossyScale;
-        Vector3 half=Vector3.Scale(box.size*.5f,new Vector3(Mathf.Abs(scale.x),Mathf.Abs(scale.y),Mathf.Abs(scale.z)));
-        half=new Vector3(Mathf.Max(.001f,half.x-skin),Mathf.Max(.001f,half.y-skin),Mathf.Max(.001f,half.z-skin));
-        Vector3 center=box.transform.TransformPoint(box.center);
-        int mask=floorCollider!=null ? 1<<floorCollider.gameObject.layer : floorLayers.value;
-        var hits=Physics.BoxCastAll(center,half,movement/length,box.transform.rotation,length+skin,mask,QueryTriggerInteraction.Ignore);
-        float distance=float.PositiveInfinity;
-        foreach(var hit in hits)
-        {
-            if(hit.collider.transform.IsChildOf(transform)) continue;
-            if(floorCollider!=null && hit.collider!=floorCollider) continue;
-            if(Vector3.Dot(hit.normal,Vector3.up)<.5f) continue;
-            distance=Mathf.Min(distance,hit.distance);
-        }
+        float distance = FloorHitDistance(movement / length, length + skin, skin);
         if(float.IsPositiveInfinity(distance)) return desiredPosition;
         // Account for the slightly shrunken cast shape; stop the real box on the floor.
         float allowed=Mathf.Clamp(distance-skin,0,length);

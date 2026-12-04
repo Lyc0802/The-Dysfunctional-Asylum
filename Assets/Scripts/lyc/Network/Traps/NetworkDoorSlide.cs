@@ -175,6 +175,14 @@ public class NetworkDoorSlide : NetworkBehaviour, ITransformer
             if (volume > 0f) RPC_PlayImpact(volume);
         }
         ApplyPose();
+        if (floorImpact != null && floorImpact.isActiveAndEnabled && floorImpact.KillTouchingEnemies())
+            RPC_PlayKillSound();
+    }
+
+    [Rpc(RpcSources.StateAuthority, RpcTargets.All)]
+    private void RPC_PlayKillSound()
+    {
+        if (floorImpact != null) floorImpact.PlayKillSound();
     }
 
     [Rpc(RpcSources.StateAuthority, RpcTargets.All)]

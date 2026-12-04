@@ -1,4 +1,5 @@
 using Fusion;
+using Asylum.Enemies;
 using UnityEngine;
 
 /// <summary>
@@ -18,6 +19,9 @@ public class NetworkBearTrapTrigger : NetworkBehaviour
     private const float CloseDuration = 0.5f;
     private bool ready;
     private bool activationPending;
+    private EnemyDeathRespawn victim;
+    private int capturedDeathCount;
+    private TickTimer killTimer;
     private Quaternion initialRotation1;
     private Quaternion initialRotation2;
     [SerializeField] private AudioSource audioSource;
@@ -40,6 +44,8 @@ public class NetworkBearTrapTrigger : NetworkBehaviour
         }
 
         activationPending = false;
+        victim = null;
+        killTimer = TickTimer.None;
         ready = true;
         ApplyPose();
     }
@@ -48,7 +54,14 @@ public class NetworkBearTrapTrigger : NetworkBehaviour
     // matching NetworkRockFall's host-only activation entry points.
     public void Trap_activate()
     {
-        if (!ready || !isActiveAndEnabled || !HasStateAuthority || IsActivated) return;
+        if (!ready || !isActiveAndEnabled || !HasStateAuthority || IsActivated || activationPending) return;
+        QueueActivation(EnemyDeathRespawn.FindTouchingEnemy(GetComponent<Collider>()));
+    }
+
+    private void QueueActivation(EnemyDeathRespawn enemy)
+    {
+        victim = enemy;
+        if (enemy != null) capturedDeathCount = enemy.DeathCount;
         activationPending = true;
     }
 
@@ -64,12 +77,11 @@ public class NetworkBearTrapTrigger : NetworkBehaviour
 
     private void TryActivate(Collider other)
     {
-        if (!ready || !isActiveAndEnabled || !HasStateAuthority || IsActivated) return;
-        if ((targetLayers.value & (1 << other.gameObject.layer)) == 0) return;
+        if (!ready || !isActiveAndEnabled || !HasStateAuthority || IsActivated || activationPending) return;
         if (other.transform.IsChildOf(Object.transform)) return;
-        Trap_activate();
-        RPC_PlayAudio();
-        // Damage/death handling is intentionally unspecified, as in the original.
+        var enemy = EnemyDeathRespawn.FromCollider(other);
+        if (enemy != null || (targetLayers.value & (1 << other.gameObject.layer)) != 0)
+            QueueActivation(enemy);
     }
 
     public override void FixedUpdateNetwork()
@@ -79,7 +91,15 @@ public class NetworkBearTrapTrigger : NetworkBehaviour
         {
             IsActivated = true;
             activationPending = false;
-            RPC_PlaySnap();
+            killTimer = TickTimer.CreateFromSeconds(Runner, CloseDuration);
+            RPC_PlayAudio();
+        }
+
+        if (victim != null && killTimer.Expired(Runner))
+        {
+            var captured = victim;
+            victim = null;
+            if (captured.DeathCount == capturedDeathCount) captured.DieAndRespawn();
         }
 
         if (IsActivated)
@@ -91,12 +111,6 @@ public class NetworkBearTrapTrigger : NetworkBehaviour
     public override void Render()
     {
         if (ready && isActiveAndEnabled) ApplyPose();
-    }
-
-    [Rpc(RpcSources.StateAuthority, RpcTargets.All)]
-    private void RPC_PlaySnap()
-    {
-        if (TryGetComponent<AudioSource>(out var source)) source.Play();
     }
 
     private void ApplyPose()
@@ -117,6 +131,7 @@ public class NetworkBearTrapTrigger : NetworkBehaviour
     [Rpc(RpcSources.StateAuthority, RpcTargets.All)]
     public void RPC_PlayAudio()
     {
-        audioSource.Play();
+        if (audioSource == null) audioSource = GetComponent<AudioSource>();
+        if (audioSource != null) audioSource.Play();
     }
 }

@@ -72,7 +72,7 @@ public class rock_fall : MonoBehaviour
         armed=false; falling=true;
         if (ropeGrab.Rock.TryGetComponent<AudioSource>(out var source)) source.Play();
         var room=GetComponentInParent<RockTrapRoom>();
-        if(room!=null) room.TriggerRoomDeaths();
+        if(room!=null) room.TriggerRoomDeaths(transform.position);
     }
 
     public bool Falling()

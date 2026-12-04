@@ -101,6 +101,8 @@ public class Door_slide : MonoBehaviour, ITransformer
         transform.position=floorImpact!=null && floorImpact.isActiveAndEnabled
             ? floorImpact.ResolveMovement(desiredPosition,Time.deltaTime) : desiredPosition;
         slideDistance=Mathf.Clamp(Vector3.Dot(transform.position-topPosition,downDirection),0,maxSlideDistance);
+        if (floorImpact != null && floorImpact.isActiveAndEnabled && floorImpact.KillTouchingEnemies())
+            floorImpact.PlayKillSound();
     }
 
     public void EnableAutoReturn() => autoReturn = true;

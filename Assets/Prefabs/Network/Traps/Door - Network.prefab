@@ -363,6 +363,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DoorFloorImpact
   impactClip: {fileID: 8300000, guid: cfd2be434a3b27b429c935da35d90eca, type: 3}
+  killFloorDistance: 0.3
+  killClip: {fileID: 8300000, guid: bdd14470629d98f4bb8c528ba5a9b50e, type: 3}
   floorCollider: {fileID: 0}
   floorLayers:
     serializedVersion: 2

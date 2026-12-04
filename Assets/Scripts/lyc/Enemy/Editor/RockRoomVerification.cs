@@ -113,7 +113,10 @@ namespace Asylum.Enemies.Editor
                     // Manual callback represents one trigger delivery; duplicate delivery must be harmless.
                     typeof(rock_fall).GetMethod("OnTriggerEnter",BindingFlags.NonPublic|BindingFlags.Instance).Invoke(fall,new object[]{intruder});
                     Check(deaths==4,"Duplicate trigger caused duplicate death");
-                    room.roomId=0; Check(room.TriggerRoomDeaths()==0,"Unassigned room must not kill corridor actors");
+                    room.roomId=0;
+                    Check(room.TriggerRoomDeaths(Vector3.up*10000)==0,"A fall outside a room must not kill corridor actors");
+                    At(demo.enemy,2); At(second,2);
+                    Check(room.TriggerRoomDeaths(demo.points[1].transform.position)==2,"Auto-detected room did not kill both victims");
                     Debug.Log("ROCK_ROOM_VERIFY_PASS timeout and collider activation, all room victims, outside-room exclusion, action cancellation, immediate respawn, once-per-fall, cooldown, unassigned room");
                     SessionState.SetBool(Key,false); EditorApplication.Exit(0);
                 }
