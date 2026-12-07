@@ -83,6 +83,7 @@
     <Compile Include="Assets\Scripts\lyc\ghostmove\DeathEye.cs" />
     <Compile Include="Assets\Scripts\lyc\Vehicle\Vehicle.cs" />
     <Compile Include="Assets\Scripts\lyc\Vehicle\MotorcycleController.cs" />
+    <Compile Include="Assets\Scripts\lyc\Enemy\VentTeleportPoint.cs" />
     <Compile Include="Assets\Scripts\lyc\Enemy\EnemyPatrolDefaults.cs" />
     <Compile Include="Assets\Scripts\Map\WallGenerator.cs" />
     <Compile Include="Assets\Scripts\lyc\Player\VRModel.cs" />

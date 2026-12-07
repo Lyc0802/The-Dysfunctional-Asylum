@@ -20,8 +20,15 @@ namespace Asylum.Enemies
         [Min(0)] public float baseWaitSeconds = 3;
         [Min(0)] public float arrivalRadius = .25f;
         public List<PatrolConnection> connections = new List<PatrolConnection>();
-        [Tooltip("Ordered pipe route, ending on walkable ground in the exit room.")]
+        [Tooltip("At the patrol point. Its destination is the start of the vent corridor.")]
+        public VentTeleportPoint entrancePortal;
+        [Tooltip("At the end of the corridor. Its destination is on the exit room NavMesh.")]
+        public VentTeleportPoint exitPortal;
+        [Tooltip("With portals: optional corridor waypoints before the exit portal. Older routes end on walkable ground in the exit room.")]
         public Transform[] ventRoute = Array.Empty<Transform>();
+        public bool UsesPortals => entrancePortal != null || exitPortal != null;
+        public bool AllowsTraversal(GameObject actor) => !UsesPortals ||
+            (entrancePortal != null && entrancePortal.Allows(actor) && exitPortal != null && exitPortal.Allows(actor));
         public bool IsVent => id > 10;
         public bool IsTerminal => id == 10;
         public int EntryRoom => IsVent ? LinkedRoom(PatrolDirection.Backward) : id;

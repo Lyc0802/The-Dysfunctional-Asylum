@@ -342,6 +342,12 @@ namespace Asylum.Enemies
         }
         private bool DestinationFor(EnemyPatrolPoint point,out Vector3 destination)
         {
+            if (point.IsVent && point.UsesPortals)
+            {
+                destination = default;
+                return point.AllowsTraversal(gameObject) && Reachable(point.entrancePortal.transform.position, out destination)
+                    && EnemyRoomVolume.FindRoom(destination) == point.EntryRoom;
+            }
             for(int attempt=0; attempt<6; attempt++)
             {
                 Vector2 random=Random.insideUnitCircle*point.arrivalRadius;
@@ -384,10 +390,12 @@ namespace Asylum.Enemies
         }
         private void BeginVent()
         {
-            if(CurrentPoint.ventRoute==null || CurrentPoint.ventRoute.Length==0)
+            if(!CurrentPoint.AllowsTraversal(gameObject) || CurrentPoint.ventRoute==null ||
+                (!CurrentPoint.UsesPortals && CurrentPoint.ventRoute.Length==0))
             { waitUntil=Time.time+Mathf.Max(.1f,retrySeconds); return; }
             foreach(var step in CurrentPoint.ventRoute) if(step==null) { waitUntil=Time.time+retrySeconds; return; }
-            Vector3 exitPosition=CurrentPoint.ventRoute[CurrentPoint.ventRoute.Length-1].position;
+            Vector3 exitPosition = CurrentPoint.UsesPortals ? CurrentPoint.exitPortal.destination.position :
+                CurrentPoint.ventRoute[CurrentPoint.ventRoute.Length-1].position;
             if(!NavMesh.SamplePosition(exitPosition,out var exitHit,1,agent.areaMask) ||
                 EnemyRoomVolume.FindRoom(exitHit.position)!=CurrentPoint.ExitRoom)
             {
@@ -396,24 +404,37 @@ namespace Asylum.Enemies
             }
             ventEntry=CurrentPoint; ventIndex=0; target=null; Stop(); agent.enabled=false;
             action=EnemyAction.Vent; currentRoom=0;
+            if (ventEntry.UsesPortals)
+            {
+                Transform start = ventEntry.entrancePortal.destination;
+                transform.SetPositionAndRotation(start.position, start.rotation);
+            }
         }
         private void UpdateVent()
         {
-            Vector3 end=ventEntry.ventRoute[ventIndex].position;
+            bool atExitPortal = ventEntry.exitPortal != null && ventIndex == ventEntry.ventRoute.Length;
+            Vector3 end = atExitPortal ? ventEntry.exitPortal.transform.position : ventEntry.ventRoute[ventIndex].position;
             Vector3 delta=end-transform.position;
             transform.position=Vector3.MoveTowards(transform.position,end,Mathf.Max(.01f,ventSpeed)*speedMultiplier*Time.deltaTime);
             if(delta.sqrMagnitude>.001f) transform.rotation=Quaternion.LookRotation(delta.normalized, Mathf.Abs(delta.normalized.y)>.99f ? Vector3.forward : Vector3.up);
             if(Vector3.Distance(transform.position,end)>.02f) return;
-            if(++ventIndex<ventEntry.ventRoute.Length) return;
+            if (!atExitPortal && (ventIndex + 1 < ventEntry.ventRoute.Length || ventEntry.UsesPortals))
+            {
+                ventIndex++;
+                return;
+            }
+            if (atExitPortal && !ventEntry.exitPortal.Allows(gameObject)) return;
             var exit=RoomPoint(ventEntry.ExitRoom);
-            Vector3 position=transform.position;
+            Vector3 position=atExitPortal ? ventEntry.exitPortal.destination.position : transform.position;
             if(exit==null || !NavMesh.SamplePosition(position,out var hit,1,agent.areaMask) || EnemyRoomVolume.FindRoom(hit.position)!=exit.id)
-            { ventIndex=ventEntry.ventRoute.Length-1; return; }
+                return;
+            // Enable the agent on walkable ground, even when the corridor has no NavMesh.
+            transform.position = hit.position;
             agent.enabled=true;
-            if(!agent.Warp(hit.position)) { agent.enabled=false; ventIndex--; return; }
+            if(!agent.Warp(hit.position)) { agent.enabled=false; transform.position=end; return; }
             currentRoom=exit.id;
             // Avoid retaining the vertical pipe orientation after rejoining navigation.
-            transform.rotation=Quaternion.Euler(0,transform.eulerAngles.y,0);
+            transform.rotation=Quaternion.Euler(0,atExitPortal ? ventEntry.exitPortal.destination.eulerAngles.y : transform.eulerAngles.y,0);
             TargetPoint=exit; action=EnemyAction.Patrol; nextVision=0;
             if(!Navigate(exit.transform.position)) Recover();
         }

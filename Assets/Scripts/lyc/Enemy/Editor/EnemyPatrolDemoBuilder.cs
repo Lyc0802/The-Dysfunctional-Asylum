@@ -44,7 +44,7 @@ namespace Asylum.Enemies.Editor
                 if(point.IsVent)
                 {
                     check(point.EntryRoom>0 && point.ExitRoom>0,"Invalid vent endpoints: "+point.id);
-                    var exit=point.ventRoute[point.ventRoute.Length-1].position;
+                    var exit=point.UsesPortals ? point.exitPortal.destination.position : point.ventRoute[point.ventRoute.Length-1].position;
                     check(EnemyRoomVolume.FindRoom(exit)==point.ExitRoom,"Vent exit outside room: "+point.id);
                     check(NavMesh.SamplePosition(exit,out var ventHit,1,NavMesh.AllAreas),"Vent exit off NavMesh: "+point.id);
                     continue;
