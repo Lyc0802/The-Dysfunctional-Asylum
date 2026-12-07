@@ -59,6 +59,13 @@ public class RunnerPeerSettings : MonoBehaviour
         data.Move = data.Move.normalized;
         data.Look = mouseDelta;
         mouseDelta = Vector2.zero;
+
+        // 指揮官地圖技能開啟中：不能移動也不能轉視角
+        if (CommanderMapSkill.BlocksMovement)
+        {
+            data.Move = Vector2.zero;
+            data.Look = Vector2.zero;
+        }
     }
 
     private void ReadVRInput(ref PlayerInputData data)

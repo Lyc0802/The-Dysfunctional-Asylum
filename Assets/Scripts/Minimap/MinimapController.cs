@@ -40,8 +40,6 @@ public class MinimapController : MonoBehaviour
 
     [Header("Monitor Markers")]
     [SerializeField] private Color monitorIdleColor = new Color(0.35f, 0.85f, 0.95f, 1f);
-    [SerializeField] private Color monitorUsedColor = new Color(1f, 0.2f, 0.2f, 1f);
-    [SerializeField] private Color monitorBrokenColor = new Color(1f, 0.75f, 0.2f, 1f);
     [Tooltip("貼圖解析度上限（像素）")]
     [SerializeField] private int maxTextureSize = 1024;
     [SerializeField] private float maxPixelsPerMeter = 4f;
@@ -266,7 +264,7 @@ public class MinimapController : MonoBehaviour
 
         _frame.sizeDelta = new Vector2(frameSize, frameSize);
         _arrow.sizeDelta = _isBig ? new Vector2(30f, 30f) : new Vector2(20f, 20f);
-        _statusLabel.gameObject.SetActive(_isBig);
+        _statusLabel.gameObject.SetActive(false); // 不顯示監視器狀態清單
     }
 
     private void UpdateMinimap()
@@ -371,8 +369,6 @@ public class MinimapController : MonoBehaviour
         {
             foreach (MonitorMarker m in _markers) m.root.gameObject.SetActive(false);
 
-            if (_isBig)
-                _statusLabel.text = "<color=#999999>Monitors: no data</color>";
             return;
         }
 
@@ -385,10 +381,6 @@ public class MinimapController : MonoBehaviour
         float mapPx = _frameSize - borderThickness * 2f;
         float pxPerMeter = mapPx / view;
         float half = mapPx * 0.5f + 20f;
-        float pulse = 1f + 0.25f * Mathf.Sin(Time.unscaledTime * 6f);
-
-        var sb = new System.Text.StringBuilder();
-        int used = 0;
 
         for (int i = 0; i < _markers.Count; i++)
         {
@@ -401,11 +393,8 @@ public class MinimapController : MonoBehaviour
                 continue;
             }
 
-            bool inUse = mm.currentUser != null && mm.currentMonitor == i;
-            bool broken = mm.IsMonitorBroken(i);
-            if (inUse) used++;
-
-            Color color = inUse ? monitorUsedColor : (broken ? monitorBrokenColor : monitorIdleColor);
+            // 只顯示監視器位置，不透露是否使用中 / 損壞（那是 Commander 技能 CommanderMapSkill 的功能）
+            Color color = monitorIdleColor;
 
             Vector3 mp = monitor.transform.position;
             Vector2 pos = new Vector2(mp.x - playerPos.x, mp.z - playerPos.z) * pxPerMeter;
@@ -414,17 +403,9 @@ public class MinimapController : MonoBehaviour
             marker.root.anchoredPosition = pos;
 
             marker.dot.color = color;
-            marker.halo.enabled = inUse;
-            marker.halo.color = new Color(color.r, color.g, color.b, 0.35f);
-            marker.halo.rectTransform.localScale = Vector3.one * pulse;
+            marker.halo.enabled = false;
             marker.label.color = color;
-
-            string hex = ColorUtility.ToHtmlStringRGB(color);
-            string state = inUse ? "IN USE" : (broken ? $"BROKEN {mm.GetMonitorRemainingTime(i):0}s" : "idle");
-            sb.AppendLine($"<color=#{hex}>● Monitor {i + 1}: {state}</color>");
         }
-
-        _statusLabel.text = $"Monitors in use: {used}\n{sb}";
     }
 
     private void Teardown()

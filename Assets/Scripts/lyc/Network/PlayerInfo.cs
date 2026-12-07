@@ -441,4 +441,20 @@ public class PlayerInfo : NetworkBehaviour
     {
         return HeadRotation;
     }
+
+    // ---- Glitch 背後擊殺（邏輯在 GlitchBackstabSkill.cs） ----
+
+    // Glitch 端 → 主機：請求擊殺 victim（主機會重新檢查是否真的在背後）
+    [Rpc(RpcSources.InputAuthority, RpcTargets.StateAuthority)]
+    public void RPC_RequestBackstab(PlayerInfo victim)
+    {
+        GlitchBackstabSkill.ServerHandleRequest(this, victim);
+    }
+
+    // 主機 → 所有人：在「被殺的人」身上呼叫，被殺的 VR 玩家那台會播放 jumpscare
+    [Rpc(RpcSources.StateAuthority, RpcTargets.All)]
+    public void RPC_PlayBackstab(PlayerInfo killer)
+    {
+        GlitchBackstabSkill.OnBackstab(this, killer);
+    }
 }
