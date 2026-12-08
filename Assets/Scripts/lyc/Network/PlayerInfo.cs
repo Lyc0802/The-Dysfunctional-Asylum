@@ -496,6 +496,15 @@ public class PlayerInfo : NetworkBehaviour
         GlitchBackstabSkill.OnAIBackstab(this, position, rotation);
     }
 
+    [Rpc(RpcSources.StateAuthority, RpcTargets.All)]
+    public void RPC_NotifyTrapDeath()
+    {
+        if (perceptionTarget == null) return;
+        perceptionTarget.alive = false;
+        try { perceptionTarget.onCaptured.Invoke(); }
+        finally { if (perceptionTarget != null) perceptionTarget.alive = !EnemyCaptured; }
+    }
+
     [Rpc(RpcSources.InputAuthority, RpcTargets.StateAuthority)]
     public void RPC_SubmitEnemyRoster(Asylum.Enemies.EnemyRosterData data)
     {

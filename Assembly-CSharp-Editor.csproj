@@ -55,13 +55,16 @@
     <Compile Include="Assets\TutorialInfo\Scripts\Editor\ReadmeEditor.cs" />
     <Compile Include="Assets\Scripts\lyc\Traps\Editor\DoorImpactSetup.cs" />
     <Compile Include="Assets\Editor\CustomHandVisualEditor.cs" />
+    <Compile Include="Assets\Scripts\lyc\Enemy\Editor\TrapControlPanelBuilder.cs" />
     <Compile Include="Assets\Scripts\lyc\Enemy\Editor\EnemyPatrolPlayVerification.cs" />
+    <Compile Include="Assets\Scripts\lyc\Enemy\Editor\VentFireBuilder.cs" />
     <Compile Include="Assets\Scripts\lyc\Enemy\Editor\EnemyPatrolDemoBuilder.cs" />
     <Compile Include="Assets\Editor\CustomHandSetup.cs" />
     <Compile Include="Assets\Shaders\Art shader\Editor\PHD_MakeDirtyCopy.cs" />
     <Compile Include="Assets\Scripts\lyc\Enemy\Editor\RockRoomVerification.cs" />
     <Compile Include="Assets\Scripts\lyc\Enemy\Editor\OtherEnemyAIBuilder.cs" />
     <Compile Include="Assets\Scripts\lyc\Enemy\Editor\EnemyTestSpawnerSetup.cs" />
+    <Compile Include="Assets\Scripts\lyc\Enemy\Editor\VentSnareBuilder.cs" />
   </ItemGroup>
   <ItemGroup>
     <Reference Include="UnityEngine">

@@ -69,6 +69,7 @@ public class MinimapController : MonoBehaviour
     private Sprite _circleSprite;
 
     private readonly List<MonitorMarker> _markers = new List<MonitorMarker>();
+    private readonly List<Bounds> _ventBounds = new List<Bounds>();
     private bool _isBig;
     private bool _layoutBig;
     private float _layoutFrameSize;
@@ -128,7 +129,9 @@ public class MinimapController : MonoBehaviour
 
     private void Build()
     {
-        BuildMapTexture(SceneManager.GetSceneByName(GameSceneName));
+        Scene scene = SceneManager.GetSceneByName(GameSceneName);
+        BuildMapTexture(scene);
+        CacheVentBounds(scene);
 
         var canvasGo = new GameObject("MinimapCanvas");
         canvasGo.transform.SetParent(transform, false);
@@ -278,6 +281,20 @@ public class MinimapController : MonoBehaviour
             : $"{view:0} m   [-] [+]   [M] big map";
 
         Vector3 p = _player.position;
+        bool inVent = false;
+        foreach (var bounds in _ventBounds)
+            if (bounds.Contains(p)) { inVent = true; break; }
+        _mapImage.texture = inVent ? null : _mapTexture;
+        _mapImage.color = inVent ? voidColor : Color.white;
+        _scaleLabel.enabled = !inVent;
+        if (inVent)
+        {
+            // Keep the frame/Canvas alive; neither map mode may reveal content in a vent.
+            _arrow.gameObject.SetActive(false);
+            _statusLabel.gameObject.SetActive(false);
+            foreach (var marker in _markers) marker.root.gameObject.SetActive(false);
+            return;
+        }
 
         // 視圖中心：大地圖可固定在整張地圖中心，否則跟隨玩家
         Vector3 center = (_isBig && bigMapCenteredOnWorld)
@@ -302,6 +319,28 @@ public class MinimapController : MonoBehaviour
         _arrow.localRotation = Quaternion.Euler(0f, 0f, -yaw);
 
         UpdateMonitorMarkers(center, view);
+    }
+
+    private void CacheVentBounds(Scene scene)
+    {
+        _ventBounds.Clear();
+        foreach (var root in scene.GetRootGameObjects())
+        {
+            if (root.name != "Vent") continue;
+            foreach (Transform pipe in root.transform)
+            {
+                Bounds bounds = default;
+                bool found = false;
+                foreach (var box in pipe.GetComponentsInChildren<BoxCollider>())
+                {
+                    // Static pipe walls/floors include the lower shaft; omit portal and trap shapes.
+                    if (!box.enabled || box.isTrigger || box.GetComponentInParent<NetworkObject>() != null) continue;
+                    if (found) bounds.Encapsulate(box.bounds);
+                    else { bounds = box.bounds; found = true; }
+                }
+                if (found) _ventBounds.Add(bounds);
+            }
+        }
     }
 
     // ---------------------------------------------------------- Monitors
@@ -428,6 +467,7 @@ public class MinimapController : MonoBehaviour
         _arrowTexture = null;
         _circleTexture = null;
         _markers.Clear();
+        _ventBounds.Clear();
         _player = null;
         _isBig = false;
     }

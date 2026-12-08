@@ -166,6 +166,22 @@ public class GameManager : NetworkBehaviour
 
     public float MaxBattery => maxBattery;
 
+    public bool TryKillPlayerFromTrap(PlayerInfo player)
+    {
+        if (Object == null || !Object.IsValid || !HasStateAuthority || player == null ||
+            player.Object == null || !player.Object.IsValid || !player.HasStateAuthority || player.Runner != Runner || player.EnemyCaptured) return false;
+        var spawn = player.Device == DeviceType.VR ? vrSpawnPoint : player.Device == DeviceType.PC ? pcSpawnPoint : null;
+        if (spawn == null) return false;
+        player.SetEnemyCaptured(true);
+        try
+        {
+            player.RPC_NotifyTrapDeath();
+            player.Teleport(spawn.position, spawn.rotation);
+        }
+        finally { if (player != null && player.Object != null && player.Object.IsValid) player.SetEnemyCaptured(false); }
+        return true;
+    }
+
     // 人類（VR）被擊殺後在 VR 出生點復活（GlitchBackstabSkill 使用）
     public void RespawnVR(PlayerInfo player)
     {

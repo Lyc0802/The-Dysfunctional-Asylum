@@ -63,14 +63,17 @@
     <Compile Include="Assets\Scripts\lyc\Network\NetworkManager.cs" />
     <Compile Include="Assets\Scripts\UI\PCCharacterUI.cs" />
     <Compile Include="Assets\Scripts\lyc\Player\GetIntoMonitorButton.cs" />
+    <Compile Include="Assets\Scripts\lyc\Network\Traps\NetworkVentSnare.cs" />
     <Compile Include="Assets\Scripts\lyc\Enemy\EnemyAILevelBoost.cs" />
     <Compile Include="Assets\Scripts\lyc\Player\MonitorManager.cs" />
+    <Compile Include="Assets\Scripts\lyc\Traps\TrapPanelLever.cs" />
     <Compile Include="Assets\MRTK-Keyboard-main\MRTK\SDK\Experimental\NonNativeKeyboard\Scripts\SymbolDisableHighlight.cs" />
     <Compile Include="Assets\Scripts\lyc\Player\MotorcycleModel.cs" />
     <Compile Include="Assets\Scripts\lyc\PCCharacterChangeUITrigger.cs" />
     <Compile Include="Assets\Scripts\lyc\Player\CustomHandVisual.cs" />
     <Compile Include="Assets\Scripts\lyc\Network\PlayerSpawner.cs" />
     <Compile Include="Assets\Scripts\lyc\Player\Monitor.cs" />
+    <Compile Include="Assets\Scripts\lyc\Traps\TrapPanelControl.cs" />
     <Compile Include="Assets\Scripts\lyc\Enemy\PlayerMovementNoise.cs" />
     <Compile Include="Assets\Scripts\lyc\Player\VRPlayerColliderHeight.cs" />
     <Compile Include="Assets\Scripts\lyc\Enemy\EnemyPatrolNetwork.cs" />
@@ -87,6 +90,7 @@
     <Compile Include="Assets\Scripts\Minimap\MinimapController.cs" />
     <Compile Include="Assets\Scripts\lyc\ghostmove\DeathEye.cs" />
     <Compile Include="Assets\Scripts\lyc\Vehicle\Vehicle.cs" />
+    <Compile Include="Assets\Scripts\lyc\Network\Traps\NetworkVentFire.cs" />
     <Compile Include="Assets\Scripts\lyc\Vehicle\MotorcycleController.cs" />
     <Compile Include="Assets\Scripts\lyc\Enemy\VentTeleportPoint.cs" />
     <Compile Include="Assets\Scripts\lyc\Enemy\EnemyPatrolDefaults.cs" />
@@ -94,8 +98,10 @@
     <Compile Include="Assets\Scripts\lyc\Player\VRModel.cs" />
     <Compile Include="Assets\Scripts\lyc\Network\PlayerVoiceAudio.cs" />
     <Compile Include="Assets\Scripts\lyc\Enemy\GlitchEnemyVisibility.cs" />
+    <Compile Include="Assets\Scripts\lyc\Traps\TrapControlPanel.cs" />
     <Compile Include="Assets\Scripts\lyc\Enemy\CommanderRallyAction.cs" />
     <Compile Include="Assets\Scripts\lyc\Enemy\EnemyPatrolDemo.cs" />
+    <Compile Include="Assets\Scripts\lyc\Traps\VentSnare.cs" />
     <Compile Include="Assets\Scripts\lyc\Network\Traps\NetworkGenerator.cs" />
     <Compile Include="Assets\Scripts\lyc\Player\MultiAxisRotateTransformer.cs" />
     <Compile Include="Assets\Scripts\lyc\Player\TransformTunneling.cs" />
@@ -103,6 +109,7 @@
     <Compile Include="Assets\Scripts\Map\DoorCutter.cs" />
     <Compile Include="Assets\Scripts\lyc\Traps\RockTrapRoom.cs" />
     <Compile Include="Assets\Scripts\Map\WallFloorFitTool.cs" />
+    <Compile Include="Assets\Scripts\lyc\Traps\VentFire.cs" />
     <Compile Include="Assets\Scripts\lyc\Vehicle\VehicleCharacterMotor.cs" />
     <Compile Include="Assets\Scripts\lyc\Traps\rock_fall.cs" />
     <Compile Include="Assets\Scripts\lyc\Network\PlayerInfo.cs" />
@@ -214,6 +221,7 @@
     <None Include="Assets\TextMesh Pro\Fonts\LiberationSans - OFL.txt" />
     <None Include="Assets\Photon\Fusion\Plugins\NanoSockets\Windows\arm64\nanosockets.dll" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF-Mobile.shader" />
+    <None Include="Assets\Shaders\VentFireParticles.shader" />
     <None Include="Assets\MonitorEffect\MonitorEffect.shader" />
     <None Include="Assets\Photon\Fusion\Plugins\NanoSockets\Metro\ARM\libnanosockets.dll" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_Sprite.shader" />

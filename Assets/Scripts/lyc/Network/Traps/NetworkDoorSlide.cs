@@ -23,11 +23,24 @@ public class NetworkDoorSlide : NetworkBehaviour, ITransformer
     [SerializeField] private bool autoReturn = true;
     [SerializeField, Min(0f)] private float returnSpeed = 0.5f;
     [SerializeField, Range(5f, 60f)] private float updatesPerSecond = 20f;
+    [Header("Control panel")]
+    [SerializeField, Min(.01f)] private float panelSlideSpeed = 2f;
 
     [Networked] public float SlideDistance { get; private set; }
     [Networked] public NetworkBool AutoReturn { get; private set; }
     [Networked] private Vector3 TopPosition { get; set; }
     [Networked] private Vector3 DownDirection { get; set; }
+    [Networked] public NetworkBool PanelDriven { get; private set; }
+    [Networked] public NetworkBool PanelClosed { get; private set; }
+
+    private bool localPanelDriven, localPanelClosed, hasLocalOrigin;
+    private Vector3 localTop, localDown;
+    private float localDistance;
+    public float CurrentSlideDistance => ready ? SlideDistance : localDistance;
+    public bool PanelHoldingClosed => ready ? PanelDriven && PanelClosed : localPanelDriven && localPanelClosed;
+    public bool WantsClosed => ready ? PanelDriven ? (bool)PanelClosed : SlideDistance > maxSlideDistance * .5f : localPanelClosed;
+    public bool IsAtPanelTarget => Mathf.Abs(CurrentSlideDistance - (WantsClosed ? maxSlideDistance : 0)) < .025f ||
+        WantsClosed && floorImpact != null && GetComponent<BoxCollider>().bounds.min.y < .025f;
 
     public bool IsHandleAHeld => ready && grabSyncA.IsOccupied;
     public bool IsHandleBHeld => ready && grabSyncB.IsOccupied;
@@ -95,11 +108,14 @@ public class NetworkDoorSlide : NetworkBehaviour, ITransformer
 
         if (HasStateAuthority)
         {
-            TopPosition = transform.position;
-            DownDirection = -transform.up.normalized;
+            TopPosition = hasLocalOrigin ? localTop : transform.position;
+            DownDirection = hasLocalOrigin ? localDown : -transform.up.normalized;
             AutoReturn = autoReturn;
             SlideDistance = 0f;
+            PanelDriven = false;
+            PanelClosed = false;
         }
+        localPanelDriven = false;
         trackingReady = false;
         ready = true;
         ApplyPose();
@@ -147,7 +163,15 @@ public class NetworkDoorSlide : NetworkBehaviour, ITransformer
         bool heldB = IsHandleBHeld;
         bool samplesValid = syncs[0].OwnsReservation(samplePlayers[0], sampleRequests[0]) &&
             syncs[1].OwnsReservation(samplePlayers[1], sampleRequests[1]);
-        if (heldA && heldB && samplesValid)
+        if (PanelDriven)
+        {
+            trackingReady = false;
+            SlideDistance = Mathf.MoveTowards(SlideDistance, PanelClosed ? maxSlideDistance : 0,
+                Mathf.Max(.01f, panelSlideSpeed) * Runner.DeltaTime);
+            // Opening finishes at the top; ordinary two-handle operation can resume.
+            if (!PanelClosed && SlideDistance <= .001f) PanelDriven = false;
+        }
+        else if (heldA && heldB && samplesValid)
         {
             if (!trackingReady)
             {
@@ -198,6 +222,37 @@ public class NetworkDoorSlide : NetworkBehaviour, ITransformer
 
     private void ApplyPose() => transform.position = TopPosition + DownDirection * SlideDistance;
 
+    public void SetPanelClosed(bool closed)
+    {
+        if (!Application.isPlaying || !isActiveAndEnabled) return;
+        if (Object == null || !Object.IsValid)
+        {
+            if (!hasLocalOrigin)
+            {
+                localTop = transform.position; localDown = -transform.up.normalized;
+                hasLocalOrigin = true; floorImpact = GetComponent<DoorFloorImpact>();
+            }
+            localPanelDriven = true; localPanelClosed = closed;
+        }
+        else if (HasStateAuthority) { PanelDriven = true; PanelClosed = closed; trackingReady = false; }
+        else RPC_SetPanelClosed(closed);
+    }
+
+    [Rpc(RpcSources.All, RpcTargets.StateAuthority)]
+    private void RPC_SetPanelClosed(NetworkBool closed) => SetPanelClosed(closed);
+
+    private void Update()
+    {
+        if (ready || !localPanelDriven || !isActiveAndEnabled) return;
+        float target = localPanelClosed ? maxSlideDistance : 0;
+        float distance = Mathf.MoveTowards(localDistance, target, Mathf.Max(.01f, panelSlideSpeed) * Time.deltaTime);
+        Vector3 desired = localTop + localDown * distance;
+        if (floorImpact != null && floorImpact.isActiveAndEnabled) desired = floorImpact.ResolveMovement(desired, Time.deltaTime);
+        localDistance = Mathf.Clamp(Vector3.Dot(desired - localTop, localDown), 0, maxSlideDistance);
+        transform.position = desired;
+        if (floorImpact != null && floorImpact.isActiveAndEnabled && floorImpact.KillTouchingEnemies()) floorImpact.PlayKillSound();
+    }
+
     // Before spawning, these configure the initial value. After spawning, call on the Host.
     public void EnableAutoReturn() => SetAutoReturn(true);
     public void DisableAutoReturn() => SetAutoReturn(false);
@@ -213,6 +268,7 @@ public class NetworkDoorSlide : NetworkBehaviour, ITransformer
     {
         ready = false;
         trackingReady = false;
+        hasLocalOrigin = false; localPanelDriven = false; localDistance = 0;
     }
 
     // Keep the handles fixed to the door; only the replicated slide moves them.

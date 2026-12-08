@@ -503,7 +503,9 @@ namespace Asylum.Enemies
             bool atExitPortal = ventEntry.exitPortal != null && ventIndex == ventEntry.ventRoute.Length;
             Vector3 end = atExitPortal ? ventEntry.exitPortal.AIStandingPosition : ventEntry.ventRoute[ventIndex].position;
             Vector3 delta=end-transform.position;
-            transform.position=Vector3.MoveTowards(transform.position,end,Mathf.Max(.01f,ventSpeed)*speedMultiplier*Time.deltaTime);
+            Vector3 next=Vector3.MoveTowards(transform.position,end,Mathf.Max(.01f,ventSpeed)*speedMultiplier*Time.deltaTime);
+            if(global::VentSnare.InterceptVentMovement(this,transform.position,next)) return;
+            transform.position=next;
             Vector3 horizontal=new Vector3(delta.x,0,delta.z);
             if(horizontal.sqrMagnitude>.001f) transform.rotation=Quaternion.LookRotation(horizontal,Vector3.up);
             if(Vector3.Distance(transform.position,end)>.02f) { ventExitStillSince=-1; return; }

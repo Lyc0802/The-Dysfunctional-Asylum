@@ -72,3 +72,15 @@ Inspector 內的權重是基礎值；選下一點時所有 AI 共用有效 AI Le
 Glitch／Commander 的技能設定在各自 AI Prefab 的 `GlitchBackstabAction`／`CommanderRallyAction` 元件上；測試物件的 Settings 仍負責一般 AI 參數。Commander 預設讓所有 AI 暫時 +2 級、持續 10 秒；相同增益不疊加，再次施放刷新時間。技能規則詳見 `Assets/Scripts/lyc/Enemy/README.md`。
 
 Glitch 的 `Proximity Kill Distance` 預設為 1 公尺，可直接在 `GlitchEnemy.prefab` 調整；此範圍內不需繞到背後或抽中點位技能，即可立即捕獲玩家，仍保留遮擋檢查。設為 0 可關閉這個近距離保底機制。
+
+## 通風管機關 vent_snare
+
+MainScene 的五條管道各有一個預設關閉的 `vent_snare`，使用連線 Prefab，放在管內直線中段；Vent3 位於上層。開啟時顯示方塊，怪物碰到後走既有死亡／回出生點流程，玩家可通過。已接上 Room 10 總控面板；其他事件也可綁定 `NetworkVentSnare.Open`／`Close`／`Toggle`／`SetOpen(bool)`。操作與 Prefab 接法見 `Assets/Scripts/lyc/Traps/README.md`。
+
+## 通風管機關 vent_fire
+
+五條管道各有一個預設未啟動的連線版 `vent_fire`，覆蓋各自的管內空間，包含 Vent3 的下層直井。控制面板可綁定 `NetworkVentFire.Fire()`：噴火 3 秒，第 3 秒殺死當下仍在該管內的怪物與 PC／VR 玩家並重生；之後預設冷卻 10 秒，可在總控制面板的 `Vent Fire Cooldown Seconds` 調整，各管道獨立計時。範圍使用停用的 BoxCollider 作定義，不阻擋通行。詳見 `Assets/Scripts/lyc/Traps/README.md`。
+
+## Room 10 總控制面板
+
+主場景根物件 `Room 10 Master Control Panel` 已放在 Room 10 南側後牆，約 `(-7, 1.25, 103.37)`，朝向房內。四區合計 24 格：8 支門拉桿、6 顆落石按鈕、5 支通風管擋板拉桿、5 顆火焰按鈕，全部已接線。門編號是 4-1、6-1／6-2、7-1、8-1／8-2、9-1／9-2；向下關門並保持，向上開門。落石使用實際房間 3～8 的編號，按下升起石頭並啟動 10 秒窗口，碰撞或到期時落下；落地後預設冷卻 10 秒，改在面板的 Rock Cooldown Seconds 統一調整。通風管控制對應 11～15。實際狀態由各機關同步，尚未啟動 Runner 時也可本機操作。面板啟用的門／擋板每個耗電 0.15%／秒，落石／火焰每次成功啟動扣 2%，皆以最大共用電量計算，參數集中於面板 Inspector。手動啟動不扣這些費用；不足禁止啟動，歸零時開啟面板關閉的門、收起面板啟用的擋板。編號、擴充方式及互動說明見 `Assets/Scripts/lyc/Traps/ControlPanel.md`。
