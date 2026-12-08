@@ -357,7 +357,7 @@ public class PlayerInfo : NetworkBehaviour
         if (input.usingMotor)
         {
             if (motorcycleController == null) return;
-            if (GameManager.Instance.currentBattery > 0)
+            if (GameManager.Instance.currentBattery > 0  || GameManager.Instance.State == GameState.Lobby)
             {
                  MotorcycleSpeed = motorcycleController.MoveMotorcycle(
                     Runner.DeltaTime,
@@ -367,7 +367,7 @@ public class PlayerInfo : NetworkBehaviour
 
                 float motorPowerComsumptionCoef = -.05f;
 
-                if (HasStateAuthority && Mathf.Abs(MotorcycleSpeed) > 0.01f)
+                if (HasStateAuthority && Mathf.Abs(MotorcycleSpeed) > 0.01f && GameManager.Instance.State != GameState.Lobby)
                 {
                     GameManager.Instance.AddBattery(Mathf.Abs(MotorcycleSpeed) * Runner.DeltaTime * motorPowerComsumptionCoef);
                 }

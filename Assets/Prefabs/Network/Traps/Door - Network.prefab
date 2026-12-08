@@ -245,8 +245,8 @@ MonoBehaviour:
   handleB: {fileID: 1704020701}
   grabSyncA: {fileID: 3000000004}
   grabSyncB: {fileID: 3000000014}
-  maxSlideDistance: 3
-  maxSlideSpeed: 0.3
+  maxSlideDistance: 2
+  maxSlideSpeed: 10
   autoReturn: 1
   returnSpeed: 0.2
   updatesPerSecond: 20
@@ -368,7 +368,7 @@ MonoBehaviour:
   floorCollider: {fileID: 0}
   floorLayers:
     serializedVersion: 2
-    m_Bits: 1
+    m_Bits: 512
   minimumImpactSpeed: 0.05
   fullVolumeSpeed: 1
   minimumVolume: 0.1
