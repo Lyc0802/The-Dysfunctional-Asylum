@@ -1,5 +1,17 @@
 # 敵人 AI 第一版
 
+## MainScene 的敵人設定
+
+MainScene 的 **Begin 右側**新增 **ENEMY SETUP**，MainMenu-VR 的舊面板已移除。Freddy、Glitch、Commander 各自可用 `-`／`+` 調整數量（0～99）；Count 為 0 不生成該種類。玩家可修改的 AI 參數只有 **AI Level（0～20）**，點選數字開啟 VR 數字鍵盤，也可用左右按鈕調整。AI Level 0 仍會生成並運作，是否生成由 Count 決定。
+
+修改立即保存於本次執行的 `EnemySpawnSession`，按 DONE 關閉面板，再按旁邊的 Begin。RESET 恢復 1 隻 Freddy、0 隻 Glitch／Commander，AI Level 均為 1。設定可跨場景使用，重新啟動遊戲／下一次 Play 時重設；不寫入 PlayerPrefs。面板與 Begin 共用 MainScene 的 Canvas；開啟設定時，遮罩會阻擋後方 Begin 的點擊。
+
+MainScene 沿用 `Temporary Enemy Test Spawner`。`Use Menu Settings` 開啟時，讀取每組的 Character 對應數量及 AI Level；速度、視距、權重、出生點等仍依原本 Inspector／Prefab 設定。面板初次開啟場景時初始化預設配置；關閉 Use Menu Settings 可強制使用 Inspector 測試值。此物件已移除 EditorOnly 標記，生成方法亦可在 Player 執行。
+
+連線時由第一位 VR 玩家透過自己的 PlayerInfo Input Authority RPC 提交場景內的配置，之後的面板修改也會重新提交，GameManager 的 State Authority 接受並同步完整配置；其餘 VR 玩家無法覆寫該位玩家的配置，PC 玩家無法提交。各端生成器收到新配置會重新生成，資料沒有變動時不重複生成。這次同步的是種類、數量與 AI Level，敵人位置／動畫仍沿用現有的本機 AI，未改成 Fusion NetworkObject。
+
+UI 沿用現有 world-space uGUI／TextMesh Pro 與 MainScene 的 EventSystem，為 Begin 的 Canvas 補上 Meta Canvas Ray Interactable 與兩個按鈕共用的互動範圍。互動 Collider 使用 Trigger，不形成實體障礙。可用 `Tools > Asylum > Add VR Enemy Setup Menu` 補回 UI 及場景接線；已有面板時保留既有元件。
+
 ## 獨立測試場景
 
 開啟 `Assets/Scenes/EnemyPatrolTest.unity`，按 Play。
@@ -155,7 +167,7 @@ EnemyPatrolBrain 的可調參數：
 有效 AI Level = 開始時取樣的基礎 AI Level + Commander 的暫時增益
 ```
 
-基礎 0 級為 12.5%、1 級為 15%、10 級為 37.5%；10 級受 +2 增益時為 12 級、42.5%。機率上限為 100%。增益可暫時超過基礎 Inspector 的 10 級上限；原本 maximumSpeedMultiplier 仍限制速度倍率。`aggression` 仍不參與計算。
+基礎 AI Level 範圍為 0～20。0 級為 12.5%、1 級為 15%、10 級為 37.5%、20 級為 62.5%；20 級受 +2 增益時為 22 級、67.5%。機率上限為 100%。增益可暫時超過基礎 Inspector 的 20 級上限；原本 maximumSpeedMultiplier 仍限制速度倍率。`aggression` 仍不參與計算。
 
 出生、捕獲／死亡後直接傳送回出生點、技能結束後原地恢復等待，不算新抵達，不重抽；10 號點優先離場。通風入口可以在進管前施放，管內 Vent 動作不施放。技能執行期間沿用 Custom 的感知暫停規則；施放完成從原點位開始等待，之後恢復一般感知、選路與進管。自訂 action 可覆寫 `CanEnter` 檢查目標、冷卻等使用條件，抽到機率仍需技能可用才會施放。
 

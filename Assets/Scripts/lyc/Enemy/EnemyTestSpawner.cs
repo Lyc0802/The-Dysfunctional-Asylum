@@ -13,7 +13,7 @@ namespace Asylum.Enemies
         [Min(.01f)] public float ventSpeed = 3;
         [Min(0)] public float ventWeight = 1;
         [Header("Difficulty")]
-        [Range(0, 10)] public int aiLevel = 1;
+        [Range(0, 20)] public int aiLevel = 1;
         [Tooltip("保留參數，目前 AI 尚未使用 aggression。")]
         public float aggression;
         [Min(.05f)] public float minimumWait = .25f;
@@ -40,7 +40,7 @@ namespace Asylum.Enemies
             brain.walkSpeed = Mathf.Max(.01f, walkSpeed);
             brain.ventSpeed = Mathf.Max(.01f, ventSpeed);
             brain.ventWeight = Mathf.Max(0, ventWeight);
-            brain.aiLevel = Mathf.Clamp(aiLevel, 0, 10);
+            brain.aiLevel = Mathf.Clamp(aiLevel, 0, 20);
             brain.aggression = aggression;
             brain.minimumWait = Mathf.Max(.05f, minimumWait);
             brain.maximumSpeedMultiplier = Mathf.Max(1, maximumSpeedMultiplier);
@@ -63,6 +63,7 @@ namespace Asylum.Enemies
     [Serializable]
     public class EnemyTestSpawnGroup
     {
+        public PCPlayerCharacter character;
         public bool enabled = true;
         [Tooltip("以 AI Prefab 選擇敵人種類；使用有 EnemyPatrolBrain 的自主 AI，勿使用玩家操控版。")]
         public EnemyPatrolBrain enemyPrefab;
@@ -80,21 +81,31 @@ namespace Asylum.Enemies
     {
         public EnemyPatrolNetwork network;
         public bool spawnOnPlay = true;
+        [Tooltip("有 MainMenu-VR 設定時，套用該次遊戲的敵人種類、數量及 AI Level；其他參數沿用下方設定。")]
+        public bool useMenuSettings = true;
         [Tooltip("每組可選不同的敵人 Prefab、數量、出生點與參數。修改後重新 Play，或使用元件選單的 Respawn Test Enemies。")]
         public List<EnemyTestSpawnGroup> groups = new List<EnemyTestSpawnGroup>();
         private readonly List<EnemyPatrolBrain> spawned = new List<EnemyPatrolBrain>();
         private GameObject generatedRoot;
+        private bool started;
         public IReadOnlyList<EnemyPatrolBrain> SpawnedEnemies => spawned;
 
         private void Start()
         {
+            started = true;
             if (spawnOnPlay) RespawnTestEnemies();
+        }
+
+        private void OnEnable() => EnemySpawnSession.Changed += OnMenuSettingsChanged;
+        private void OnMenuSettingsChanged()
+        {
+            if (started && spawnOnPlay && useMenuSettings) RespawnTestEnemies();
         }
 
         [ContextMenu("Respawn Test Enemies (Play Mode)")]
         public void RespawnTestEnemies()
         {
-            if (!Application.isEditor || !Application.isPlaying || !isActiveAndEnabled) return;
+            if (!Application.isPlaying || !isActiveAndEnabled) return;
             if (network == null || network.points == null || network.points.Length == 0)
             {
                 Debug.LogError("Test spawner needs a patrol network.", this);
@@ -105,10 +116,15 @@ namespace Asylum.Enemies
             generatedRoot.transform.SetParent(transform, false);
             // Configure every instance before its Brain.Start samples difficulty and caches its spawn point.
             generatedRoot.SetActive(false);
+            bool fromMenu = useMenuSettings && EnemySpawnSession.HasSelection;
             if (groups != null) for (int groupIndex = 0; groupIndex < groups.Count; groupIndex++)
             {
                 var group = groups[groupIndex];
-                if (group == null || !group.enabled || group.count <= 0) continue;
+                if (group == null) continue;
+                EnemySpawnSelection selection = default;
+                if (fromMenu && !EnemySpawnSession.TryGet(group.character, out selection)) continue;
+                int count = fromMenu ? selection.count : group.enabled ? group.count : 0;
+                if (count <= 0) continue;
                 var point = group.spawnPoint != null ? group.spawnPoint : network.points[0];
                 if (group.enemyPrefab == null || point == null || point.IsVent || point.IsTerminal ||
                     Array.IndexOf(network.points, point) < 0)
@@ -124,13 +140,14 @@ namespace Asylum.Enemies
                     Debug.LogError("Test enemy group " + (groupIndex + 1) + " spawn point is not on its room's NavMesh.", this);
                     continue;
                 }
-                for (int i = 0; i < group.count; i++)
+                for (int i = 0; i < count; i++)
                 {
                     var brain = Instantiate(group.enemyPrefab, hit.position, point.transform.rotation, generatedRoot.transform);
                     brain.name = group.enemyPrefab.name + " [Group " + (groupIndex + 1) + " - " + (i + 1) + "]";
                     brain.points = network.points;
                     brain.spawnPoint = point;
                     if (group.overrideSettings && group.settings != null) group.settings.Apply(brain);
+                    if (fromMenu) brain.aiLevel = selection.aiLevel;
                     brain.gameObject.SetActive(true);
                     brain.enabled = true;
                     brain.GetComponent<NavMeshAgent>().enabled = true;
@@ -153,6 +170,10 @@ namespace Asylum.Enemies
             spawned.Clear();
         }
 
-        private void OnDisable() => ClearTestEnemies();
+        private void OnDisable()
+        {
+            EnemySpawnSession.Changed -= OnMenuSettingsChanged;
+            ClearTestEnemies();
+        }
     }
 }

@@ -20,6 +20,8 @@ public class PlayerInfo : NetworkBehaviour
     private bool _modelSpawned;
     private Asylum.Enemies.PlayerMovementNoise movementNoise;
     private Asylum.Enemies.EnemyTarget perceptionTarget;
+    private bool hasEnemyRosterSelection, enemyRosterSubmitted;
+    private Asylum.Enemies.EnemyRosterData pendingEnemyRoster;
 
     [Header("Movement")]
     [SerializeField] private NetworkCharacterController networkCharacterController;
@@ -125,6 +127,11 @@ public class PlayerInfo : NetworkBehaviour
 
     public override void Spawned()
     {
+        if (HasInputAuthority && Asylum.Enemies.EnemySpawnSession.HasSelection)
+        {
+            hasEnemyRosterSelection = true;
+            pendingEnemyRoster = Asylum.Enemies.EnemySpawnSession.ToNetworkData();
+        }
         if (HasInputAuthority)
         {
             rps = Runner.GetComponent<RunnerPeerSettings>();
@@ -416,6 +423,15 @@ public class PlayerInfo : NetworkBehaviour
 
     public override void Render()
     {
+        if (HasInputAuthority && Device == DeviceType.VR && !hasEnemyRosterSelection && Asylum.Enemies.EnemySpawnSession.HasSelection)
+            QueueEnemyRosterSelection();
+        var game = GameManager.Instance;
+        if (HasInputAuthority && Device == DeviceType.VR && hasEnemyRosterSelection && !enemyRosterSubmitted &&
+            game != null && game.Object != null && game.Object.IsValid && game.Runner == Runner)
+        {
+            enemyRosterSubmitted = true;
+            RPC_SubmitEnemyRoster(pendingEnemyRoster);
+        }
         // The replicated vehicle mode is also available on observer instances.
         movementNoise.transport=UsingMotor ? Asylum.Enemies.PlayerTransport.ElectricScooter : Asylum.Enemies.PlayerTransport.Wheelchair;
         movementNoise.enabled=Device==DeviceType.VR && !isUsingMonitor;
@@ -478,5 +494,21 @@ public class PlayerInfo : NetworkBehaviour
     public void RPC_PlayAIGlitchBackstab(Vector3 position, Quaternion rotation)
     {
         GlitchBackstabSkill.OnAIBackstab(this, position, rotation);
+    }
+
+    [Rpc(RpcSources.InputAuthority, RpcTargets.StateAuthority)]
+    public void RPC_SubmitEnemyRoster(Asylum.Enemies.EnemyRosterData data)
+    {
+        var game = GameManager.Instance;
+        if (Device == DeviceType.VR && game != null && game.Object != null && game.Object.IsValid && game.Runner == Runner)
+            game.ConfigureEnemyRoster(data, Object.InputAuthority);
+    }
+
+    public void QueueEnemyRosterSelection()
+    {
+        if (Object == null || !Object.IsValid || !HasInputAuthority || Device != DeviceType.VR) return;
+        pendingEnemyRoster = Asylum.Enemies.EnemySpawnSession.ToNetworkData();
+        hasEnemyRosterSelection = true;
+        enemyRosterSubmitted = false;
     }
 }
