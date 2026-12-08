@@ -1,6 +1,7 @@
 using Fusion;
 using UnityEngine;
 using Bombanana.Interaction;
+using UnityEngine.InputSystem;
 
 public enum PCPlayerCharacter : byte
 {
@@ -33,6 +34,9 @@ public class PlayerInfo : NetworkBehaviour
     public Commander commander;
     public Glitch glitch;
     public Freddy freddy;
+    [Header("PC Character UI")]
+    [SerializeField] private Key characterUIKey = Key.Tab;
+    private PCCharacterUI characterUI;
 
     [Header("VR Setting")]
     public GameObject prefabVR;
@@ -173,6 +177,26 @@ public class PlayerInfo : NetworkBehaviour
         SpawnModel();
     }
 
+    private void Update()
+    {
+        DetectKeyOfCharacterUI();
+    }
+
+    void DetectKeyOfCharacterUI()
+    {
+        if (Object == null || !Object.IsValid || !HasInputAuthority || Device != DeviceType.PC) return;
+        if (GameManager.Instance.State != GameState.Lobby) return;
+        if (Keyboard.current == null || !Keyboard.current[characterUIKey].wasPressedThisFrame) return;
+
+        if (characterUI == null)
+            characterUI = FindFirstObjectByType<PCCharacterUI>(FindObjectsInactive.Include);
+
+        if (characterUI == null) return;
+
+        characterUI.playerInfo = this;
+        characterUI.gameObject.SetActive(!characterUI.gameObject.activeSelf);
+    }
+
     private void OnDeviceChanged()
     {
         SpawnModel();
@@ -203,6 +227,7 @@ public class PlayerInfo : NetworkBehaviour
             {
                 GameObject modelVR = Instantiate(prefabVR, transform);
                 vrModel = modelVR.GetComponent<VRModel>();
+                vrModel.headAnchor = headAnchor;
 
                 foreach (CustomHandVisual hand in modelVR.GetComponentsInChildren<CustomHandVisual>(true))
                 {
@@ -349,6 +374,7 @@ public class PlayerInfo : NetworkBehaviour
         {
             HeadPosition = input.headPosition;
             HeadRotation = input.headRotation;
+            Debug.Log(HeadPosition);
 
             LeftHandPosition = input.leftHandPosition;
             LeftHandRotation = input.leftHandRotation;
@@ -440,6 +466,8 @@ public class PlayerInfo : NetworkBehaviour
         if(perceptionTarget.sightPoint==null && headAnchor!=null) perceptionTarget.sightPoint=headAnchor;
         if (HasInputAuthority || Device != DeviceType.VR) return;
 
+        if (isUsingMonitor) return;
+
         if (headAnchor != null)
             headAnchor.SetPositionAndRotation(HeadPosition, HeadRotation);
 
@@ -448,8 +476,6 @@ public class PlayerInfo : NetworkBehaviour
 
         if (rightHandAnchor != null)
             rightHandAnchor.SetPositionAndRotation(RightHandPosition, RightHandRotation);
-
-        if (isUsingMonitor) return;
 
         if (vrModel != null)
         {
