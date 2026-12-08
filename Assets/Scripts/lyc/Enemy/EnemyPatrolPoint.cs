@@ -4,7 +4,6 @@ using UnityEngine;
 
 namespace Asylum.Enemies
 {
-    public enum PatrolDirection { Forward, Backward, Same, Vent }
     [Serializable] public class PatrolConnection
     {
         public EnemyPatrolPoint destination;

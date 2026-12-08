@@ -16,6 +16,11 @@ public class GlitchMonitorVisibility : MonoBehaviour
 {
     /// <summary>強制讓 Glitch 現形（例如背後擊殺的 jumpscare 期間）。</summary>
     public static bool ForceVisible { get; set; }
+    public static bool HidesGlitchFromLocalViewer()
+    {
+        var viewer = FindLocalVRPlayer();
+        return viewer != null && !viewer.isUsingMonitor && !ForceVisible;
+    }
 
     [Tooltip("重新搜尋玩家與模型 Renderer 的間隔（秒）")]
     [SerializeField] private float refreshInterval = 0.25f;

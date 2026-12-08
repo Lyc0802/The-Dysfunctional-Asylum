@@ -809,6 +809,74 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 62671951}
   m_CullTransparentMesh: 1
+--- !u!1 &68961519
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 68961520}
+  - component: {fileID: 68961522}
+  - component: {fileID: 68961521}
+  m_Layer: 0
+  m_Name: Room 05 (Room 4)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &68961520
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 68961519}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -14.799999, y: 0, z: 179.9}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 966984855}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &68961521
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 68961519}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 9.999999, y: 6, z: 10}
+  m_Center: {x: 0, y: 2, z: 0}
+--- !u!114 &68961522
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 68961519}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 61f6413ef48444119f361e62f6d6a4f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Asylum.Enemies.EnemyRoomVolume
+  roomId: 5
+  bounds: {fileID: 68961521}
 --- !u!1 &83153322
 GameObject:
   m_ObjectHideFlags: 0
@@ -1083,6 +1151,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8714886909902584401, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+      propertyPath: destination
+      value: 
+      objectReference: {fileID: 1515314558}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1093,6 +1165,42 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7575017291912959015, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
   m_PrefabInstance: {fileID: 89217115}
   m_PrefabAsset: {fileID: 0}
+--- !u!4 &89217117 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3629826361473873919, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+  m_PrefabInstance: {fileID: 89217115}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &92918163
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 92918164}
+  m_Layer: 0
+  m_Name: Vent3 Lower Platform
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &92918164
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 92918163}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -87.27298, y: 0.9, z: 155.86952}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 222909063}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &119641432
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1167,6 +1275,37 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1757720203, guid: e553321199914adcb249c012b0370093, type: 3}
   m_PrefabInstance: {fileID: 119641432}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &122019073
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 122019074}
+  m_Layer: 0
+  m_Name: Exit Landing - Room 5
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &122019074
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 122019073}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 1, z: -0, w: -0.00000004371139}
+  m_LocalPosition: {x: -14.8, y: 0, z: 182}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 503044974}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &151434268
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1219,6 +1358,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8714886909902584401, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+      propertyPath: destination
+      value: 
+      objectReference: {fileID: 1569116363}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1229,6 +1372,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7575017291912959015, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
   m_PrefabInstance: {fileID: 151434268}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &151434270 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8714886909902584401, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+  m_PrefabInstance: {fileID: 151434268}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 98efb2bc33884068bfe85b2c5de0e09a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Asylum.Enemies.VentTeleportPoint
 --- !u!1001 &168283407
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1415,6 +1569,74 @@ Transform:
   - {fileID: 304920338}
   m_Father: {fileID: 1531440493}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &203702302
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 203702303}
+  - component: {fileID: 203702305}
+  - component: {fileID: 203702304}
+  m_Layer: 0
+  m_Name: Room 06 (Room 0)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &203702303
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 203702302}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -38, y: 0, z: 143.3}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 966984855}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &203702304
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 203702302}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 14, y: 6, z: 14}
+  m_Center: {x: 0, y: 2, z: 0}
+--- !u!114 &203702305
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 203702302}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 61f6413ef48444119f361e62f6d6a4f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Asylum.Enemies.EnemyRoomVolume
+  roomId: 6
+  bounds: {fileID: 203702304}
 --- !u!1 &221153920
 GameObject:
   m_ObjectHideFlags: 0
@@ -1445,6 +1667,41 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 504357383}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &222909062
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 222909063}
+  m_Layer: 0
+  m_Name: Vent 14 - Room 9 to 10 (Vent3)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &222909063
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 222909062}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 687294834}
+  - {fileID: 1128868343}
+  - {fileID: 1365724779}
+  - {fileID: 92918164}
+  m_Father: {fileID: 1524725559}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &231119326
 PrefabInstance:
@@ -1512,6 +1769,39 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8265186837597685698, guid: 5b88562541571e547bc45b36ebb70d48, type: 3}
   m_PrefabInstance: {fileID: 231119326}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &237507531
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 237507532}
+  m_Layer: 0
+  m_Name: Vent 13 - Room 7 to 10 (Vent2)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &237507532
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 237507531}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 868758431}
+  - {fileID: 661947095}
+  m_Father: {fileID: 1524725559}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &274239112
 GameObject:
   m_ObjectHideFlags: 0
@@ -1751,6 +2041,66 @@ Light:
   m_LightUnit: 1
   m_LuxAtDistance: 1
   m_EnableSpotReflector: 1
+--- !u!1 &294961223
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 294961224}
+  - component: {fileID: 294961225}
+  m_Layer: 0
+  m_Name: Point 04 - Room 4
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &294961224
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 294961223}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -41, y: 0, z: 179.9}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1998548449}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &294961225
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 294961223}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 470b6b74f2d04a5b82b120f4e3dd171c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Asylum.Enemies.EnemyPatrolPoint
+  id: 4
+  baseWaitSeconds: 2
+  arrivalRadius: 0.25
+  connections:
+  - destination: {fileID: 2069187149}
+    direction: 1
+    weight: 10
+  - destination: {fileID: 1810858622}
+    direction: 2
+    weight: 10
+  - destination: {fileID: 1901838077}
+    direction: 0
+    weight: 10
+  entrancePortal: {fileID: 0}
+  exitPortal: {fileID: 0}
+  ventRoute: []
 --- !u!1001 &297619865
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1803,9 +2153,20 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8714886909902584401, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+      propertyPath: destination
+      value: 
+      objectReference: {fileID: 1128868343}
+    - target: {fileID: 8714886909902584401, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+      propertyPath: aiStandingPoint
+      value: 
+      objectReference: {fileID: 1114875876}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 7575017291912959015, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1114875876}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
 --- !u!4 &297619866 stripped
@@ -1813,6 +2174,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7575017291912959015, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
   m_PrefabInstance: {fileID: 297619865}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &297619867 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8714886909902584401, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+  m_PrefabInstance: {fileID: 297619865}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 98efb2bc33884068bfe85b2c5de0e09a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Asylum.Enemies.VentTeleportPoint
 --- !u!1001 &304920337
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1865,6 +2237,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8714886909902584401, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+      propertyPath: destination
+      value: 
+      objectReference: {fileID: 122019074}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1875,6 +2251,107 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7575017291912959015, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
   m_PrefabInstance: {fileID: 304920337}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &304920339 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8714886909902584401, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+  m_PrefabInstance: {fileID: 304920337}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 98efb2bc33884068bfe85b2c5de0e09a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Asylum.Enemies.VentTeleportPoint
+--- !u!1 &345604586
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 345604587}
+  m_Layer: 0
+  m_Name: Vent 15 - Room 6 to 10 (Vent1)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &345604587
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 345604586}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 988162632}
+  - {fileID: 1569116363}
+  m_Father: {fileID: 1524725559}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &388143695
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 388143696}
+  - component: {fileID: 388143697}
+  m_Layer: 0
+  m_Name: Point 13 - Vent2 (7 to 10)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &388143696
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 388143695}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 0.7071068, z: -0, w: 0.7071068}
+  m_LocalPosition: {x: 53, y: 0, z: 177.1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1998548449}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &388143697
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 388143695}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 470b6b74f2d04a5b82b120f4e3dd171c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Asylum.Enemies.EnemyPatrolPoint
+  id: 13
+  baseWaitSeconds: 5
+  arrivalRadius: 0
+  connections:
+  - destination: {fileID: 1886608143}
+    direction: 1
+    weight: 0
+  - destination: {fileID: 1639711404}
+    direction: 0
+    weight: 1
+  entrancePortal: {fileID: 868758432}
+  exitPortal: {fileID: 909633031}
+  ventRoute: []
 --- !u!1 &408766469
 GameObject:
   m_ObjectHideFlags: 0
@@ -2260,6 +2737,74 @@ Light:
   m_LightUnit: 1
   m_LuxAtDistance: 1
   m_EnableSpotReflector: 1
+--- !u!1 &432014349
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 432014350}
+  - component: {fileID: 432014352}
+  - component: {fileID: 432014351}
+  m_Layer: 0
+  m_Name: Room 04 (Room 3)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &432014350
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 432014349}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -41, y: 0, z: 179.9}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 966984855}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &432014351
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 432014349}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 10, y: 6, z: 10}
+  m_Center: {x: 0, y: 2, z: 0}
+--- !u!114 &432014352
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 432014349}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 61f6413ef48444119f361e62f6d6a4f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Asylum.Enemies.EnemyRoomVolume
+  roomId: 4
+  bounds: {fileID: 432014351}
 --- !u!1 &433889495
 GameObject:
   m_ObjectHideFlags: 0
@@ -2369,6 +2914,39 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 454930672}
   m_CullTransparentMesh: 1
+--- !u!1 &503044973
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 503044974}
+  m_Layer: 0
+  m_Name: Vent 11 - Room 1 to 5 (Vent4)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &503044974
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 503044973}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1515314559}
+  - {fileID: 122019074}
+  m_Father: {fileID: 1524725559}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &504357382
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2436,7 +3014,10 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 1743283186184150255, guid: 967ff0d4c2417274ca1c1aada68aef96, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1373438366}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5447087077760277038, guid: 967ff0d4c2417274ca1c1aada68aef96, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 504357386}
   m_SourcePrefab: {fileID: 100100000, guid: 967ff0d4c2417274ca1c1aada68aef96, type: 3}
 --- !u!4 &504357383 stripped
 Transform:
@@ -2448,6 +3029,430 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1743283186184150255, guid: 967ff0d4c2417274ca1c1aada68aef96, type: 3}
   m_PrefabInstance: {fileID: 504357382}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &504357385 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5447087077760277038, guid: 967ff0d4c2417274ca1c1aada68aef96, type: 3}
+  m_PrefabInstance: {fileID: 504357382}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &504357386
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 504357385}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7a5ac11cc976e418e8d13136b07e1f52, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.AI.Navigation::Unity.AI.Navigation.NavMeshSurface
+  m_SerializedVersion: 0
+  m_AgentTypeID: 0
+  m_CollectObjects: 2
+  m_Size: {x: 10, y: 10, z: 10}
+  m_Center: {x: 0, y: 2, z: 0}
+  m_LayerMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_UseGeometry: 1
+  m_DefaultArea: 0
+  m_GenerateLinks: 0
+  m_IgnoreNavMeshAgent: 1
+  m_IgnoreNavMeshObstacle: 1
+  m_OverrideTileSize: 0
+  m_TileSize: 256
+  m_OverrideVoxelSize: 1
+  m_VoxelSize: 0.1
+  m_MinRegionArea: 2
+  m_NavMeshData: {fileID: 23800000, guid: f186441425a635842b554244db864e2a, type: 2}
+  m_BuildHeightMesh: 0
+--- !u!1 &518342820
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 518342822}
+  - component: {fileID: 518342821}
+  m_Layer: 0
+  m_Name: Point 15 - Vent1 (6 to 10)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &518342821
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 518342820}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 470b6b74f2d04a5b82b120f4e3dd171c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Asylum.Enemies.EnemyPatrolPoint
+  id: 15
+  baseWaitSeconds: 5
+  arrivalRadius: 0
+  connections:
+  - destination: {fileID: 1901838077}
+    direction: 1
+    weight: 0
+  - destination: {fileID: 1639711404}
+    direction: 0
+    weight: 1
+  entrancePortal: {fileID: 988162633}
+  exitPortal: {fileID: 151434270}
+  ventRoute: []
+--- !u!4 &518342822
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 518342820}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 1, z: -0, w: -0.00000004371139}
+  m_LocalPosition: {x: -38, y: 0, z: 139}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1998548449}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &551193836
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 551193837}
+  - component: {fileID: 551193839}
+  - component: {fileID: 551193838}
+  m_Layer: 0
+  m_Name: Room 01 (Room 8)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &551193837
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 551193836}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 46.8, y: 0, z: 203.1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 966984855}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &551193838
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 551193836}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 12, y: 6, z: 10}
+  m_Center: {x: 0, y: 2, z: 0}
+--- !u!114 &551193839
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 551193836}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 61f6413ef48444119f361e62f6d6a4f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Asylum.Enemies.EnemyRoomVolume
+  roomId: 1
+  bounds: {fileID: 551193838}
+--- !u!1 &600367667
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 600367669}
+  - component: {fileID: 600367668}
+  m_Layer: 0
+  m_Name: Enemy Pathing
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &600367668
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 600367667}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 665c061ab5c44840ac3430210ddd5c67, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Asylum.Enemies.EnemyPatrolNetwork
+  points:
+  - {fileID: 1086196554}
+  - {fileID: 1465229246}
+  - {fileID: 2069187149}
+  - {fileID: 294961225}
+  - {fileID: 1810858622}
+  - {fileID: 1901838077}
+  - {fileID: 1886608143}
+  - {fileID: 1458933386}
+  - {fileID: 1649351730}
+  - {fileID: 1639711404}
+  - {fileID: 1222500262}
+  - {fileID: 2085165283}
+  - {fileID: 388143697}
+  - {fileID: 1340920971}
+  - {fileID: 518342821}
+--- !u!4 &600367669
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 600367667}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1998548449}
+  - {fileID: 966984855}
+  - {fileID: 1524725559}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &623631185
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 623631187}
+  - component: {fileID: 623631186}
+  m_Layer: 0
+  m_Name: Temporary Enemy Test Spawner
+  m_TagString: EditorOnly
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &623631186
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 623631185}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a941ca56c1310074d91cbc1ee7bbdb8a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Asylum.Enemies.EnemyTestSpawner
+  network: {fileID: 600367668}
+  spawnOnPlay: 1
+  groups:
+  - enabled: 1
+    enemyPrefab: {fileID: 7464897317992032233, guid: 3f26928343c530a4abd34c090b8b4e3a, type: 3}
+    count: 1
+    spawnPoint: {fileID: 1086196554}
+    overrideSettings: 1
+    settings:
+      walkSpeed: 3
+      ventSpeed: 3
+      ventWeight: 1
+      aiLevel: 1
+      aggression: 0
+      minimumWait: 0.25
+      maximumSpeedMultiplier: 2
+      sightDistance: 45
+      fieldOfView: 140
+      obstructionMask:
+        serializedVersion: 2
+        m_Bits: 1
+      visionInterval: 0.15
+      captureDistance: 1
+      minimumSearchSeconds: 3
+      maximumSearchSeconds: 5
+      searchTurnAngle: 60
+      searchTurnSpeed: 90
+      arrivalTolerance: 0.3
+      stuckSeconds: 5
+      retrySeconds: 1
+      disableOnDeparture: 1
+  - enabled: 1
+    enemyPrefab: {fileID: 4311381458320951339, guid: d8e8d64316d9ab445a57a7ce4c9f298a, type: 3}
+    count: 0
+    spawnPoint: {fileID: 1086196554}
+    overrideSettings: 1
+    settings:
+      walkSpeed: 3
+      ventSpeed: 3
+      ventWeight: 1
+      aiLevel: 1
+      aggression: 0
+      minimumWait: 0.25
+      maximumSpeedMultiplier: 2
+      sightDistance: 45
+      fieldOfView: 140
+      obstructionMask:
+        serializedVersion: 2
+        m_Bits: 1
+      visionInterval: 0.15
+      captureDistance: 1
+      minimumSearchSeconds: 3
+      maximumSearchSeconds: 5
+      searchTurnAngle: 60
+      searchTurnSpeed: 90
+      arrivalTolerance: 0.3
+      stuckSeconds: 5
+      retrySeconds: 1
+      disableOnDeparture: 1
+  - enabled: 1
+    enemyPrefab: {fileID: 7983777987570983303, guid: 28183f50bc3391c47b0309cfb3046280, type: 3}
+    count: 0
+    spawnPoint: {fileID: 1086196554}
+    overrideSettings: 1
+    settings:
+      walkSpeed: 2.5
+      ventSpeed: 3
+      ventWeight: 1
+      aiLevel: 1
+      aggression: 0
+      minimumWait: 0.25
+      maximumSpeedMultiplier: 2
+      sightDistance: 45
+      fieldOfView: 140
+      obstructionMask:
+        serializedVersion: 2
+        m_Bits: 1
+      visionInterval: 0.15
+      captureDistance: 1
+      minimumSearchSeconds: 3
+      maximumSearchSeconds: 5
+      searchTurnAngle: 60
+      searchTurnSpeed: 90
+      arrivalTolerance: 0.3
+      stuckSeconds: 5
+      retrySeconds: 1
+      disableOnDeparture: 1
+--- !u!4 &623631187
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 623631185}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &642348634
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 642348635}
+  - component: {fileID: 642348637}
+  - component: {fileID: 642348636}
+  m_Layer: 0
+  m_Name: Room 10 (Main Room)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &642348635
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 642348634}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 123.3}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 966984855}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &642348636
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 642348634}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 40, y: 6, z: 40}
+  m_Center: {x: 0, y: 2, z: 0}
+--- !u!114 &642348637
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 642348634}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 61f6413ef48444119f361e62f6d6a4f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Asylum.Enemies.EnemyRoomVolume
+  roomId: 10
+  bounds: {fileID: 642348636}
 --- !u!1 &644643902
 GameObject:
   m_ObjectHideFlags: 0
@@ -2560,6 +3565,135 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 644643902}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &661947094
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 661947095}
+  m_Layer: 0
+  m_Name: Exit Landing - Room 10
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &661947095
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 661947094}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 16, y: 0, z: 107.5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 237507532}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &687294833
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 222909063}
+    m_Modifications:
+    - target: {fileID: 1469795142381941544, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+      propertyPath: m_Name
+      value: Return Landing - Room 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 3629826361473873919, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3629826361473873919, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -0.00000004371139
+      objectReference: {fileID: 0}
+    - target: {fileID: 3629826361473873919, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4809251808554625425, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+      propertyPath: m_Name
+      value: Entrance - Room 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 7575017291912959015, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -2.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 7575017291912959015, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7575017291912959015, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 160.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 7575017291912959015, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7575017291912959015, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7575017291912959015, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7575017291912959015, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7575017291912959015, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7575017291912959015, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7575017291912959015, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8714886909902584401, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+      propertyPath: destination
+      value: 
+      objectReference: {fileID: 1644219922}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+--- !u!4 &687294834 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7575017291912959015, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+  m_PrefabInstance: {fileID: 687294833}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &687294835 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3629826361473873919, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+  m_PrefabInstance: {fileID: 687294833}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &687294836 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8714886909902584401, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+  m_PrefabInstance: {fileID: 687294833}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 98efb2bc33884068bfe85b2c5de0e09a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Asylum.Enemies.VentTeleportPoint
 --- !u!1 &690760746
 GameObject:
   m_ObjectHideFlags: 0
@@ -3300,6 +4434,104 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 841718394}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1001 &868758429
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 237507532}
+    m_Modifications:
+    - target: {fileID: 1469795142381941544, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+      propertyPath: m_Name
+      value: Return Landing - Room 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 3629826361473873919, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3629826361473873919, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -0.00000004371139
+      objectReference: {fileID: 0}
+    - target: {fileID: 3629826361473873919, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4809251808554625425, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+      propertyPath: m_Name
+      value: Entrance - Room 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 7575017291912959015, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 53
+      objectReference: {fileID: 0}
+    - target: {fileID: 7575017291912959015, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7575017291912959015, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 177.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7575017291912959015, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 7575017291912959015, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7575017291912959015, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 7575017291912959015, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7575017291912959015, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7575017291912959015, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7575017291912959015, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8714886909902584401, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+      propertyPath: destination
+      value: 
+      objectReference: {fileID: 1925972551}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+--- !u!4 &868758430 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3629826361473873919, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+  m_PrefabInstance: {fileID: 868758429}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &868758431 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7575017291912959015, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+  m_PrefabInstance: {fileID: 868758429}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &868758432 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8714886909902584401, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+  m_PrefabInstance: {fileID: 868758429}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 98efb2bc33884068bfe85b2c5de0e09a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Asylum.Enemies.VentTeleportPoint
 --- !u!1 &872026309
 GameObject:
   m_ObjectHideFlags: 0
@@ -3412,6 +4644,39 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 872026309}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &889169190
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 889169191}
+  m_Layer: 0
+  m_Name: Vent 12 - Room 2 to 7 (Vent0)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &889169191
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 889169190}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 975407259}
+  - {fileID: 1824185059}
+  m_Father: {fileID: 1524725559}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &899216678
 GameObject:
   m_ObjectHideFlags: 0
@@ -3688,6 +4953,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8714886909902584401, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+      propertyPath: destination
+      value: 
+      objectReference: {fileID: 661947095}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -3698,6 +4967,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7575017291912959015, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
   m_PrefabInstance: {fileID: 909633029}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &909633031 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8714886909902584401, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+  m_PrefabInstance: {fileID: 909633029}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 98efb2bc33884068bfe85b2c5de0e09a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Asylum.Enemies.VentTeleportPoint
 --- !u!1001 &919050251
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4083,6 +5363,47 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1584868917676379234, guid: 3bfd748da8065be48a59174948ea7470, type: 3}
   m_PrefabInstance: {fileID: 946876969}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &966984854
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 966984855}
+  m_Layer: 0
+  m_Name: Room Volumes
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &966984855
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 966984854}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 551193837}
+  - {fileID: 1183286256}
+  - {fileID: 1745685057}
+  - {fileID: 432014350}
+  - {fileID: 68961520}
+  - {fileID: 203702303}
+  - {fileID: 1639055829}
+  - {fileID: 1833832945}
+  - {fileID: 1562027345}
+  - {fileID: 642348635}
+  m_Father: {fileID: 600367669}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &970605219
 GameObject:
   m_ObjectHideFlags: 0
@@ -4114,6 +5435,202 @@ Transform:
   m_Children: []
   m_Father: {fileID: 770132060}
   m_LocalEulerAnglesHint: {x: 0, y: -180, z: 0}
+--- !u!1001 &975407257
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 889169191}
+    m_Modifications:
+    - target: {fileID: 1469795142381941544, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+      propertyPath: m_Name
+      value: Return Landing - Room 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3629826361473873919, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3629826361473873919, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -0.00000004371139
+      objectReference: {fileID: 0}
+    - target: {fileID: 3629826361473873919, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4809251808554625425, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+      propertyPath: m_Name
+      value: Entrance - Room 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7575017291912959015, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 10.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 7575017291912959015, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7575017291912959015, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 206
+      objectReference: {fileID: 0}
+    - target: {fileID: 7575017291912959015, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7575017291912959015, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7575017291912959015, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7575017291912959015, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7575017291912959015, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7575017291912959015, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7575017291912959015, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8714886909902584401, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+      propertyPath: destination
+      value: 
+      objectReference: {fileID: 1993390057}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+--- !u!4 &975407258 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3629826361473873919, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+  m_PrefabInstance: {fileID: 975407257}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &975407259 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7575017291912959015, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+  m_PrefabInstance: {fileID: 975407257}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &975407260 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8714886909902584401, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+  m_PrefabInstance: {fileID: 975407257}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 98efb2bc33884068bfe85b2c5de0e09a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Asylum.Enemies.VentTeleportPoint
+--- !u!1001 &988162630
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 345604587}
+    m_Modifications:
+    - target: {fileID: 1469795142381941544, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+      propertyPath: m_Name
+      value: Return Landing - Room 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 3629826361473873919, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3629826361473873919, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -0.00000004371139
+      objectReference: {fileID: 0}
+    - target: {fileID: 3629826361473873919, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4809251808554625425, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+      propertyPath: m_Name
+      value: Entrance - Room 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 7575017291912959015, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -38
+      objectReference: {fileID: 0}
+    - target: {fileID: 7575017291912959015, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7575017291912959015, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 139
+      objectReference: {fileID: 0}
+    - target: {fileID: 7575017291912959015, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -0.00000004371139
+      objectReference: {fileID: 0}
+    - target: {fileID: 7575017291912959015, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7575017291912959015, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7575017291912959015, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7575017291912959015, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7575017291912959015, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7575017291912959015, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8714886909902584401, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+      propertyPath: destination
+      value: 
+      objectReference: {fileID: 1838320484}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+--- !u!4 &988162631 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3629826361473873919, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+  m_PrefabInstance: {fileID: 988162630}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &988162632 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7575017291912959015, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+  m_PrefabInstance: {fileID: 988162630}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &988162633 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8714886909902584401, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+  m_PrefabInstance: {fileID: 988162630}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 98efb2bc33884068bfe85b2c5de0e09a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Asylum.Enemies.VentTeleportPoint
 --- !u!1 &1033021079
 GameObject:
   m_ObjectHideFlags: 0
@@ -5004,6 +6521,94 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1085035061}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &1086196552
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1086196553}
+  - component: {fileID: 1086196554}
+  m_Layer: 0
+  m_Name: Point 01 - Room 1
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1086196553
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1086196552}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 46.8, y: 0, z: 203.1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1998548449}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1086196554
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1086196552}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 470b6b74f2d04a5b82b120f4e3dd171c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Asylum.Enemies.EnemyPatrolPoint
+  id: 1
+  baseWaitSeconds: 5
+  arrivalRadius: 0.25
+  connections:
+  - destination: {fileID: 1465229246}
+    direction: 0
+    weight: 15
+  - destination: {fileID: 1222500262}
+    direction: 3
+    weight: 3
+  entrancePortal: {fileID: 0}
+  exitPortal: {fileID: 0}
+  ventRoute: []
+--- !u!1 &1114875875
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1114875876}
+  m_Layer: 0
+  m_Name: AI Standing Position
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1114875876
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1114875875}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0.0000019073486, y: 0.9359999, z: 0.000005722046}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 297619866}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1116902725
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5221,6 +6826,37 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1118908633}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &1128868342
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1128868343}
+  m_Layer: 0
+  m_Name: Exit Landing - Room 10
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1128868343
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1128868342}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 1, z: -0, w: -0.00000004371139}
+  m_LocalPosition: {x: 0, y: 0, z: 125}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 222909063}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1147079548
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5641,6 +7277,131 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1174672381}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &1183286255
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1183286256}
+  - component: {fileID: 1183286258}
+  - component: {fileID: 1183286257}
+  m_Layer: 0
+  m_Name: Room 02 (Room 7)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1183286256
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1183286255}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 10.799999, y: 0, z: 203.1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 966984855}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &1183286257
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1183286255}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 13.999999, y: 6, z: 10}
+  m_Center: {x: 0, y: 2, z: 0}
+--- !u!114 &1183286258
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1183286255}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 61f6413ef48444119f361e62f6d6a4f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Asylum.Enemies.EnemyRoomVolume
+  roomId: 2
+  bounds: {fileID: 1183286257}
+--- !u!1 &1222500260
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1222500261}
+  - component: {fileID: 1222500262}
+  m_Layer: 0
+  m_Name: Point 11 - Vent4 (1 to 5)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1222500261
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1222500260}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 46.8, y: 0, z: 206}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1998548449}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1222500262
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1222500260}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 470b6b74f2d04a5b82b120f4e3dd171c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Asylum.Enemies.EnemyPatrolPoint
+  id: 11
+  baseWaitSeconds: 0
+  arrivalRadius: 0
+  connections:
+  - destination: {fileID: 1086196554}
+    direction: 1
+    weight: 0
+  - destination: {fileID: 1810858622}
+    direction: 0
+    weight: 1
+  entrancePortal: {fileID: 1515314560}
+  exitPortal: {fileID: 304920339}
+  ventRoute: []
 --- !u!1 &1246382965
 GameObject:
   m_ObjectHideFlags: 0
@@ -6230,6 +7991,96 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1334000157}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &1340920969
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1340920970}
+  - component: {fileID: 1340920971}
+  m_Layer: 0
+  m_Name: Point 14 - Vent3 (9 to 10)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1340920970
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1340920969}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -2.6, y: 0, z: 160.4}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1998548449}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1340920971
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1340920969}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 470b6b74f2d04a5b82b120f4e3dd171c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Asylum.Enemies.EnemyPatrolPoint
+  id: 14
+  baseWaitSeconds: 5
+  arrivalRadius: 0
+  connections:
+  - destination: {fileID: 1649351730}
+    direction: 1
+    weight: 0
+  - destination: {fileID: 1639711404}
+    direction: 0
+    weight: 1
+  entrancePortal: {fileID: 687294836}
+  exitPortal: {fileID: 297619867}
+  ventRoute:
+  - {fileID: 1365724779}
+  - {fileID: 92918164}
+--- !u!1 &1365724778
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1365724779}
+  m_Layer: 0
+  m_Name: Vent3 Upper Platform Edge
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1365724779
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1365724778}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -87.27298, y: 8.719999, z: 155.86952}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 222909063}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1373438365
 GameObject:
   m_ObjectHideFlags: 0
@@ -6699,6 +8550,126 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1452551404}
   m_CullTransparentMesh: 1
+--- !u!1 &1458933384
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1458933385}
+  - component: {fileID: 1458933386}
+  m_Layer: 0
+  m_Name: Point 08 - Room 8
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1458933385
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1458933384}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 39.6, y: 0, z: 142.5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1998548449}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1458933386
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1458933384}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 470b6b74f2d04a5b82b120f4e3dd171c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Asylum.Enemies.EnemyPatrolPoint
+  id: 8
+  baseWaitSeconds: 8
+  arrivalRadius: 0.25
+  connections:
+  - destination: {fileID: 1886608143}
+    direction: 1
+    weight: 5
+  - destination: {fileID: 1649351730}
+    direction: 0
+    weight: 10
+  - destination: {fileID: 1639711404}
+    direction: 0
+    weight: 15
+  entrancePortal: {fileID: 0}
+  exitPortal: {fileID: 0}
+  ventRoute: []
+--- !u!1 &1465229244
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1465229245}
+  - component: {fileID: 1465229246}
+  m_Layer: 0
+  m_Name: Point 02 - Room 2
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1465229245
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1465229244}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 10.799999, y: 0, z: 203.1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1998548449}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1465229246
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1465229244}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 470b6b74f2d04a5b82b120f4e3dd171c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Asylum.Enemies.EnemyPatrolPoint
+  id: 2
+  baseWaitSeconds: 2
+  arrivalRadius: 0.25
+  connections:
+  - destination: {fileID: 1086196554}
+    direction: 1
+    weight: 5
+  - destination: {fileID: 2069187149}
+    direction: 0
+    weight: 15
+  - destination: {fileID: 2085165283}
+    direction: 3
+    weight: 3
+  entrancePortal: {fileID: 0}
+  exitPortal: {fileID: 0}
+  ventRoute: []
 --- !u!1 &1476242440
 GameObject:
   m_ObjectHideFlags: 0
@@ -7033,6 +9004,140 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1507006159}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1001 &1515314557
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 503044974}
+    m_Modifications:
+    - target: {fileID: 1469795142381941544, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+      propertyPath: m_Name
+      value: Return Landing - Room 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3629826361473873919, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3629826361473873919, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -0.00000004371139
+      objectReference: {fileID: 0}
+    - target: {fileID: 3629826361473873919, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4809251808554625425, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+      propertyPath: m_Name
+      value: Entrance - Room 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7575017291912959015, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 46.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 7575017291912959015, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7575017291912959015, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 206
+      objectReference: {fileID: 0}
+    - target: {fileID: 7575017291912959015, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7575017291912959015, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7575017291912959015, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7575017291912959015, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7575017291912959015, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7575017291912959015, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7575017291912959015, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8714886909902584401, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+      propertyPath: destination
+      value: 
+      objectReference: {fileID: 89217117}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+--- !u!4 &1515314558 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3629826361473873919, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+  m_PrefabInstance: {fileID: 1515314557}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1515314559 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7575017291912959015, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+  m_PrefabInstance: {fileID: 1515314557}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1515314560 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8714886909902584401, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+  m_PrefabInstance: {fileID: 1515314557}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 98efb2bc33884068bfe85b2c5de0e09a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Asylum.Enemies.VentTeleportPoint
+--- !u!1 &1524725558
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1524725559}
+  m_Layer: 0
+  m_Name: Main Map Vent Portals
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1524725559
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1524725558}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 503044974}
+  - {fileID: 889169191}
+  - {fileID: 237507532}
+  - {fileID: 222909063}
+  - {fileID: 345604587}
+  m_Father: {fileID: 600367669}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1531440492
 GameObject:
   m_ObjectHideFlags: 0
@@ -7139,6 +9244,105 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1757720203, guid: e553321199914adcb249c012b0370093, type: 3}
   m_PrefabInstance: {fileID: 1537985634}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1562027344
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1562027345}
+  - component: {fileID: 1562027347}
+  - component: {fileID: 1562027346}
+  m_Layer: 0
+  m_Name: Room 09 (Room 2)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1562027345
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1562027344}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -2.6000004, y: 0, z: 157.70001}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 966984855}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &1562027346
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1562027344}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 34, y: 6, z: 10}
+  m_Center: {x: 0, y: 2, z: 0}
+--- !u!114 &1562027347
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1562027344}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 61f6413ef48444119f361e62f6d6a4f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Asylum.Enemies.EnemyRoomVolume
+  roomId: 9
+  bounds: {fileID: 1562027346}
+--- !u!1 &1569116362
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1569116363}
+  m_Layer: 0
+  m_Name: Exit Landing - Room 10
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1569116363
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1569116362}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 0.7071068, z: -0, w: 0.7071068}
+  m_LocalPosition: {x: -16, y: 0, z: 125}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 345604587}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1577974187
 GameObject:
   m_ObjectHideFlags: 0
@@ -7506,6 +9710,131 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1617143729}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &1639055828
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1639055829}
+  - component: {fileID: 1639055831}
+  - component: {fileID: 1639055830}
+  m_Layer: 0
+  m_Name: Room 07 (Room 5)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1639055829
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1639055828}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 44.8, y: 0, z: 177.1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 966984855}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &1639055830
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1639055828}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 22, y: 6, z: 10}
+  m_Center: {x: 0, y: 2, z: 0}
+--- !u!114 &1639055831
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1639055828}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 61f6413ef48444119f361e62f6d6a4f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Asylum.Enemies.EnemyRoomVolume
+  roomId: 7
+  bounds: {fileID: 1639055830}
+--- !u!1 &1639711402
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1639711403}
+  - component: {fileID: 1639711404}
+  m_Layer: 0
+  m_Name: Point 10 - Room 10
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1639711403
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1639711402}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 123.3}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1998548449}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1639711404
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1639711402}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 470b6b74f2d04a5b82b120f4e3dd171c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Asylum.Enemies.EnemyPatrolPoint
+  id: 10
+  baseWaitSeconds: 0
+  arrivalRadius: 0.25
+  connections:
+  - destination: {fileID: 1901838077}
+    direction: 1
+    weight: 0
+  - destination: {fileID: 1458933386}
+    direction: 1
+    weight: 0
+  entrancePortal: {fileID: 0}
+  exitPortal: {fileID: 0}
+  ventRoute: []
 --- !u!1001 &1643447828
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7632,6 +9961,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8714886909902584401, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+      propertyPath: destination
+      value: 
+      objectReference: {fileID: 687294835}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -7642,6 +9975,71 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7575017291912959015, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
   m_PrefabInstance: {fileID: 1644219920}
   m_PrefabAsset: {fileID: 0}
+--- !u!4 &1644219922 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3629826361473873919, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+  m_PrefabInstance: {fileID: 1644219920}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1649351728
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1649351729}
+  - component: {fileID: 1649351730}
+  m_Layer: 0
+  m_Name: Point 09 - Room 9
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1649351729
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1649351728}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -2.6000004, y: 0, z: 157.70001}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1998548449}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1649351730
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1649351728}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 470b6b74f2d04a5b82b120f4e3dd171c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Asylum.Enemies.EnemyPatrolPoint
+  id: 9
+  baseWaitSeconds: 5
+  arrivalRadius: 0.25
+  connections:
+  - destination: {fileID: 1901838077}
+    direction: 2
+    weight: 10
+  - destination: {fileID: 1458933386}
+    direction: 2
+    weight: 10
+  - destination: {fileID: 1340920971}
+    direction: 3
+    weight: 10
+  entrancePortal: {fileID: 0}
+  exitPortal: {fileID: 0}
+  ventRoute: []
 --- !u!1 &1663178500
 GameObject:
   m_ObjectHideFlags: 0
@@ -7943,6 +10341,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8714886909902584401, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+      propertyPath: destination
+      value: 
+      objectReference: {fileID: 1824185059}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -7953,6 +10355,85 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7575017291912959015, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
   m_PrefabInstance: {fileID: 1687969563}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1687969565 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8714886909902584401, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+  m_PrefabInstance: {fileID: 1687969563}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 98efb2bc33884068bfe85b2c5de0e09a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Asylum.Enemies.VentTeleportPoint
+--- !u!1 &1745685056
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1745685057}
+  - component: {fileID: 1745685059}
+  - component: {fileID: 1745685058}
+  m_Layer: 0
+  m_Name: Room 03 (Room 6)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1745685057
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1745685056}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -27.8, y: 0, z: 203.1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 966984855}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &1745685058
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1745685056}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 10, y: 6, z: 10}
+  m_Center: {x: 0, y: 2, z: 0}
+--- !u!114 &1745685059
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1745685056}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 61f6413ef48444119f361e62f6d6a4f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Asylum.Enemies.EnemyRoomVolume
+  roomId: 3
+  bounds: {fileID: 1745685058}
 --- !u!1 &1760821469
 GameObject:
   m_ObjectHideFlags: 0
@@ -8362,6 +10843,165 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1800914787}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &1810858620
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1810858621}
+  - component: {fileID: 1810858622}
+  m_Layer: 0
+  m_Name: Point 05 - Room 5
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1810858621
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1810858620}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -14.799999, y: 0, z: 179.9}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1998548449}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1810858622
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1810858620}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 470b6b74f2d04a5b82b120f4e3dd171c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Asylum.Enemies.EnemyPatrolPoint
+  id: 5
+  baseWaitSeconds: 3
+  arrivalRadius: 0.25
+  connections:
+  - destination: {fileID: 2069187149}
+    direction: 1
+    weight: 5
+  - destination: {fileID: 294961225}
+    direction: 2
+    weight: 10
+  - destination: {fileID: 1886608143}
+    direction: 0
+    weight: 15
+  entrancePortal: {fileID: 0}
+  exitPortal: {fileID: 0}
+  ventRoute: []
+--- !u!1 &1824185058
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1824185059}
+  m_Layer: 0
+  m_Name: Exit Landing - Room 7
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1824185059
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1824185058}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 1, z: -0, w: -0.00000004371139}
+  m_LocalPosition: {x: 44.8, y: 0, z: 179.5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 889169191}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1833832944
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1833832945}
+  - component: {fileID: 1833832947}
+  - component: {fileID: 1833832946}
+  m_Layer: 0
+  m_Name: Room 08 (Room 1)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1833832945
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1833832944}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 39.6, y: 0, z: 142.5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 966984855}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &1833832946
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1833832944}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 20, y: 6, z: 14}
+  m_Center: {x: 0, y: 2, z: 0}
+--- !u!114 &1833832947
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1833832944}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 61f6413ef48444119f361e62f6d6a4f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Asylum.Enemies.EnemyRoomVolume
+  roomId: 8
+  bounds: {fileID: 1833832946}
 --- !u!1 &1833961195
 GameObject:
   m_ObjectHideFlags: 0
@@ -8653,6 +11293,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8714886909902584401, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+      propertyPath: destination
+      value: 
+      objectReference: {fileID: 988162631}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -8661,6 +11305,11 @@ PrefabInstance:
 --- !u!4 &1838320483 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7575017291912959015, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+  m_PrefabInstance: {fileID: 1838320482}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1838320484 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3629826361473873919, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
   m_PrefabInstance: {fileID: 1838320482}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1845935435
@@ -9024,6 +11673,129 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1876570251}
   m_CullTransparentMesh: 1
+--- !u!1 &1886608141
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1886608142}
+  - component: {fileID: 1886608143}
+  m_Layer: 0
+  m_Name: Point 07 - Room 7
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1886608142
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1886608141}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 44.8, y: 0, z: 177.1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1998548449}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1886608143
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1886608141}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 470b6b74f2d04a5b82b120f4e3dd171c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Asylum.Enemies.EnemyPatrolPoint
+  id: 7
+  baseWaitSeconds: 5
+  arrivalRadius: 0.25
+  connections:
+  - destination: {fileID: 1810858622}
+    direction: 1
+    weight: 5
+  - destination: {fileID: 1458933386}
+    direction: 0
+    weight: 15
+  - destination: {fileID: 388143697}
+    direction: 3
+    weight: 5
+  entrancePortal: {fileID: 0}
+  exitPortal: {fileID: 0}
+  ventRoute: []
+--- !u!1 &1901838075
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1901838076}
+  - component: {fileID: 1901838077}
+  m_Layer: 0
+  m_Name: Point 06 - Room 6
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1901838076
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1901838075}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -38, y: 0, z: 143.3}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1998548449}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1901838077
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1901838075}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 470b6b74f2d04a5b82b120f4e3dd171c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Asylum.Enemies.EnemyPatrolPoint
+  id: 6
+  baseWaitSeconds: 5
+  arrivalRadius: 0.25
+  connections:
+  - destination: {fileID: 294961225}
+    direction: 1
+    weight: 5
+  - destination: {fileID: 1649351730}
+    direction: 0
+    weight: 10
+  - destination: {fileID: 1639711404}
+    direction: 0
+    weight: 15
+  - destination: {fileID: 518342821}
+    direction: 3
+    weight: 5
+  entrancePortal: {fileID: 0}
+  exitPortal: {fileID: 0}
+  ventRoute: []
 --- !u!1001 &1925972549
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -9076,6 +11848,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8714886909902584401, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+      propertyPath: destination
+      value: 
+      objectReference: {fileID: 868758430}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -9084,6 +11860,11 @@ PrefabInstance:
 --- !u!4 &1925972550 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7575017291912959015, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+  m_PrefabInstance: {fileID: 1925972549}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1925972551 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3629826361473873919, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
   m_PrefabInstance: {fileID: 1925972549}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &1933877496
@@ -9501,6 +12282,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8714886909902584401, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+      propertyPath: destination
+      value: 
+      objectReference: {fileID: 975407258}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -9511,6 +12296,57 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7575017291912959015, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
   m_PrefabInstance: {fileID: 1993390055}
   m_PrefabAsset: {fileID: 0}
+--- !u!4 &1993390057 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3629826361473873919, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+  m_PrefabInstance: {fileID: 1993390055}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1998548448
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1998548449}
+  m_Layer: 0
+  m_Name: Patrol Points
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1998548449
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1998548448}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1086196553}
+  - {fileID: 1465229245}
+  - {fileID: 2069187148}
+  - {fileID: 294961224}
+  - {fileID: 1810858621}
+  - {fileID: 1901838076}
+  - {fileID: 1886608142}
+  - {fileID: 1458933385}
+  - {fileID: 1649351729}
+  - {fileID: 1639711403}
+  - {fileID: 1222500261}
+  - {fileID: 2085165282}
+  - {fileID: 388143696}
+  - {fileID: 1340920970}
+  - {fileID: 518342822}
+  m_Father: {fileID: 600367669}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2002159975
 GameObject:
   m_ObjectHideFlags: 0
@@ -9872,6 +12708,123 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 9149454871271747125, guid: 66a0a13e1abfcdd429a21102925fd169, type: 3}
   m_PrefabInstance: {fileID: 2053259792}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &2069187147
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2069187148}
+  - component: {fileID: 2069187149}
+  m_Layer: 0
+  m_Name: Point 03 - Room 3
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2069187148
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2069187147}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -27.8, y: 0, z: 203.1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1998548449}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2069187149
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2069187147}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 470b6b74f2d04a5b82b120f4e3dd171c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Asylum.Enemies.EnemyPatrolPoint
+  id: 3
+  baseWaitSeconds: 2
+  arrivalRadius: 0.25
+  connections:
+  - destination: {fileID: 1465229246}
+    direction: 1
+    weight: 5
+  - destination: {fileID: 294961225}
+    direction: 0
+    weight: 10
+  - destination: {fileID: 1810858622}
+    direction: 0
+    weight: 10
+  entrancePortal: {fileID: 0}
+  exitPortal: {fileID: 0}
+  ventRoute: []
+--- !u!1 &2085165281
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2085165282}
+  - component: {fileID: 2085165283}
+  m_Layer: 0
+  m_Name: Point 12 - Vent0 (2 to 7)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2085165282
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2085165281}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 10.8, y: 0, z: 206}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1998548449}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2085165283
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2085165281}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 470b6b74f2d04a5b82b120f4e3dd171c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Asylum.Enemies.EnemyPatrolPoint
+  id: 12
+  baseWaitSeconds: 0
+  arrivalRadius: 0
+  connections:
+  - destination: {fileID: 1465229246}
+    direction: 1
+    weight: 0
+  - destination: {fileID: 1886608143}
+    direction: 0
+    weight: 1
+  entrancePortal: {fileID: 975407260}
+  exitPortal: {fileID: 1687969565}
+  ventRoute: []
 --- !u!1001 &2135686497
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -9962,3 +12915,5 @@ SceneRoots:
   - {fileID: 1295912321}
   - {fileID: 1991519281}
   - {fileID: 1531440493}
+  - {fileID: 600367669}
+  - {fileID: 623631187}
