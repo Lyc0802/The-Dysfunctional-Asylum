@@ -21,6 +21,17 @@ namespace Asylum.Enemies
             new Vector2(7,7),new Vector2(7,7),new Vector2(7,7),new Vector2(7,7),new Vector2(7,7),
             new Vector2(7,7),new Vector2(7,7),new Vector2(7,7),new Vector2(9,4),new Vector2(22,14) };
         private void Start() { if(buildOnStart) Build(); }
+        private static VentTeleportPoint MakeVentPortal(GameObject source, Transform destination)
+        {
+            var trigger = source.AddComponent<BoxCollider>();
+            trigger.isTrigger = true;
+            trigger.center = Vector3.up;
+            trigger.size = new Vector3(1, 2, 1);
+            var portal = source.AddComponent<VentTeleportPoint>();
+            portal.destination = destination;
+            portal.allowedLayers = LayerMask.GetMask("Player", "Enemy", "Ignore Raycast");
+            return portal;
+        }
         private GameObject Box(string name,Vector3 position,Vector3 size,Transform parent)
         {
             var obj=GameObject.CreatePrimitive(PrimitiveType.Cube); obj.name=name;
@@ -136,7 +147,8 @@ namespace Asylum.Enemies
                 {
                     var step=new GameObject("Vent "+point.id+" route "+route.Count); step.transform.SetParent(transform,false); step.transform.position=position; route.Add(step.transform);
                 }
-                point.ventRoute=route.ToArray();
+                point.entrancePortal = MakeVentPortal(point.gameObject, route[0]);
+                point.exitPortal = MakeVentPortal(route[1].gameObject, route[2]);
                 var marker=Box("Vent "+point.id+" entrance",entrance+Vector3.up*.03f,new Vector3(.7f,.06f,.7f),transform);
                 marker.layer=2; DestroyCollider(marker.GetComponent<Collider>());
             }

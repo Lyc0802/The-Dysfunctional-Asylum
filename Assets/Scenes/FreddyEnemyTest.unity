@@ -3303,6 +3303,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 347881756}
+  - component: {fileID: 3800000010}
+  - component: {fileID: 3800000011}
   m_Layer: 0
   m_Name: Vent 15 route 1
   m_TagString: Untagged
@@ -4935,6 +4937,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 568055148}
+  - component: {fileID: 3800000006}
+  - component: {fileID: 3800000007}
   m_Layer: 0
   m_Name: Vent 12 route 1
   m_TagString: Untagged
@@ -8373,6 +8377,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 753586141}
+  - component: {fileID: 3800000002}
+  - component: {fileID: 3800000003}
   m_Layer: 0
   m_Name: Vent 13 route 1
   m_TagString: Untagged
@@ -8660,6 +8666,8 @@ GameObject:
   m_Component:
   - component: {fileID: 790546183}
   - component: {fileID: 790546182}
+  - component: {fileID: 3800000000}
+  - component: {fileID: 3800000001}
   m_Layer: 0
   m_Name: Point 13
   m_TagString: Untagged
@@ -8689,10 +8697,9 @@ MonoBehaviour:
   - destination: {fileID: 651499603}
     direction: 0
     weight: 1
-  ventRoute:
-  - {fileID: 177633219}
-  - {fileID: 753586141}
-  - {fileID: 329050225}
+  entrancePortal: {fileID: 3800000001}
+  exitPortal: {fileID: 3800000003}
+  ventRoute: []
 --- !u!4 &790546183
 Transform:
   m_ObjectHideFlags: 0
@@ -11529,6 +11536,8 @@ GameObject:
   m_Component:
   - component: {fileID: 1094009880}
   - component: {fileID: 1094009879}
+  - component: {fileID: 3800000004}
+  - component: {fileID: 3800000005}
   m_Layer: 0
   m_Name: Point 12
   m_TagString: Untagged
@@ -11558,10 +11567,9 @@ MonoBehaviour:
   - destination: {fileID: 1969333151}
     direction: 0
     weight: 1
-  ventRoute:
-  - {fileID: 407543542}
-  - {fileID: 568055148}
-  - {fileID: 1530226175}
+  entrancePortal: {fileID: 3800000005}
+  exitPortal: {fileID: 3800000007}
+  ventRoute: []
 --- !u!4 &1094009880
 Transform:
   m_ObjectHideFlags: 0
@@ -12259,6 +12267,8 @@ GameObject:
   m_Component:
   - component: {fileID: 1170528634}
   - component: {fileID: 1170528633}
+  - component: {fileID: 3800000008}
+  - component: {fileID: 3800000009}
   m_Layer: 0
   m_Name: Point 15
   m_TagString: Untagged
@@ -12288,10 +12298,9 @@ MonoBehaviour:
   - destination: {fileID: 651499603}
     direction: 0
     weight: 1
-  ventRoute:
-  - {fileID: 1561705744}
-  - {fileID: 347881756}
-  - {fileID: 1767918633}
+  entrancePortal: {fileID: 3800000009}
+  exitPortal: {fileID: 3800000011}
+  ventRoute: []
 --- !u!4 &1170528634
 Transform:
   m_ObjectHideFlags: 0
@@ -13354,6 +13363,8 @@ GameObject:
   m_Component:
   - component: {fileID: 1267586059}
   - component: {fileID: 1267586058}
+  - component: {fileID: 3800000012}
+  - component: {fileID: 3800000013}
   m_Layer: 0
   m_Name: Point 14
   m_TagString: Untagged
@@ -13383,10 +13394,9 @@ MonoBehaviour:
   - destination: {fileID: 651499603}
     direction: 0
     weight: 1
-  ventRoute:
-  - {fileID: 677496677}
-  - {fileID: 1491924148}
-  - {fileID: 783207653}
+  entrancePortal: {fileID: 3800000013}
+  exitPortal: {fileID: 3800000015}
+  ventRoute: []
 --- !u!4 &1267586059
 Transform:
   m_ObjectHideFlags: 0
@@ -14197,6 +14207,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1313876103}
+  - component: {fileID: 3800000018}
+  - component: {fileID: 3800000019}
   m_Layer: 0
   m_Name: Vent 11 route 1
   m_TagString: Untagged
@@ -15297,6 +15309,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1491924148}
+  - component: {fileID: 3800000014}
+  - component: {fileID: 3800000015}
   m_Layer: 0
   m_Name: Vent 14 route 1
   m_TagString: Untagged
@@ -18612,6 +18626,8 @@ GameObject:
   m_Component:
   - component: {fileID: 1767856939}
   - component: {fileID: 1767856938}
+  - component: {fileID: 3800000016}
+  - component: {fileID: 3800000017}
   m_Layer: 0
   m_Name: Point 11
   m_TagString: Untagged
@@ -18641,10 +18657,9 @@ MonoBehaviour:
   - destination: {fileID: 1651442466}
     direction: 0
     weight: 1
-  ventRoute:
-  - {fileID: 35764880}
-  - {fileID: 1313876103}
-  - {fileID: 836752220}
+  entrancePortal: {fileID: 3800000017}
+  exitPortal: {fileID: 3800000019}
+  ventRoute: []
 --- !u!4 &1767856939
 Transform:
   m_ObjectHideFlags: 0
@@ -22804,3 +22819,293 @@ SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
   - {fileID: 1304079973}
+--- !u!65 &3800000000
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 790546181}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 1
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 2, z: 1}
+  m_Center: {x: 0, y: 1, z: 0}
+--- !u!114 &3800000001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 790546181}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 98efb2bc33884068bfe85b2c5de0e09a, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Asylum.Enemies.VentTeleportPoint
+  destination: {fileID: 177633219}
+  allowedLayers:
+    serializedVersion: 2
+    m_Bits: 268
+--- !u!65 &3800000002
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 753586140}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 1
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 2, z: 1}
+  m_Center: {x: 0, y: 1, z: 0}
+--- !u!114 &3800000003
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 753586140}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 98efb2bc33884068bfe85b2c5de0e09a, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Asylum.Enemies.VentTeleportPoint
+  destination: {fileID: 329050225}
+  allowedLayers:
+    serializedVersion: 2
+    m_Bits: 268
+--- !u!65 &3800000004
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1094009878}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 1
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 2, z: 1}
+  m_Center: {x: 0, y: 1, z: 0}
+--- !u!114 &3800000005
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1094009878}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 98efb2bc33884068bfe85b2c5de0e09a, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Asylum.Enemies.VentTeleportPoint
+  destination: {fileID: 407543542}
+  allowedLayers:
+    serializedVersion: 2
+    m_Bits: 268
+--- !u!65 &3800000006
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 568055147}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 1
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 2, z: 1}
+  m_Center: {x: 0, y: 1, z: 0}
+--- !u!114 &3800000007
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 568055147}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 98efb2bc33884068bfe85b2c5de0e09a, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Asylum.Enemies.VentTeleportPoint
+  destination: {fileID: 1530226175}
+  allowedLayers:
+    serializedVersion: 2
+    m_Bits: 268
+--- !u!65 &3800000008
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1170528632}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 1
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 2, z: 1}
+  m_Center: {x: 0, y: 1, z: 0}
+--- !u!114 &3800000009
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1170528632}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 98efb2bc33884068bfe85b2c5de0e09a, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Asylum.Enemies.VentTeleportPoint
+  destination: {fileID: 1561705744}
+  allowedLayers:
+    serializedVersion: 2
+    m_Bits: 268
+--- !u!65 &3800000010
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 347881755}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 1
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 2, z: 1}
+  m_Center: {x: 0, y: 1, z: 0}
+--- !u!114 &3800000011
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 347881755}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 98efb2bc33884068bfe85b2c5de0e09a, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Asylum.Enemies.VentTeleportPoint
+  destination: {fileID: 1767918633}
+  allowedLayers:
+    serializedVersion: 2
+    m_Bits: 268
+--- !u!65 &3800000012
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1267586057}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 1
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 2, z: 1}
+  m_Center: {x: 0, y: 1, z: 0}
+--- !u!114 &3800000013
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1267586057}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 98efb2bc33884068bfe85b2c5de0e09a, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Asylum.Enemies.VentTeleportPoint
+  destination: {fileID: 677496677}
+  allowedLayers:
+    serializedVersion: 2
+    m_Bits: 268
+--- !u!65 &3800000014
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1491924147}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 1
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 2, z: 1}
+  m_Center: {x: 0, y: 1, z: 0}
+--- !u!114 &3800000015
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1491924147}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 98efb2bc33884068bfe85b2c5de0e09a, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Asylum.Enemies.VentTeleportPoint
+  destination: {fileID: 783207653}
+  allowedLayers:
+    serializedVersion: 2
+    m_Bits: 268
+--- !u!65 &3800000016
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1767856937}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 1
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 2, z: 1}
+  m_Center: {x: 0, y: 1, z: 0}
+--- !u!114 &3800000017
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1767856937}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 98efb2bc33884068bfe85b2c5de0e09a, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Asylum.Enemies.VentTeleportPoint
+  destination: {fileID: 35764880}
+  allowedLayers:
+    serializedVersion: 2
+    m_Bits: 268
+--- !u!65 &3800000018
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1313876102}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 1
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 2, z: 1}
+  m_Center: {x: 0, y: 1, z: 0}
+--- !u!114 &3800000019
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1313876102}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 98efb2bc33884068bfe85b2c5de0e09a, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Asylum.Enemies.VentTeleportPoint
+  destination: {fileID: 836752220}
+  allowedLayers:
+    serializedVersion: 2
+    m_Bits: 268

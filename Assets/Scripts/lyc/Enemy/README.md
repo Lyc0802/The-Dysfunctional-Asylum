@@ -20,7 +20,7 @@
 2. 建立 15 個物件並掛 `EnemyPatrolPoint`。1～10 代表房間，11～15 是通風口。點位應位於可行走地面。
 3. 使用 `EnemyPatrolNetwork`，依 ID 順序拖入 15 個點位，從元件選單執行 `Apply agreed 15-point graph and waiting times`。此操作會覆寫連線與基礎等待時間。
 4. 每個房間建立 `EnemyRoomVolume`，指定該房間的 BoxCollider（Is Trigger），填入房間編號。範圍不要重疊，走廊留在房間範圍外。判定使用座標包含檢查，無須玩家或敵人提供 Rigidbody 來觸發事件。非矩形房間可用數個相同 ID 的範圍組成。
-5. 每個通風口的 `ventRoute` 依序填入轉彎位置與最終出口；出口必須位於對應房間的 NavMesh 上。B 的目的地是入口房間，F 的目的地是出口房間；入口旁等待後才切換 Vent。房間到通風口仍使用 walkSpeed。
+5. 每條通風管放置兩個 `Vent Teleport Point`。房間入口的 Destination 指向走廊起點，走廊盡頭的 Destination 指向出口房間的 NavMesh。把兩者拖入巡邏點的 Entrance Portal 和 Exit Portal。在兩個 Allowed Layers 中勾選角色根物件的 Layer。Vent Route 只需依序填入走廊轉彎點，直走可留空。目的地應放在下一個觸發區外。
 6. 敵人掛 NavMeshAgent、EnemyPatrolBrain，指定 points、spawnPoint、eye。若有 Rigidbody，必須使用 Kinematic。模型原點以腳底為基準。
 7. 每個可追擊玩家掛 EnemyTarget，sightPoint 指定頭或上半身，角色根位置需位於相應房間範圍內。尋路與捕獲使用腳底位置：有 CharacterController 時自動推算；其他角色可指定 navigationPoint 為腳底／地面追蹤點，否則使用本體 Collider 的底部或角色根位置。支援多個目標，選擇可見且最近的玩家。
 8. obstructionMask 只包含牆壁與會遮擋視線的物件；排除敵人與玩家自身的 Collider。測試場景的幾何使用 Default，角色使用 Ignore Raycast。
