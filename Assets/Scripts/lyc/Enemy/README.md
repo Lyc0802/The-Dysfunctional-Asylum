@@ -24,7 +24,7 @@
 6. 敵人掛 NavMeshAgent、EnemyPatrolBrain，指定 points、spawnPoint、eye。若有 Rigidbody，必須使用 Kinematic。模型原點以腳底為基準。
 7. 每個可追擊玩家掛 EnemyTarget，sightPoint 指定頭或上半身，角色根位置需位於相應房間範圍內。尋路與捕獲使用腳底位置：有 CharacterController 時自動推算；其他角色可指定 navigationPoint 為腳底／地面追蹤點，否則使用本體 Collider 的底部或角色根位置。支援多個目標，選擇可見且最近的玩家。
 8. obstructionMask 只包含牆壁與會遮擋視線的物件；排除敵人與玩家自身的 Collider。測試場景的幾何使用 Default，角色使用 Ignore Raycast。
-9. onCaptured（玩家）、onCapture（敵人）、onDeparted（敵人）留給死亡／捕獲／離場效果。玩家復活後須由遊戲邏輯將 alive 設回 true。
+9. onCaptured（玩家）、onCapture（敵人）、onDeparted（敵人）留給死亡／捕獲／離場效果。Glitch 已接上共用死亡／重生流程並自動恢復 alive；其他捕獲效果仍由遊戲邏輯處理。
 
 ## 行為與參數
 
@@ -146,7 +146,7 @@ EnemyPatrolBrain 的可調參數：
 
 ## 其他敵人與點位技能
 
-`Assets/Prefabs/Enemies/GlitchEnemy.prefab`、`CommanderEnemy.prefab` 已接上同一套通用 AI。它們沿用 `okk_test/prefab` 內現有角色的測試外觀，移除玩家操作、攝影機、UI 與原本的移動／碰撞元件，改由腳底為原點的 NavMeshAgent、Kinematic Rigidbody 與單一 CapsuleCollider 控制。Runner 不在本次範圍內。原玩家版 Glitch／Commander 與技能維持原用途。
+`Assets/Prefabs/Enemies/GlitchEnemy.prefab`、`CommanderEnemy.prefab` 已接上同一套通用 AI。Glitch 使用 `Resources/CharacterModels` 指定的 MXES 模型（目前高度 2.4m），Commander 保留 `okk_test/prefab` 的測試外觀。敵人沒有玩家操作、攝影機與 UI，使用腳底為原點的 NavMeshAgent、Kinematic Rigidbody 與單一 CapsuleCollider 控制。Runner 不在本次範圍內。
 
 `EnemyPatrolBrain.arrivalAction` 指定抵達技能，使用既有 `Custom` action，無須新增 enum。每次實際走到巡邏點（也包含返回點位及通風入口）抽一次：
 
@@ -165,7 +165,11 @@ EnemyPatrolBrain 的可調參數：
 - `Proximity Kill Distance` 預設 1 公尺：每幀檢查腳底位置的三維距離，範圍內立即走捕獲流程，不受自身視角、玩家背後角度、點位機率或背刺冷卻／起手限制；設為 0 可關閉近距離保底。走廊（房間 0）也適用，不需先走到點位。
 - 近距離保底仍要求目標存活且中間無遮擋，並排除使用監視器中的網路玩家。通風、離場、停用及其他自訂 action／Attack 期間不觸發；自己正在背刺起手時可直接轉入捕獲，不重複呼叫擊殺事件。
 - 點位背刺僅選擇仍存活、同房／相鄰房且中間無遮擋的目標；使用監視器中的網路玩家不符合背刺條件。施放期間再次確認距離、背後角度與遮擋，目標逃離則本次失敗。
-- 成功時走既有 AI 捕獲事件 → Attack action → 直接傳送回出生點；此流程與玩家操作版的背刺 RPC／VR jumpscare 分開。
+- 一般追擊捕獲、點位背刺、近距離保底均使用 `GlitchCaptureAction`：AI 捕獲事件 → 共用背刺驚嚇（轉頭 2.2 秒、貼臉 1.2 秒）→ 額外 0.2 秒後扣除最大電量 10%、玩家回 VR 出生點、AI 直接傳送回自己的出生點。驚嚇時間、扣電比例與是否重生共用 `GlitchBackstabSkill` 設定，不會結束遊戲。
+- 網路玩家只接受 State Authority 的捕獲，主機廣播攻擊位置／方向；被害玩家本機以 MXES 替身播放驚嚇，不需要把本機 AI 當成 NetworkObject 傳送，也不移動真正的導航角色。`EnemyCaptured` 同步死亡狀態，重生後恢復 `EnemyTarget.alive`。同一受害者不會重複扣電，不同受害者可各自處理。
+- 玩家復原由常駐共用服務執行；攻擊中的 Glitch 被陷阱殺死、重生或停用，不會取消玩家復原。無網路的測試目標會在相同延遲後回到首次啟用的位置並恢復 alive；目標底下有 Camera 時也可測試驚嚇。獨立測試沒有 GameManager 時不會扣電。
+- 所有 Glitch 捕獲入口都排除監視器使用中的網路玩家。
+- 可在 `Tools > Asylum > Update Glitch AI to Current Character Settings` 重新套用 CharacterModels 的 Glitch 模型及 Attack 元件；保留 Prefab 的巡路、技能機率、碰撞與視線設定。MXES 實測外觀範圍約 1.42 × 2.40 × 1.48m，根碰撞仍為直徑 0.7m／高度 1.8m；五條現有通風管已完成實際穿越測試。模型與玩家版同為靜態外觀，未新增爬行動畫。
 - `GlitchEnemyVisibility` 沿用本機 VR 玩家只有監視器中可見的規則；AI 背刺／Attack 期間現形。PC 及無網路玩家的 Editor 測試可直接看見。只恢復此元件隱藏的 Renderer。
 
 ### Commander
@@ -175,7 +179,7 @@ EnemyPatrolBrain 的可調參數：
 - 加成影響移動／通風速度、F／V／B 選路權重、等待倍率及抵達技能機率；等待中的剩餘時間按倍率調整。到期回到各自開始時取樣的基礎設定，不改動 aiLevel 或 Prefab。
 - 這是 AI 版技能；玩家操作版 Commander 的戰術地圖保留。
 
-本次仍是本機 AI，未新增 Fusion 權威生成、技能廣播或 AI 背刺的 VR jumpscare。測試控制物件已列出三種 AI；將 Glitch／Commander 組的 Count 從 0 改成所需數量即可生成。
+AI 尋路與生成仍是本機流程，尚未加入 Fusion 的 AI 位置／動畫同步；Glitch 的死亡狀態、驚嚇廣播與扣電／重生已接上網路權威流程。測試控制物件已列出三種 AI；將 Glitch／Commander 組的 Count 從 0 改成所需數量即可生成。
 
 ## Rock_trap 房間擊殺與重生
 

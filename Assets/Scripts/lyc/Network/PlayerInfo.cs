@@ -48,6 +48,20 @@ public class PlayerInfo : NetworkBehaviour
 
     [Networked] private float MotorcycleSpeed { get; set; }
     [Networked] public bool isUsingMonitor { get; set; }
+    [Networked, OnChangedRender(nameof(OnEnemyCapturedChanged))]
+    public NetworkBool EnemyCaptured { get; set; }
+
+    public void SetEnemyCaptured(bool captured)
+    {
+        if (Object == null || !Object.IsValid || !HasStateAuthority) return;
+        EnemyCaptured = captured;
+        OnEnemyCapturedChanged();
+    }
+
+    private void OnEnemyCapturedChanged()
+    {
+        if (perceptionTarget != null) perceptionTarget.alive = !EnemyCaptured;
+    }
 
     [Networked] private Vector2 WheelAngles { get; set; }
     [Networked] private Quaternion HandlebarRotation { get; set; }
@@ -406,6 +420,7 @@ public class PlayerInfo : NetworkBehaviour
         movementNoise.transport=UsingMotor ? Asylum.Enemies.PlayerTransport.ElectricScooter : Asylum.Enemies.PlayerTransport.Wheelchair;
         movementNoise.enabled=Device==DeviceType.VR && !isUsingMonitor;
         perceptionTarget.enabled=Device==DeviceType.VR;
+        if (EnemyCaptured) perceptionTarget.alive=false;
         if(perceptionTarget.sightPoint==null && headAnchor!=null) perceptionTarget.sightPoint=headAnchor;
         if (HasInputAuthority || Device != DeviceType.VR) return;
 
@@ -456,5 +471,12 @@ public class PlayerInfo : NetworkBehaviour
     public void RPC_PlayBackstab(PlayerInfo killer)
     {
         GlitchBackstabSkill.OnBackstab(this, killer);
+    }
+
+    // AI actors are local objects; transmit the attack pose instead of an invalid NetworkObject reference.
+    [Rpc(RpcSources.StateAuthority, RpcTargets.All)]
+    public void RPC_PlayAIGlitchBackstab(Vector3 position, Quaternion rotation)
+    {
+        GlitchBackstabSkill.OnAIBackstab(this, position, rotation);
     }
 }

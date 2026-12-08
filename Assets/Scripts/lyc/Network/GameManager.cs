@@ -147,6 +147,7 @@ public class GameManager : NetworkBehaviour
         if (!HasStateAuthority || player == null || vrSpawnPoint == null) return;
 
         player.Teleport(vrSpawnPoint.position, vrSpawnPoint.rotation);
+        player.SetEnemyCaptured(false);
     }
 
     public void SetBattery(float value)

@@ -56,6 +56,7 @@ namespace Asylum.Enemies
         public EnemyPatrolPoint CurrentPoint { get; private set; }
         public EnemyPatrolPoint TargetPoint { get; private set; }
         public Vector3 LastSeenPosition { get; private set; }
+        public EnemyTarget CapturedTarget { get; private set; }
 
         private NavMeshAgent agent;
         private EnemyTarget target;
@@ -138,7 +139,7 @@ namespace Asylum.Enemies
         {
             if(!isActiveAndEnabled || agent==null || !agent.enabled || !agent.isOnNavMesh || pendingActionResume ||
                 source==null || source.gameObject!=gameObject || !source.isActiveAndEnabled ||
-                victim==null || !victim.isActiveAndEnabled || !victim.alive ||
+                !CanCapture(victim) ||
                 action==EnemyAction.Vent || action==EnemyAction.Departed || action==EnemyAction.ReturnToSpawn) return false;
             if(action==EnemyAction.Custom)
                 return activeAction==source && TryCaptureDuringAction(victim);
@@ -148,7 +149,7 @@ namespace Asylum.Enemies
         }
         public bool TryCaptureDuringAction(EnemyTarget victim)
         {
-            if(activeAction==null || action!=EnemyAction.Custom || victim==null || !victim.isActiveAndEnabled || !victim.alive) return false;
+            if(activeAction==null || action!=EnemyAction.Custom || !CanCapture(victim)) return false;
             EndAction(false,false);
             pendingActionResume=false;
             actionResumePoint=null;
@@ -344,15 +345,21 @@ namespace Asylum.Enemies
             return nearest;
         }
 
+        private bool CanCapture(EnemyTarget victim) => victim!=null && victim.CanBeCaptured &&
+            (captureAction==null || captureAction.CanCapture(victim));
+
         private void CaptureTarget()
         {
+            if(!CanCapture(target)) return;
             // Change state first: event listeners may disable actors or update gameplay.
             var captured=target; target=null; Stop(); action=EnemyAction.ReturnToSpawn;
+            CapturedTarget=captured;
             captured.Capture(); onCapture.Invoke();
             if(!BeginAction(captureAction,true)) ReturnToSpawn();
         }
         private void ReturnToSpawn()
         {
+            CapturedTarget=null;
             actionResumePoint=null;
             Stop(); target=null;
             if(!agent.Warp(spawnPosition))

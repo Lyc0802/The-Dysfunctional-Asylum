@@ -15,7 +15,8 @@ namespace Asylum.Enemies
         {
             bool casting = brain.Action == EnemyAction.Custom &&
                 (brain.CurrentActionId == "Backstab" || brain.captureAction != null && brain.CurrentActionId == brain.captureAction.ActionId);
-            SetHidden(!casting && GlitchMonitorVisibility.HidesGlitchFromLocalViewer());
+            SetHidden(casting && GlitchBackstabSkill.AIJumpscareActive ||
+                !casting && GlitchMonitorVisibility.HidesGlitchFromLocalViewer());
         }
         private void SetHidden(bool value)
         {

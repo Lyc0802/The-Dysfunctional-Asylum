@@ -16,6 +16,32 @@ namespace Asylum.Enemies.Editor
         {
             BuildOne("Glitch", "Assets/Scenes/okk_test/prefab/glitch.prefab", GlitchPath);
             BuildOne("Commander", "Assets/Scenes/okk_test/prefab/commander.prefab", CommanderPath);
+            UpgradeGlitch();
+            AssetDatabase.SaveAssets();
+        }
+
+        [MenuItem("Tools/Asylum/Update Glitch AI to Current Character Settings")]
+        public static void UpgradeGlitch()
+        {
+            var root = PrefabUtility.LoadPrefabContents(GlitchPath);
+            try
+            {
+                var brain = root.GetComponent<EnemyPatrolBrain>();
+                if (brain == null) throw new InvalidOperationException("Glitch AI brain is missing.");
+                // Replace only the visual child; retain patrol settings, eyes and the existing physics rig.
+                var previousModel = root.transform.Find("Glitch model");
+                if (previousModel != null) UnityEngine.Object.DestroyImmediate(previousModel.gameObject);
+                GlitchModelUtility.Create(root.transform);
+                var previousAttack = brain.captureAction;
+                var attack = root.GetComponent<GlitchCaptureAction>();
+                if (attack == null) attack = root.AddComponent<GlitchCaptureAction>();
+                attack.ActionId = "Attack";
+                brain.captureAction = attack;
+                if (previousAttack != null && previousAttack != attack)
+                    UnityEngine.Object.DestroyImmediate(previousAttack);
+                PrefabUtility.SaveAsPrefabAsset(root, GlitchPath);
+            }
+            finally { UnityEngine.Object.DestroyImmediate(root); }
             AssetDatabase.SaveAssets();
         }
 
