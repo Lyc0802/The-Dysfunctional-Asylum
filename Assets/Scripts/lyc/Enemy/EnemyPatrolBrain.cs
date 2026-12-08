@@ -45,6 +45,8 @@ namespace Asylum.Enemies
         public bool disableOnDeparture = true;
         [Header("Optional actions")]
         public EnemyActionState captureAction;
+        [Tooltip("抵達點位時，以 (Effective AI Level + 5) / 40 的機率施放一次。出生、重生及終點離場不抽選。")]
+        public EnemyActionState arrivalAction;
         [SerializeField] private string customActionId;
         public string CurrentActionId => activeAction!=null ? customActionId : action.ToString();
         [SerializeField] private EnemyAction action;
@@ -57,12 +59,14 @@ namespace Asylum.Enemies
 
         private NavMeshAgent agent;
         private EnemyTarget target;
-        private float speedMultiplier, forwardMultiplier, waitMultiplier;
+        private float speedMultiplier, waitMultiplier;
         private float waitUntil, nextVision, nextRepath, lastProgress, bestRemaining;
         private Vector3 progressPosition;
         private bool navigating, recovering;
         private int ventIndex;
         private EnemyPatrolPoint ventEntry;
+        private Vector3 ventEntryAnchor, ventExitAnchor;
+        private float ventEntryStillSince, ventExitStillSince = -1;
         private readonly List<EnemyPatrolPoint> options = new List<EnemyPatrolPoint>();
         private readonly List<Vector3> destinations = new List<Vector3>();
         private readonly List<float> weights = new List<float>();
@@ -74,6 +78,11 @@ namespace Asylum.Enemies
         private float searchStarted;
         private Quaternion searchFacing;
         private bool searchTurning, savedUpdateRotation;
+        private int baseAILevel, appliedAILevel = -1;
+        private EnemyPatrolPoint actionResumePoint;
+        public int BaseAILevel => baseAILevel;
+        public int EffectiveAILevel => baseAILevel + EnemyAILevelBoost.Bonus;
+        public float ArrivalSkillChance => Mathf.Clamp01((EffectiveAILevel + 5) / 40f);
         public bool CanRespawn => isActiveAndEnabled && agent!=null && path!=null && spawnPoint!=null && action!=EnemyAction.Departed;
 
         public bool RespawnAfterDeath()
@@ -110,7 +119,7 @@ namespace Asylum.Enemies
         }
         private bool BeginAction(EnemyActionState state,bool returnToSpawn)
         {
-            if(state==null || state.gameObject!=gameObject || !state.isActiveAndEnabled) return false;
+            if(state==null || state.gameObject!=gameObject || !state.isActiveAndEnabled || !state.CanEnter(this)) return false;
             Stop(); target=null; returnAfterAction=returnToSpawn;
             activeAction=state; customActionId=state.ActionId; action=EnemyAction.Custom;
             try { state.Enter(this); }
@@ -125,6 +134,29 @@ namespace Asylum.Enemies
         public bool TryMoveDuringAction(Vector3 destination)
         { return activeAction!=null && action==EnemyAction.Custom && Navigate(destination); }
         public bool ActionDestinationReached => activeAction!=null && Arrived();
+        public bool TryCaptureNearby(EnemyTarget victim, EnemyActionState source)
+        {
+            if(!isActiveAndEnabled || agent==null || !agent.enabled || !agent.isOnNavMesh || pendingActionResume ||
+                source==null || source.gameObject!=gameObject || !source.isActiveAndEnabled ||
+                victim==null || !victim.isActiveAndEnabled || !victim.alive ||
+                action==EnemyAction.Vent || action==EnemyAction.Departed || action==EnemyAction.ReturnToSpawn) return false;
+            if(action==EnemyAction.Custom)
+                return activeAction==source && TryCaptureDuringAction(victim);
+            target=victim;
+            CaptureTarget();
+            return true;
+        }
+        public bool TryCaptureDuringAction(EnemyTarget victim)
+        {
+            if(activeAction==null || action!=EnemyAction.Custom || victim==null || !victim.isActiveAndEnabled || !victim.alive) return false;
+            EndAction(false,false);
+            pendingActionResume=false;
+            actionResumePoint=null;
+            if(!isActiveAndEnabled) return false;
+            target=victim;
+            CaptureTarget();
+            return true;
+        }
         private void EndAction(bool cancelled,bool resume)
         {
             var previous=activeAction; activeAction=null; customActionId="";
@@ -133,7 +165,14 @@ namespace Asylum.Enemies
             catch(System.Exception error) { Debug.LogException(error,this); }
             finally { endingAction=false; }
             if(!resume || !isActiveAndEnabled) { pendingActionResume=true; return; }
-            if(returnAfterAction) ReturnToSpawn(); else Recover();
+            ResumeAfterAction();
+        }
+        private void ResumeAfterAction()
+        {
+            var point=actionResumePoint; actionResumePoint=null;
+            if(returnAfterAction) ReturnToSpawn();
+            else if(point!=null && !point.IsTerminal && EnemyRoomVolume.FindRoom(transform.position)==point.EntryRoom) WaitAt(point);
+            else Recover();
         }
         private void OnDisable()
         {
@@ -147,11 +186,8 @@ namespace Asylum.Enemies
             path = new NavMeshPath();
             if (points == null || points.Length == 0 || spawnPoint == null)
             { Debug.LogError("Assign patrol points and spawn point.", this); enabled=false; return; }
-            int level = Mathf.Clamp(aiLevel,0,10);
-            speedMultiplier = Mathf.Min(Mathf.Max(1, maximumSpeedMultiplier), 1 + level*.08f);
-            forwardMultiplier = 1 + level*.15f;
-            waitMultiplier = 1 / (1 + level*.15f);
-            agent.speed = Mathf.Max(.01f,walkSpeed) * speedMultiplier;
+            baseAILevel = Mathf.Clamp(aiLevel,0,10);
+            RefreshDifficulty();
             agent.stoppingDistance = .1f;
             agent.autoTraverseOffMeshLink = false;
             var body = GetComponent<Rigidbody>(); if (body != null) body.isKinematic = true;
@@ -168,19 +204,21 @@ namespace Asylum.Enemies
         private void Update()
         {
             if (action==EnemyAction.Departed) return;
+            RefreshDifficulty();
             currentRoom = action==EnemyAction.Vent ? 0 : EnemyRoomVolume.FindRoom(transform.position);
             if (action==EnemyAction.Vent) { UpdateVent(); return; }
             if (!agent.enabled || !agent.isOnNavMesh) return;
             if(pendingActionResume)
             {
                 pendingActionResume=false;
-                if(returnAfterAction) ReturnToSpawn(); else Recover();
+                ResumeAfterAction();
                 return;
             }
             if(action==EnemyAction.Custom)
             {
                 if(activeAction==null || !activeAction.isActiveAndEnabled) { EndAction(true,true); return; }
-                try { if(activeAction.Tick(this,Time.deltaTime)) EndAction(false,true); }
+                var running=activeAction;
+                try { if(running.Tick(this,Time.deltaTime) && activeAction==running) EndAction(false,true); }
                 catch(System.Exception error) { Debug.LogException(error,this); EndAction(true,true); }
                 return;
             }
@@ -233,12 +271,40 @@ namespace Asylum.Enemies
             }
             if(action==EnemyAction.Waiting)
             {
-                if(Time.time<waitUntil) return;
+                bool portalReady=recovering || CurrentPoint==null || !CurrentPoint.IsVent || !CurrentPoint.UsesPortals ||
+                    PortalDwellComplete(CurrentPoint.entrancePortal,ref ventEntryAnchor,ref ventEntryStillSince);
+                if(Time.time<waitUntil || !portalReady) return;
                 if(recovering) { Recover(); return; }
                 if(CurrentPoint.IsVent) BeginVent(); else ChooseNext();
             }
             else if((action==EnemyAction.Patrol || action==EnemyAction.ReturnToPoint || action==EnemyAction.ReturnToSpawn) && Arrived())
+            {
                 WaitAt(TargetPoint);
+                TryArrivalSkill();
+            }
+        }
+
+        private void RefreshDifficulty()
+        {
+            int level=EffectiveAILevel;
+            if(level==appliedAILevel) return;
+            float previousWait=waitMultiplier;
+            speedMultiplier=Mathf.Min(Mathf.Max(1,maximumSpeedMultiplier),1+level*.08f);
+            waitMultiplier=1/(1+level*.15f);
+            if(action==EnemyAction.Waiting && previousWait>0 && waitUntil>Time.time)
+                waitUntil=Time.time+(waitUntil-Time.time)*waitMultiplier/previousWait;
+            agent.speed=Mathf.Max(.01f,walkSpeed)*speedMultiplier;
+            appliedAILevel=level;
+        }
+
+        private void TryArrivalSkill()
+        {
+            float chance=ArrivalSkillChance;
+            if(action!=EnemyAction.Waiting || CurrentPoint==null || CurrentPoint.IsTerminal || arrivalAction==null ||
+                !arrivalAction.isActiveAndEnabled || arrivalAction.gameObject!=gameObject || !arrivalAction.CanEnter(this) ||
+                chance<=0 || chance<1 && Random.value>=chance) return;
+            actionResumePoint=CurrentPoint;
+            if(!TryStartAction(arrivalAction)) actionResumePoint=null;
         }
 
         private void BeginSearch()
@@ -287,6 +353,7 @@ namespace Asylum.Enemies
         }
         private void ReturnToSpawn()
         {
+            actionResumePoint=null;
             Stop(); target=null;
             if(!agent.Warp(spawnPosition))
             {
@@ -339,6 +406,11 @@ namespace Asylum.Enemies
             }
             action=EnemyAction.Waiting;
             waitUntil=Time.time+(point.baseWaitSeconds<=0 ? 0 : Mathf.Max(minimumWait,point.baseWaitSeconds*waitMultiplier));
+            if(point.IsVent && point.UsesPortals)
+            {
+                ventEntryAnchor=transform.position; ventEntryStillSince=Time.time;
+                if(agent.enabled && agent.isOnNavMesh) agent.velocity=Vector3.zero;
+            }
         }
         private bool DestinationFor(EnemyPatrolPoint point,out Vector3 destination)
         {
@@ -362,7 +434,7 @@ namespace Asylum.Enemies
             foreach(var edge in CurrentPoint.connections)
             {
                 if(edge.destination==null || edge.weight<=0) continue;
-                float weight=PatrolWeights.Evaluate(edge.weight,edge.direction==PatrolDirection.Vent,edge.direction==PatrolDirection.Forward,ventWeight,forwardMultiplier);
+                float weight=PatrolWeights.Evaluate(edge.weight,edge.direction,ventWeight,EffectiveAILevel);
                 if(weight<=0 || !DestinationFor(edge.destination,out var destination)) continue;
                 options.Add(edge.destination); destinations.Add(destination); weights.Add(weight);
             }
@@ -394,6 +466,7 @@ namespace Asylum.Enemies
                 (!CurrentPoint.UsesPortals && CurrentPoint.ventRoute.Length==0))
             { waitUntil=Time.time+Mathf.Max(.1f,retrySeconds); return; }
             foreach(var step in CurrentPoint.ventRoute) if(step==null) { waitUntil=Time.time+retrySeconds; return; }
+            if(CurrentPoint.UsesPortals && !PortalDwellComplete(CurrentPoint.entrancePortal,ref ventEntryAnchor,ref ventEntryStillSince)) return;
             Vector3 exitPosition = CurrentPoint.UsesPortals ? CurrentPoint.exitPortal.destination.position :
                 CurrentPoint.ventRoute[CurrentPoint.ventRoute.Length-1].position;
             if(!NavMesh.SamplePosition(exitPosition,out var exitHit,1,agent.areaMask) ||
@@ -402,28 +475,37 @@ namespace Asylum.Enemies
                 // Do not commit to a pipe whose authored exit cannot rejoin navigation.
                 waitUntil=Time.time+Mathf.Max(.1f,retrySeconds); return;
             }
-            ventEntry=CurrentPoint; ventIndex=0; target=null; Stop(); agent.enabled=false;
+            ventEntry=CurrentPoint; ventIndex=0; ventExitStillSince=-1; target=null; Stop(); agent.enabled=false;
             action=EnemyAction.Vent; currentRoom=0;
             if (ventEntry.UsesPortals)
             {
                 Transform start = ventEntry.entrancePortal.destination;
-                transform.SetPositionAndRotation(start.position, start.rotation);
+                transform.SetPositionAndRotation(start.position, Quaternion.Euler(0,start.eulerAngles.y,0));
             }
+        }
+        private bool PortalDwellComplete(VentTeleportPoint portal,ref Vector3 anchor,ref float since)
+        {
+            if(portal==null || !portal.Allows(gameObject)) { anchor=transform.position; since=Time.time; return false; }
+            float tolerance=Mathf.Max(0,portal.stationaryPositionTolerance);
+            if(since<0 || (transform.position-anchor).sqrMagnitude>tolerance*tolerance)
+            { anchor=transform.position; since=Time.time; }
+            return Time.time-since>=Mathf.Max(0,portal.stationarySeconds);
         }
         private void UpdateVent()
         {
             bool atExitPortal = ventEntry.exitPortal != null && ventIndex == ventEntry.ventRoute.Length;
-            Vector3 end = atExitPortal ? ventEntry.exitPortal.transform.position : ventEntry.ventRoute[ventIndex].position;
+            Vector3 end = atExitPortal ? ventEntry.exitPortal.AIStandingPosition : ventEntry.ventRoute[ventIndex].position;
             Vector3 delta=end-transform.position;
             transform.position=Vector3.MoveTowards(transform.position,end,Mathf.Max(.01f,ventSpeed)*speedMultiplier*Time.deltaTime);
-            if(delta.sqrMagnitude>.001f) transform.rotation=Quaternion.LookRotation(delta.normalized, Mathf.Abs(delta.normalized.y)>.99f ? Vector3.forward : Vector3.up);
-            if(Vector3.Distance(transform.position,end)>.02f) return;
+            Vector3 horizontal=new Vector3(delta.x,0,delta.z);
+            if(horizontal.sqrMagnitude>.001f) transform.rotation=Quaternion.LookRotation(horizontal,Vector3.up);
+            if(Vector3.Distance(transform.position,end)>.02f) { ventExitStillSince=-1; return; }
             if (!atExitPortal && (ventIndex + 1 < ventEntry.ventRoute.Length || ventEntry.UsesPortals))
             {
                 ventIndex++;
                 return;
             }
-            if (atExitPortal && !ventEntry.exitPortal.Allows(gameObject)) return;
+            if (atExitPortal && !PortalDwellComplete(ventEntry.exitPortal,ref ventExitAnchor,ref ventExitStillSince)) return;
             var exit=RoomPoint(ventEntry.ExitRoom);
             Vector3 position=atExitPortal ? ventEntry.exitPortal.destination.position : transform.position;
             if(exit==null || !NavMesh.SamplePosition(position,out var hit,1,agent.areaMask) || EnemyRoomVolume.FindRoom(hit.position)!=exit.id)

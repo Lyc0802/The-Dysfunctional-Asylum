@@ -59,6 +59,7 @@
     <Compile Include="Assets\Editor\CustomHandSetup.cs" />
     <Compile Include="Assets\Shaders\Art shader\Editor\PHD_MakeDirtyCopy.cs" />
     <Compile Include="Assets\Scripts\lyc\Enemy\Editor\RockRoomVerification.cs" />
+    <Compile Include="Assets\Scripts\lyc\Enemy\Editor\OtherEnemyAIBuilder.cs" />
     <Compile Include="Assets\Scripts\lyc\Enemy\Editor\EnemyTestSpawnerSetup.cs" />
   </ItemGroup>
   <ItemGroup>

@@ -101,7 +101,12 @@ namespace Asylum.Enemies.Editor
                         if(brain.Action==EnemyAction.LastSeen) Next(4); break;
                     case 4:
                         if(brain.Action==EnemyAction.Waiting && brain.CurrentPoint==demo.points[1])
-                        { At(demo.points[1]); PlacePlayer(demo.points[1].transform.position+Vector3.forward*.5f,true); Next(5); } break;
+                        {
+                            At(demo.points[1]);
+                            // Keep the capture probe clear of the vent trigger and both actors' capsules.
+                            demo.enemy.transform.rotation=Quaternion.LookRotation(Vector3.right);
+                            PlacePlayer(demo.points[1].transform.position+Vector3.right*.85f,true); Next(5);
+                        } break;
                     case 5:
                         if(captures>0)
                         {

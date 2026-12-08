@@ -3,12 +3,23 @@ using System.Collections.Generic;
 
 namespace Asylum.Enemies
 {
+    public enum PatrolDirection { Forward = 0, Backward = 1, Same = 2, Vent = 3 }
+
     public static class PatrolWeights
     {
-        public static float Evaluate(float baseWeight, bool isVent, bool isForward, float ventMultiplier, float forwardMultiplier)
+        public static float Evaluate(float baseWeight, PatrolDirection direction, float ventMultiplier, int aiLevel)
         {
             if(float.IsNaN(baseWeight) || float.IsInfinity(baseWeight) || baseWeight<=0) return 0;
-            float multiplier=isVent ? ventMultiplier : isForward ? forwardMultiplier : 1;
+            float level=Math.Max(0,aiLevel);
+            float multiplier;
+            switch(direction)
+            {
+                case PatrolDirection.Forward: multiplier=1+level/40f; break;
+                case PatrolDirection.Vent: multiplier=Math.Max(0,ventMultiplier)*(1+level/20f); break;
+                case PatrolDirection.Backward: multiplier=1+Math.Max(0,1-level/10f); break;
+                case PatrolDirection.Same: multiplier=1; break;
+                default: return 0;
+            }
             float result=baseWeight*Math.Max(0,multiplier);
             return float.IsNaN(result)||float.IsInfinity(result) ? 0 : result;
         }

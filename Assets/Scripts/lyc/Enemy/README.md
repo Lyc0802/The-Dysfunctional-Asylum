@@ -34,11 +34,15 @@
 - 追擊失敗返回目前實際房間的點位，走廊則選路徑距離最近的可達普通點位；不依原本巡邏來源或目標判斷。
 - 進管後 CurrentRoom=0，Action=Vent，清除舊追擊目標並停止偵測；出管後更新房間、恢復偵測、步行前往出口房間的點位。
 - 入口 11、12 等待 0 秒；13、14、15 基礎等待 5 秒。其他時間照清單。
+- 傳送點要求連續靜止 1 秒，與 AI 入口原本的點位等待同時計算；出口抵達後也會停留 1 秒。入口基礎等待 0 不會略過這項限制。移動超過 Stationary Position Tolerance（預設 0.02m）會重算，Commander 的等待倍率不縮短這個 1 秒。玩家須腳底進入 Trigger 且靜止才傳送；轉頭不重算。
+- 管內沿轉折點移動，角色根物件保持直立、只改水平朝向。Exit Portal 的 AI Standing Point 可指定安全腳底落點，未指定時用傳送點本身。MainScene 的 Vent3 已配置地板上的出口停留位置，避免站在低於地板的 Trigger 根座標。
 - 10 號不抽下一點，不使用自我迴圈。零權重不會被難度解鎖，也不是找不到路時的備用選項。
 - 隨機到達位置需同時位於 NavMesh、目標房間且路徑完整；取樣失敗退回點位中心。
-- AI level 開始時取樣一次：速度倍率 `min(maximumSpeedMultiplier, 1 + level * 0.08)`；Forward 權重倍率 `1 + level * 0.15`；等待倍率 `1 / (1 + level * 0.15)`。正等待時間受 minimumWait 限制；0 秒保持 0。
-- V 權重乘 ventWeight；F 權重乘前進倍率；B、S 保持基礎權重。walkSpeed／ventSpeed 保存敵人種類基礎值。
+- 基礎 AI level 開始時取樣一次；加上 Commander 的暫時增益後為有效 level。速度倍率 `min(maximumSpeedMultiplier, 1 + level * 0.08)`、等待倍率 `1 / (1 + level * 0.15)`。正等待時間受 minimumWait 限制；0 秒保持 0。
+- 每次選擇下一點時，依有效 level 計算連線最終權重：F = `基礎權重 × (1 + level / 40)`；V = `基礎權重 × ventWeight × (1 + level / 20)`；B = `基礎權重 × (1 + max(0, 1 - level / 10))`；S = `基礎權重`。新 F 公式取代舊的 `1 + level * 0.15`，不重複相乘。
+- 例如 level 0／5／10／12 的 F 倍率分別為 1／1.125／1.25／1.3，V 倍率為 1／1.25／1.5／1.6（另乘敵人種類的 ventWeight），B 倍率為 2／1.5／1／1，S 恆為 1。原始 0 權重及 ventWeight=0 的通風入口不會因此解鎖。walkSpeed／ventSpeed 保存敵人種類基礎值。
 - aggression 保留數值，目前不影響任何行為。
+- Commander 的暫時技能加成獨立於上述起始 AI level，規則見下方「其他敵人與點位技能」。
 - 捕獲流程結束後直接 Warp 傳送到出生點，重設房間與朝向，開始出生點等待後恢復巡邏；不沿路走回。
 - 本版為獨立、本機功能測試，尚未接 Photon Fusion 的權威端 AI、位置同步或玩家死亡 RPC。正式多人遊戲應僅讓權威端驅動，其他端同步結果。
 
@@ -50,7 +54,7 @@
 dotnet run --project Tests/EnemyPatrol/PatrolWeightChecks.csproj
 ```
 
-檢查零權重、全無效連線、邊界抽樣、Vent／Forward 倍率，以及固定種子的 100,000 次分布。
+檢查零權重、全無效連線、邊界抽樣、F／V／B／S 在 level 0、5、10、12 的倍率、種類 ventWeight 及固定種子的 400,000 次分布。
 Editor 建立工具另檢查房間判定、通風管出口與普通連線 NavMesh 可達性。2026-11-12 已通過 111 項場景檢查與實際 Play Mode 自動流程測試，包含巡邏、追擊、返回、捕獲、五條通風管及離場；詳見 Tests/EnemyPatrol/VERIFICATION.md。
 
 ## Freddy 敵人與額外 Action
@@ -60,6 +64,8 @@ Editor 建立工具另檢查房間判定、通風管出口與普通連線 NavMes
 - Editor 選單：`Tools > Asylum > Create Freddy Enemy Test Scene`
 
 FreddyEnemy 使用現有 Freddy 模型與 Animator Controller，將模型標準化為約 1.8 公尺、原點放在腳底。NavMeshAgent 負責移動，Kinematic Rigidbody／CapsuleCollider 負責碰撞；Animator Root Motion 關閉，`move` bool 跟隨實際移動。此 Prefab 不包含玩家控制版的 Freddy、CharacterController 或攝影機；原本 MultiModePlayer 與 Freddy.cs 保留原用途。
+
+此分支的舊 Prefab 曾指向已不存在的模型 GUID，現已重新接上 `Assets/Models/Monsters/freddy-fazbear.fbx`，保留腦部、碰撞體與技能設定，並重新指定模型 Animator。當前來源的 Rig 是 Generic；本次已恢復可見外觀與檢查通行尺寸，Humanoid 動畫對應與爬行演出需另外確認。
 
 場景已接好 15 點與出生點。拖入正式關卡時，仍需在 EnemyPatrolBrain 指定該關卡的 points、spawnPoint 與正確的 obstructionMask。Freddy 預設 walkSpeed=3，其他難度與通風管設定由通用 AI 管理。
 
@@ -137,6 +143,39 @@ EnemyPatrolBrain 的可調參數：
 搜索結束或被感知打斷時，會恢復 NavMeshAgent 的旋轉控制。通風管期間不更新聲音記憶，也不觸發搜尋或聲源追擊。
 
 導航實作參照專案套件文件 `Documentation~/NavMoveToDestination.md`；新增狀態附加於原本 enum 末尾，保留既有場景序號。
+
+## 其他敵人與點位技能
+
+`Assets/Prefabs/Enemies/GlitchEnemy.prefab`、`CommanderEnemy.prefab` 已接上同一套通用 AI。它們沿用 `okk_test/prefab` 內現有角色的測試外觀，移除玩家操作、攝影機、UI 與原本的移動／碰撞元件，改由腳底為原點的 NavMeshAgent、Kinematic Rigidbody 與單一 CapsuleCollider 控制。Runner 不在本次範圍內。原玩家版 Glitch／Commander 與技能維持原用途。
+
+`EnemyPatrolBrain.arrivalAction` 指定抵達技能，使用既有 `Custom` action，無須新增 enum。每次實際走到巡邏點（也包含返回點位及通風入口）抽一次：
+
+```text
+施放機率 = Clamp01((有效 AI Level + 5) / 40)
+有效 AI Level = 開始時取樣的基礎 AI Level + Commander 的暫時增益
+```
+
+基礎 0 級為 12.5%、1 級為 15%、10 級為 37.5%；10 級受 +2 增益時為 12 級、42.5%。機率上限為 100%。增益可暫時超過基礎 Inspector 的 10 級上限；原本 maximumSpeedMultiplier 仍限制速度倍率。`aggression` 仍不參與計算。
+
+出生、捕獲／死亡後直接傳送回出生點、技能結束後原地恢復等待，不算新抵達，不重抽；10 號點優先離場。通風入口可以在進管前施放，管內 Vent 動作不施放。技能執行期間沿用 Custom 的感知暫停規則；施放完成從原點位開始等待，之後恢復一般感知、選路與進管。自訂 action 可覆寫 `CanEnter` 檢查目標、冷卻等使用條件，抽到機率仍需技能可用才會施放。
+
+### Glitch
+
+- `GlitchBackstabAction` 預設距離 3 公尺、玩家身後總角度 120 度、冷卻 10 秒、起手 0.3 秒，可在 Prefab 調整。
+- `Proximity Kill Distance` 預設 1 公尺：每幀檢查腳底位置的三維距離，範圍內立即走捕獲流程，不受自身視角、玩家背後角度、點位機率或背刺冷卻／起手限制；設為 0 可關閉近距離保底。走廊（房間 0）也適用，不需先走到點位。
+- 近距離保底仍要求目標存活且中間無遮擋，並排除使用監視器中的網路玩家。通風、離場、停用及其他自訂 action／Attack 期間不觸發；自己正在背刺起手時可直接轉入捕獲，不重複呼叫擊殺事件。
+- 點位背刺僅選擇仍存活、同房／相鄰房且中間無遮擋的目標；使用監視器中的網路玩家不符合背刺條件。施放期間再次確認距離、背後角度與遮擋，目標逃離則本次失敗。
+- 成功時走既有 AI 捕獲事件 → Attack action → 直接傳送回出生點；此流程與玩家操作版的背刺 RPC／VR jumpscare 分開。
+- `GlitchEnemyVisibility` 沿用本機 VR 玩家只有監視器中可見的規則；AI 背刺／Attack 期間現形。PC 及無網路玩家的 Editor 測試可直接看見。只恢復此元件隱藏的 Renderer。
+
+### Commander
+
+- `CommanderRallyAction` 預設施法停留 1 秒，讓所有 AI 敵人（含自己、通風中的敵人及增益期間新生成的敵人）在 10 秒內 +2 AI Level。可調整 Level Bonus、Boost Seconds、Cast Seconds，`onCast` 可接特效。
+- 使用 `EnemyAILevelBoost` 的共享計時，同類效果不逐隻累加，重放刷新持續時間；施法者死亡不提前取消已施放的增益。每次開始 Play 都會重設。
+- 加成影響移動／通風速度、F／V／B 選路權重、等待倍率及抵達技能機率；等待中的剩餘時間按倍率調整。到期回到各自開始時取樣的基礎設定，不改動 aiLevel 或 Prefab。
+- 這是 AI 版技能；玩家操作版 Commander 的戰術地圖保留。
+
+本次仍是本機 AI，未新增 Fusion 權威生成、技能廣播或 AI 背刺的 VR jumpscare。測試控制物件已列出三種 AI；將 Glitch／Commander 組的 Count 從 0 改成所需數量即可生成。
 
 ## Rock_trap 房間擊殺與重生
 

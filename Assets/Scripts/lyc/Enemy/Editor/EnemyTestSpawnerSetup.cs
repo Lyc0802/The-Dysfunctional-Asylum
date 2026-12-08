@@ -22,8 +22,24 @@ namespace Asylum.Enemies.Editor
                 enemyPrefab = prefab != null ? prefab.GetComponent<EnemyPatrolBrain>() : null,
                 spawnPoint = spawner.network != null && spawner.network.points.Length > 0 ? spawner.network.points[0] : null
             });
+            AddOptionalGroup(spawner, OtherEnemyAIBuilder.GlitchPath);
+            AddOptionalGroup(spawner, OtherEnemyAIBuilder.CommanderPath);
             Selection.activeGameObject = root;
             EditorSceneManager.MarkSceneDirty(root.scene);
+        }
+        public static void AddOptionalGroup(EnemyTestSpawner spawner, string path)
+        {
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(path);
+            if (prefab == null) return;
+            var brain = prefab.GetComponent<EnemyPatrolBrain>();
+            foreach (var existing in spawner.groups) if (existing.enemyPrefab == brain) return;
+            var group = new EnemyTestSpawnGroup
+            {
+                enemyPrefab = brain, count = 0,
+                spawnPoint = spawner.network != null && spawner.network.points.Length > 0 ? spawner.network.points[0] : null
+            };
+            JsonUtility.FromJsonOverwrite(JsonUtility.ToJson(brain), group.settings);
+            spawner.groups.Add(group);
         }
     }
 }

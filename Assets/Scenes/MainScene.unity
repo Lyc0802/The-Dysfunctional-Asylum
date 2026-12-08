@@ -2157,9 +2157,16 @@ PrefabInstance:
       propertyPath: destination
       value: 
       objectReference: {fileID: 1128868343}
+    - target: {fileID: 8714886909902584401, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+      propertyPath: aiStandingPoint
+      value: 
+      objectReference: {fileID: 1114875876}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 7575017291912959015, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1114875876}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 692379741d98452fa46b1c45d88e6fef, type: 3}
 --- !u!4 &297619866 stripped
@@ -3286,6 +3293,62 @@ MonoBehaviour:
     overrideSettings: 1
     settings:
       walkSpeed: 3
+      ventSpeed: 3
+      ventWeight: 1
+      aiLevel: 1
+      aggression: 0
+      minimumWait: 0.25
+      maximumSpeedMultiplier: 2
+      sightDistance: 45
+      fieldOfView: 140
+      obstructionMask:
+        serializedVersion: 2
+        m_Bits: 1
+      visionInterval: 0.15
+      captureDistance: 1
+      minimumSearchSeconds: 3
+      maximumSearchSeconds: 5
+      searchTurnAngle: 60
+      searchTurnSpeed: 90
+      arrivalTolerance: 0.3
+      stuckSeconds: 5
+      retrySeconds: 1
+      disableOnDeparture: 1
+  - enabled: 1
+    enemyPrefab: {fileID: 4311381458320951339, guid: d8e8d64316d9ab445a57a7ce4c9f298a, type: 3}
+    count: 0
+    spawnPoint: {fileID: 1086196554}
+    overrideSettings: 1
+    settings:
+      walkSpeed: 3
+      ventSpeed: 3
+      ventWeight: 1
+      aiLevel: 1
+      aggression: 0
+      minimumWait: 0.25
+      maximumSpeedMultiplier: 2
+      sightDistance: 45
+      fieldOfView: 140
+      obstructionMask:
+        serializedVersion: 2
+        m_Bits: 1
+      visionInterval: 0.15
+      captureDistance: 1
+      minimumSearchSeconds: 3
+      maximumSearchSeconds: 5
+      searchTurnAngle: 60
+      searchTurnSpeed: 90
+      arrivalTolerance: 0.3
+      stuckSeconds: 5
+      retrySeconds: 1
+      disableOnDeparture: 1
+  - enabled: 1
+    enemyPrefab: {fileID: 7983777987570983303, guid: 28183f50bc3391c47b0309cfb3046280, type: 3}
+    count: 0
+    spawnPoint: {fileID: 1086196554}
+    overrideSettings: 1
+    settings:
+      walkSpeed: 2.5
       ventSpeed: 3
       ventWeight: 1
       aiLevel: 1
@@ -6515,6 +6578,37 @@ MonoBehaviour:
   entrancePortal: {fileID: 0}
   exitPortal: {fileID: 0}
   ventRoute: []
+--- !u!1 &1114875875
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1114875876}
+  m_Layer: 0
+  m_Name: AI Standing Position
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1114875876
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1114875875}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0.0000019073486, y: 0.9359999, z: 0.000005722046}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 297619866}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1116902725
 PrefabInstance:
   m_ObjectHideFlags: 0

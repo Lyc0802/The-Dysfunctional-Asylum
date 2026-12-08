@@ -53,6 +53,7 @@
     <Compile Include="Assets\Scripts\lyc\Network\Traps\NetworkRockGrab.cs" />
     <Compile Include="Assets\Scripts\lyc\Player\MonitorEffectController.cs" />
     <Compile Include="Assets\Scripts\lyc\Player\VRCameraSeatFollower.cs" />
+    <Compile Include="Assets\Scripts\lyc\Enemy\GlitchBackstabAction.cs" />
     <Compile Include="Assets\Scripts\lyc\Traps\bear_trap_trigger.cs" />
     <Compile Include="Assets\Scripts\lyc\ghostmove\Freddy.cs" />
     <Compile Include="Assets\Scripts\lyc\Enemy\EnemyTimedAction.cs" />
@@ -61,6 +62,7 @@
     <Compile Include="Assets\Scripts\lyc\Network\NetworkManager.cs" />
     <Compile Include="Assets\Scripts\UI\PCCharacterUI.cs" />
     <Compile Include="Assets\Scripts\lyc\Player\GetIntoMonitorButton.cs" />
+    <Compile Include="Assets\Scripts\lyc\Enemy\EnemyAILevelBoost.cs" />
     <Compile Include="Assets\Scripts\lyc\Player\MonitorManager.cs" />
     <Compile Include="Assets\MRTK-Keyboard-main\MRTK\SDK\Experimental\NonNativeKeyboard\Scripts\SymbolDisableHighlight.cs" />
     <Compile Include="Assets\Scripts\lyc\Player\MotorcycleModel.cs" />
@@ -89,6 +91,8 @@
     <Compile Include="Assets\Scripts\Map\WallGenerator.cs" />
     <Compile Include="Assets\Scripts\lyc\Player\VRModel.cs" />
     <Compile Include="Assets\Scripts\lyc\Network\PlayerVoiceAudio.cs" />
+    <Compile Include="Assets\Scripts\lyc\Enemy\GlitchEnemyVisibility.cs" />
+    <Compile Include="Assets\Scripts\lyc\Enemy\CommanderRallyAction.cs" />
     <Compile Include="Assets\Scripts\lyc\Enemy\EnemyPatrolDemo.cs" />
     <Compile Include="Assets\Scripts\lyc\Network\Traps\NetworkGenerator.cs" />
     <Compile Include="Assets\Scripts\lyc\Player\MultiAxisRotateTransformer.cs" />
