@@ -50,6 +50,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Assets\Scripts\lyc\Network\Traps\NetworkRockFall.cs" />
+    <Compile Include="Assets\Scripts\lyc\ghostmove\model\CharacterModelSet.cs" />
     <Compile Include="Assets\Scripts\lyc\Network\Traps\NetworkRockGrab.cs" />
     <Compile Include="Assets\Scripts\lyc\Player\MonitorEffectController.cs" />
     <Compile Include="Assets\Scripts\lyc\Player\VRCameraSeatFollower.cs" />
@@ -71,12 +72,15 @@
     <Compile Include="Assets\Scripts\lyc\Enemy\PlayerMovementNoise.cs" />
     <Compile Include="Assets\Scripts\lyc\Player\VRPlayerColliderHeight.cs" />
     <Compile Include="Assets\Scripts\lyc\Enemy\EnemyPatrolNetwork.cs" />
+    <Compile Include="Assets\Scripts\lyc\ghostmove\model\CommanderBookAnimator.cs" />
     <Compile Include="Assets\Scripts\lyc\Enemy\FreddyEnemy.cs" />
     <Compile Include="Assets\Scripts\lyc\Traps\GeneratorLocalSlide.cs" />
     <Compile Include="Assets\Scripts\lyc\Network\RigAnchor.cs" />
     <Compile Include="Assets\Scripts\lyc\Network\GameManager.cs" />
     <Compile Include="Assets\Scripts\lyc\Enemy\EnemyTarget.cs" />
+    <Compile Include="Assets\Scripts\lyc\ghostmove\model\CharacterModelSwitcher.cs" />
     <Compile Include="Assets\Scripts\lyc\Enemy\EnemyRoomVolume.cs" />
+    <Compile Include="Assets\Scripts\lyc\ghostmove\model\CommanderWheelAnimator.cs" />
     <Compile Include="Assets\Scripts\lyc\Vehicle\Wheelchair.cs" />
     <Compile Include="Assets\Scripts\lyc\Network\HandTrackingSync.cs" />
     <Compile Include="Assets\Scripts\lyc\ghostmove\skill\CommanderMapSkill.cs" />
@@ -135,6 +139,7 @@
     <Compile Include="Assets\MRTK-Keyboard-main\MRTK\SDK\Experimental\NonNativeKeyboard\Scripts\NonNativeKeyboard.cs" />
     <Compile Include="Assets\Scripts\lyc\Enemy\EnemyPatrolBrain.cs" />
     <Compile Include="Assets\Scripts\lyc\Traps\Rope_pulling.cs" />
+    <Compile Include="Assets\Scripts\lyc\ghostmove\model\GlitchAnimator.cs" />
     <Compile Include="Assets\Scripts\lyc\Player\PokeButton.cs" />
     <Compile Include="Assets\Scripts\lyc\Network\PlayerInputData.cs" />
     <Compile Include="Assets\Scripts\lyc\Enemy\EnemyActionState.cs" />

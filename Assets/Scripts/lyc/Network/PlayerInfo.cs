@@ -48,6 +48,7 @@ public class PlayerInfo : NetworkBehaviour
 
     [Networked] private float MotorcycleSpeed { get; set; }
     [Networked] public bool isUsingMonitor { get; set; }
+    [Networked] public NetworkBool isUsingMapSkill { get; set; } // Commander 地圖技能開啟中（CommanderBookAnimator 翻書用）
 
     [Networked] private Vector2 WheelAngles { get; set; }
     [Networked] private Quaternion HandlebarRotation { get; set; }
@@ -456,5 +457,12 @@ public class PlayerInfo : NetworkBehaviour
     public void RPC_PlayBackstab(PlayerInfo killer)
     {
         GlitchBackstabSkill.OnBackstab(this, killer);
+    }
+
+    // Commander 端 → 主機：地圖技能開 / 關（CommanderMapSkill 呼叫）
+    [Rpc(RpcSources.InputAuthority, RpcTargets.StateAuthority)]
+    public void RPC_SetMapSkill(NetworkBool on)
+    {
+        isUsingMapSkill = on;
     }
 }

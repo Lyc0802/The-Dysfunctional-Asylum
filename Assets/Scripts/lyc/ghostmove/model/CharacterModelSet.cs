@@ -16,7 +16,7 @@ public class CharacterModelSet : ScriptableObject
         [Tooltip("要顯示的模型（FBX 或 Prefab）")]
         public GameObject model;
 
-        [Tooltip("模型高度（公尺），會自動等比例縮放到這個高度")]
+        [Tooltip("0 = 直接使用 Prefab 的大小和位置；> 0 時程式會自動縮放到這個高度（公尺）並置中")]
         public float height = 2.2f;
 
         [Tooltip("模型面向修正（度），模型背對前進方向時填 180")]

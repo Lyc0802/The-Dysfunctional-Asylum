@@ -109,6 +109,8 @@ public class CommanderMapSkill : MonoBehaviour
     /// <summary>地圖技能開啟中：RunnerPeerSettings 會把移動 / 視角輸入歸零。</summary>
     public static bool BlocksMovement { get; private set; }
 
+    private bool _sentMapSkill; // 最後一次同步出去的技能狀態
+
     private Canvas _canvas;
     private RectTransform _frame;
     private RectTransform _mapRoot;
@@ -172,6 +174,13 @@ public class CommanderMapSkill : MonoBehaviour
 
         HandleInput();
         BlocksMovement = _isBig;
+
+        // 同步給其他玩家（木偶手上的書會翻開）
+        if (_sentMapSkill != _isBig)
+        {
+            _sentMapSkill = _isBig;
+            commander.RPC_SetMapSkill(_isBig);
+        }
 
         bool visible = _isBig;
         _frame.gameObject.SetActive(visible);

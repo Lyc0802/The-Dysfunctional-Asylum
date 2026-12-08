@@ -225,6 +225,11 @@ public class GlitchBackstabSkill : MonoBehaviour
     {
         GlitchBackstabSkill self = Instance;
         if (self == null || victim == null || killer == null) return;
+
+        // 所有人：Glitch 模型播放撲抓動畫
+        GlitchAnimator anim = killer.GetComponentInChildren<GlitchAnimator>();
+        if (anim != null) anim.PlayAttack();
+
         if (!victim.HasInputAuthority || victim.vrRig == null) return;
 
         self.StartCoroutine(self.Jumpscare(victim, killer));

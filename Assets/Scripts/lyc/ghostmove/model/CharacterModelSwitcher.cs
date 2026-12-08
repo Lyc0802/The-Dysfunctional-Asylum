@@ -3,9 +3,11 @@ using UnityEngine;
 
 /// <summary>
 /// 依 PC 玩家選的角色換模型（所有電腦都會套用，角色是網路同步的）。
-///  - 對照表：Resources/CharacterModels.asset（CharacterModelSet），目前 Glitch = MXES、Freddy = freddy-fazbear。
-///  - 對照表裡沒有的角色（Commander、還沒選角）維持原本的膠囊模型（PlayerInfo.prefabPC）。
-///  - 換模型時把原本的膠囊整個停用，新模型放在玩家底下，自動縮放到設定高度、腳踩在 CharacterController 底部、置中。
+///  - 對照表：Resources/CharacterModels.asset（CharacterModelSet），指向 Prefabs/Characters 裡的三個模型 Prefab：
+///    Commander = Model_Commander（木偶坐輪椅）、Glitch = Model_Glitch（MXES）、Freddy = Model_Freddy。
+///    大小、高度、位置都在 Prefab 的 Offset 物件上設定好，要調整直接改 Prefab。
+///  - 對照表裡沒有的角色（還沒選角）維持原本的膠囊模型（PlayerInfo.prefabPC）。
+///  - 換模型時把原本的膠囊整個停用，Prefab 直接生成在玩家底下（原點對齊玩家）。
 ///  - 自己（本機玩家）的模型一樣把 Renderer 關掉，跟原本 PlayerInfo.SpawnModel 的第一人稱做法相同。
 ///  - 先放靜態模型（沒有動畫）。
 /// 執行期自動建立，不需要放進場景。
@@ -105,7 +107,8 @@ public class CharacterModelSwitcher : MonoBehaviour
         model.transform.localRotation = Quaternion.Euler(0f, entry.yawOffset, 0f);
         model.transform.localScale = Vector3.one;
 
-        FitToPlayer(pi, model.transform, entry.height);
+        // height > 0 才自動縮放置中；目前三個角色都用已經擺好位置的 Prefab（height = 0），不經程式調整
+        if (entry.height > 0f) FitToPlayer(pi, model.transform, entry.height);
 
         // 模型只是外觀：拿掉可能附帶的碰撞，避免影響移動
         foreach (Collider c in model.GetComponentsInChildren<Collider>(true)) c.enabled = false;
