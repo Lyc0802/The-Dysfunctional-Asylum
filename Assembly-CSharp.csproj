@@ -127,6 +127,7 @@
     <Compile Include="Assets\Scripts\lyc\ghostmove\GhostVisibility.cs" />
     <Compile Include="Assets\Scripts\lyc\Traps\Rope_Grab.cs" />
     <Compile Include="Assets\Scripts\lyc\Network\Traps\NetworkDoorSlide.cs" />
+    <Compile Include="Assets\Scripts\lyc\ghostmove\skill\MonsterCursorLock.cs" />
     <Compile Include="Assets\MRTK-Keyboard-main\MRTK\SDK\Experimental\NonNativeKeyboard\Scripts\KeyboardValueKey.cs" />
     <Compile Include="Assets\Scripts\lyc\Network\FirstPersonLocomotorNetwork.cs" />
     <Compile Include="Assets\Scripts\lyc\ghostmove\Commander.cs" />

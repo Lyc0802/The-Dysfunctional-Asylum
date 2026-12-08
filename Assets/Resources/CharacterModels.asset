@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b331c2cd3ff499fb0a119944c8d6e14, type: 3}
+  m_Name: CharacterModels
+  m_EditorClassIdentifier: 
+  entries:
+  - character: 2
+    model: {fileID: 919132149155446097, guid: b64e6ed3c56993146ba068ece4b71445, type: 3}
+    height: 2.4
+    yawOffset: 0
+  - character: 3
+    model: {fileID: 919132149155446097, guid: 4467b54529c618d46ba47847bc30c71b, type: 3}
+    height: 2.2
+    yawOffset: 0

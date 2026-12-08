@@ -139,6 +139,16 @@ public class GameManager : NetworkBehaviour
 
     
 
+    public float MaxBattery => maxBattery;
+
+    // 人類（VR）被擊殺後在 VR 出生點復活（GlitchBackstabSkill 使用）
+    public void RespawnVR(PlayerInfo player)
+    {
+        if (!HasStateAuthority || player == null || vrSpawnPoint == null) return;
+
+        player.Teleport(vrSpawnPoint.position, vrSpawnPoint.rotation);
+    }
+
     public void SetBattery(float value)
     {
         if (!HasStateAuthority) return;

@@ -8,10 +8,12 @@ using UnityEngine.UI;
 
 /// <summary>
 /// Glitchtrap（Glitch）技能：背後擊殺。
-///  - Glitch（PC 玩家）在人類（VR 玩家）背後 backAngle 範圍內、maxDistance 公尺內時，畫面下方出現提示，按 E 發動。
+///  - Glitch（PC 玩家）在人類（VR 玩家）背後 backAngle 範圍內、maxDistance 公尺內時按 E 發動。
+///  - 左上角技能圖示（Resources/Skill/GlitchBackstabClaw.png 染血爪子）：
+///    可發動（在背後且不在冷卻）= 亮起 + 紅色光暈脈動；不在背後 = 變暗；冷卻中 = 變暗 + 倒數秒數。
 ///  - 流程：Glitch 端按 E → PlayerInfo.RPC_RequestBackstab（送給主機）→ 主機重新檢查條件
 ///          → 人類的 PlayerInfo.RPC_PlayBackstab（所有人）→ 人類那台播放 jumpscare
-///          → 主機等 jumpscare 播完後 GameManager.EndGame(WinningTeam.PC)（人類死亡 = PC 隊獲勝）。
+///          → 主機等 jumpscare 播完後：人類死亡 → 在 VR 出生點復活，並扣除最大電量的 10%（不會結束遊戲）。
 ///  - Jumpscare（只在被殺的 VR 玩家畫面）：
 ///     1. 強制把視角「慢慢」轉向背後的 Glitch（越轉越快），
 ///     2. Glitch 強制現形（平常只能在監視器看到），並貼到臉前，
@@ -44,8 +46,17 @@ public class GlitchBackstabSkill : MonoBehaviour
     [Tooltip("Glitch 貼臉時離頭的距離（公尺）")]
     [SerializeField] private float faceDistance = 0.6f;
     [SerializeField] private float shakeDegrees = 2.5f;
-    [Tooltip("jumpscare 播完後結束遊戲（PC 隊獲勝）")]
-    [SerializeField] private bool endGameOnKill = true;
+    [Header("Death Penalty")]
+    [Tooltip("被擊殺後扣除的電量（最大電量的百分比）")]
+    [SerializeField] private float batteryPenaltyPercent = 10f;
+    [Tooltip("jumpscare 播完後把人類送回 VR 出生點復活")]
+    [SerializeField] private bool respawnOnKill = true;
+
+    [Header("Skill Icon (top-left)")]
+    [SerializeField] private float iconSize = 96f;
+    [SerializeField] private float iconMargin = 20f;
+    [Tooltip("Resources 底下的圖示路徑（不含副檔名）")]
+    [SerializeField] private string iconResourcePath = "Skill/GlitchBackstabClaw";
 
     public static GlitchBackstabSkill Instance { get; private set; }
 
@@ -55,7 +66,12 @@ public class GlitchBackstabSkill : MonoBehaviour
     private PlayerInfo _target;
 
     private Canvas _canvas;
-    private Text _hint;
+    private RectTransform _iconRoot;
+    private RawImage _iconImage;
+    private Image _iconGlow;
+    private Text _iconCooldown;
+    private Texture2D _glowTexture;
+    private Sprite _glowSprite;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     private static void Bootstrap()
@@ -79,7 +95,7 @@ public class GlitchBackstabSkill : MonoBehaviour
         PlayerInfo glitch = FindLocalGlitch();
         if (glitch == null)
         {
-            SetHint(null);
+            ShowIcon(false);
             _target = null;
             return;
         }
@@ -91,19 +107,13 @@ public class GlitchBackstabSkill : MonoBehaviour
         }
 
         float remain = _cooldownEnd - Time.unscaledTime;
-        if (_target == null)
-        {
-            SetHint(null);
-            return;
-        }
+        bool cooling = remain > 0f;
+        bool ready = _target != null && !cooling;
 
-        if (remain > 0f)
-        {
-            SetHint($"<color=#888888>Backstab ready in {Mathf.CeilToInt(remain)}s</color>");
-            return;
-        }
+        ShowIcon(true);
+        UpdateIcon(ready, cooling, remain);
 
-        SetHint($"<color=#ff3030>[{skillKey}] Backstab</color>");
+        if (!ready) return;
 
         Keyboard kb = Keyboard.current;
         if (kb != null && kb[skillKey].wasPressedThisFrame)
@@ -188,15 +198,22 @@ public class GlitchBackstabSkill : MonoBehaviour
 
         self._serverKillInProgress = true;
         victim.RPC_PlayBackstab(killer);
-        self.StartCoroutine(self.ServerFinishKill());
+        self.StartCoroutine(self.ServerFinishKill(victim));
     }
 
-    private IEnumerator ServerFinishKill()
+    // jumpscare 播完後：扣電量 + 在出生點復活（不結束遊戲）
+    private IEnumerator ServerFinishKill(PlayerInfo victim)
     {
         yield return new WaitForSeconds(turnDuration + holdDuration + 0.2f);
 
-        if (endGameOnKill && GameManager.Instance != null)
-            GameManager.Instance.EndGame(WinningTeam.PC);
+        GameManager gm = GameManager.Instance;
+        if (gm != null)
+        {
+            gm.AddBattery(-gm.MaxBattery * batteryPenaltyPercent / 100f);
+
+            if (respawnOnKill && victim != null && victim.Object != null && victim.Object.IsValid)
+                gm.RespawnVR(victim);
+        }
 
         _serverKillInProgress = false;
     }
@@ -289,7 +306,8 @@ public class GlitchBackstabSkill : MonoBehaviour
     // Glitch 玩家底下的模型（PlayerInfo.SpawnModel 生成的那個子物件）
     private static Transform FindModelRoot(PlayerInfo player)
     {
-        Renderer r = player.GetComponentInChildren<Renderer>(true);
+        // 只找啟用中的物件：換模型後原本的膠囊會被停用（CharacterModelSwitcher）
+        Renderer r = player.GetComponentInChildren<Renderer>(false);
         if (r == null) return null;
 
         Transform t = r.transform;
@@ -297,43 +315,133 @@ public class GlitchBackstabSkill : MonoBehaviour
         return t.parent == player.transform ? t : null;
     }
 
-    // ================================================================ UI
+    // ================================================================ UI（左上角技能圖示）
 
-    private void SetHint(string text)
+    private void ShowIcon(bool show)
     {
-        if (text == null)
+        if (!show)
         {
-            if (_hint != null) _hint.gameObject.SetActive(false);
+            if (_canvas != null) _canvas.gameObject.SetActive(false);
             return;
         }
 
-        if (_canvas == null)
+        if (_canvas == null) BuildIcon();
+        _canvas.gameObject.SetActive(true);
+    }
+
+    private void UpdateIcon(bool ready, bool cooling, float remain)
+    {
+        // 可發動：亮起 + 紅色光暈脈動；否則變暗
+        _iconImage.color = ready ? Color.white : new Color(0.3f, 0.3f, 0.3f, 1f);
+
+        _iconGlow.enabled = ready;
+        float pulse = 1f + 0.08f * Mathf.Sin(Time.unscaledTime * 7f);
+        _iconGlow.rectTransform.localScale = Vector3.one * pulse;
+        _iconRoot.localScale = ready ? Vector3.one * (1f + 0.04f * Mathf.Sin(Time.unscaledTime * 7f)) : Vector3.one;
+
+        _iconCooldown.gameObject.SetActive(cooling);
+        if (cooling) _iconCooldown.text = Mathf.CeilToInt(remain).ToString();
+    }
+
+    private void BuildIcon()
+    {
+        var canvasGo = new GameObject("GlitchBackstabCanvas");
+        canvasGo.transform.SetParent(transform, false);
+        _canvas = canvasGo.AddComponent<Canvas>();
+        _canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+        _canvas.sortingOrder = 150;
+
+        var rootGo = new GameObject("SkillIcon", typeof(RectTransform));
+        rootGo.transform.SetParent(canvasGo.transform, false);
+        _iconRoot = (RectTransform)rootGo.transform;
+        _iconRoot.anchorMin = _iconRoot.anchorMax = _iconRoot.pivot = new Vector2(0f, 1f);
+        _iconRoot.anchoredPosition = new Vector2(iconMargin, -iconMargin);
+        _iconRoot.sizeDelta = new Vector2(iconSize, iconSize);
+
+        // 紅色光暈（柔邊圓形）
+        _glowTexture = CreateSoftCircle(64);
+        _glowSprite = Sprite.Create(_glowTexture, new Rect(0, 0, 64, 64), new Vector2(0.5f, 0.5f), 100f);
+        var glowGo = new GameObject("Glow", typeof(RectTransform), typeof(Image));
+        glowGo.transform.SetParent(_iconRoot, false);
+        var grt = (RectTransform)glowGo.transform;
+        grt.anchorMin = grt.anchorMax = grt.pivot = new Vector2(0.5f, 0.5f);
+        grt.sizeDelta = new Vector2(iconSize * 1.5f, iconSize * 1.5f);
+        _iconGlow = glowGo.GetComponent<Image>();
+        _iconGlow.sprite = _glowSprite;
+        _iconGlow.color = new Color(1f, 0.1f, 0.05f, 0.75f);
+        _iconGlow.raycastTarget = false;
+        _iconGlow.enabled = false;
+
+        // 爪子貼圖
+        var imgGo = new GameObject("Claw", typeof(RectTransform), typeof(RawImage));
+        imgGo.transform.SetParent(_iconRoot, false);
+        StretchFull((RectTransform)imgGo.transform);
+        _iconImage = imgGo.GetComponent<RawImage>();
+        _iconImage.raycastTarget = false;
+        Texture2D icon = Resources.Load<Texture2D>(iconResourcePath);
+        if (icon != null)
+            _iconImage.texture = icon;
+        else
+            Debug.LogWarning($"GlitchBackstabSkill：找不到技能圖示 Resources/{iconResourcePath}.png");
+
+        // 按鍵（右下角）
+        Text key = CreateText(_iconRoot, "Key", 22, TextAnchor.LowerRight);
+        StretchFull(key.rectTransform);
+        key.rectTransform.offsetMin = new Vector2(0f, -4f);
+        key.rectTransform.offsetMax = new Vector2(2f, 0f);
+        key.text = skillKey.ToString();
+
+        // 冷卻倒數（中央）
+        _iconCooldown = CreateText(_iconRoot, "Cooldown", 32, TextAnchor.MiddleCenter);
+        StretchFull(_iconCooldown.rectTransform);
+        _iconCooldown.gameObject.SetActive(false);
+    }
+
+    private static Text CreateText(Transform parent, string name, int size, TextAnchor anchor)
+    {
+        var go = new GameObject(name, typeof(RectTransform), typeof(Text));
+        go.transform.SetParent(parent, false);
+        var t = go.GetComponent<Text>();
+        t.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+        t.fontSize = size;
+        t.fontStyle = FontStyle.Bold;
+        t.alignment = anchor;
+        t.color = Color.white;
+        t.horizontalOverflow = HorizontalWrapMode.Overflow;
+        t.verticalOverflow = VerticalWrapMode.Overflow;
+        t.raycastTarget = false;
+        go.AddComponent<Outline>().effectColor = new Color(0f, 0f, 0f, 0.9f);
+        return t;
+    }
+
+    private static void StretchFull(RectTransform rt)
+    {
+        rt.anchorMin = Vector2.zero;
+        rt.anchorMax = Vector2.one;
+        rt.offsetMin = Vector2.zero;
+        rt.offsetMax = Vector2.zero;
+    }
+
+    private static Texture2D CreateSoftCircle(int res)
+    {
+        var tex = new Texture2D(res, res, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp };
+        var px = new Color32[res * res];
+        float c = (res - 1) * 0.5f;
+        for (int y = 0; y < res; y++)
+        for (int x = 0; x < res; x++)
         {
-            var canvasGo = new GameObject("GlitchBackstabCanvas");
-            canvasGo.transform.SetParent(transform, false);
-            _canvas = canvasGo.AddComponent<Canvas>();
-            _canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-            _canvas.sortingOrder = 150;
-
-            var go = new GameObject("Hint", typeof(RectTransform), typeof(Text));
-            go.transform.SetParent(canvasGo.transform, false);
-            _hint = go.GetComponent<Text>();
-            _hint.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-            _hint.fontSize = 28;
-            _hint.fontStyle = FontStyle.Bold;
-            _hint.alignment = TextAnchor.LowerCenter;
-            _hint.supportRichText = true;
-            _hint.horizontalOverflow = HorizontalWrapMode.Overflow;
-            _hint.raycastTarget = false;
-            _hint.gameObject.AddComponent<Outline>().effectColor = new Color(0f, 0f, 0f, 0.9f);
-
-            var rt = _hint.rectTransform;
-            rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(0.5f, 0f);
-            rt.anchoredPosition = new Vector2(0f, 120f);
-            rt.sizeDelta = new Vector2(600f, 40f);
+            float d = Mathf.Sqrt((x - c) * (x - c) + (y - c) * (y - c)) / c;
+            byte a = (byte)(Mathf.Clamp01(1f - d) * Mathf.Clamp01(1f - d) * 255f);
+            px[y * res + x] = new Color32(255, 255, 255, a);
         }
+        tex.SetPixels32(px);
+        tex.Apply();
+        return tex;
+    }
 
-        _hint.gameObject.SetActive(true);
-        _hint.text = text;
+    private void OnDestroy()
+    {
+        if (_glowSprite != null) Destroy(_glowSprite);
+        if (_glowTexture != null) Destroy(_glowTexture);
     }
 }
