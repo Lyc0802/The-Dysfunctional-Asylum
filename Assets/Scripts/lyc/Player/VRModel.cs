@@ -8,6 +8,8 @@ public class VRModel : MonoBehaviour
     [SerializeField] private Transform leftWheel;
     [SerializeField] private Transform rightWheel;
     [SerializeField] private Transform handlebar;
+    public Transform headAnchor;
+    [SerializeField] private Transform head;
 
     [Header("Wheel")]
     [SerializeField] private float wheelRadius = 0.5f;
@@ -40,31 +42,26 @@ public class VRModel : MonoBehaviour
     {
         float dt = Time.deltaTime;
 
-        _leftCurrentAngle = Mathf.SmoothDamp(
-            _leftCurrentAngle, _leftTargetAngle,
-            ref _leftVelocity, wheelSmoothTime);
+        _leftCurrentAngle = Mathf.SmoothDamp(_leftCurrentAngle, _leftTargetAngle, ref _leftVelocity, wheelSmoothTime);
+        _rightCurrentAngle = Mathf.SmoothDamp(_rightCurrentAngle, _rightTargetAngle, ref _rightVelocity, wheelSmoothTime);
 
-        _rightCurrentAngle = Mathf.SmoothDamp(
-            _rightCurrentAngle, _rightTargetAngle,
-            ref _rightVelocity, wheelSmoothTime);
-
-        leftWheel.localRotation = _leftInitialRotation *
-            Quaternion.AngleAxis(_leftCurrentAngle, Vector3.forward);
-
-        rightWheel.localRotation = _rightInitialRotation *
-            Quaternion.AngleAxis(_rightCurrentAngle, Vector3.forward);
+        leftWheel.localRotation = _leftInitialRotation * Quaternion.AngleAxis(_leftCurrentAngle, Vector3.forward);
+        rightWheel.localRotation = _rightInitialRotation * Quaternion.AngleAxis(_rightCurrentAngle, Vector3.forward);
 
         float t = 1f - Mathf.Exp(-handlebarSmoothSpeed * dt);
+        handlebar.localRotation = Quaternion.Slerp(handlebar.localRotation, _targetHandlebarRotation, t);
+    }
 
-        handlebar.localRotation = Quaternion.Slerp(
-            handlebar.localRotation, _targetHandlebarRotation, t);
+    private void LateUpdate()
+    {
+        if (head != null && headAnchor != null)
+            head.SetPositionAndRotation(headAnchor.position, headAnchor.rotation);
     }
 
     public void UpdateWheelchair(Vector2 angles)
     {
         _leftTargetAngle = angles.x;
         _rightTargetAngle = angles.y;
-
     }
 
     public void UpdateMotor(Quaternion handlebarLocalRotation)
