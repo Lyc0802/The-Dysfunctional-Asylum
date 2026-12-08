@@ -17,7 +17,7 @@ namespace Asylum.Enemies
         [Min(.01f)] public float ventSpeed = 3;
         [Min(0)] public float ventWeight = 1;
         [Header("Difficulty (sampled once on start)")]
-        [Range(0,10)] public int aiLevel = 1;
+        [Range(0,20)] public int aiLevel = 1;
         [Min(.05f)] public float minimumWait = .25f;
         [Min(1)] public float maximumSpeedMultiplier = 2;
         [Tooltip("Reserved for future dynamic difficulty; currently has no effect.")]
@@ -187,7 +187,7 @@ namespace Asylum.Enemies
             path = new NavMeshPath();
             if (points == null || points.Length == 0 || spawnPoint == null)
             { Debug.LogError("Assign patrol points and spawn point.", this); enabled=false; return; }
-            baseAILevel = Mathf.Clamp(aiLevel,0,10);
+            baseAILevel = Mathf.Clamp(aiLevel,0,20);
             RefreshDifficulty();
             agent.stoppingDistance = .1f;
             agent.autoTraverseOffMeshLink = false;

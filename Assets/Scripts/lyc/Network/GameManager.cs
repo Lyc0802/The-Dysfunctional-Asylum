@@ -41,6 +41,9 @@ public class GameManager : NetworkBehaviour
     [SerializeField] private float VRWinningTime = 600f;
 
     [Networked] public WinningTeam LastWinning { get; set; }
+    [Networked] public NetworkBool EnemyRosterReady { get; set; }
+    [Networked] public PlayerRef EnemyRosterOwner { get; set; }
+    [Networked] private Asylum.Enemies.EnemyRosterData EnemyRoster { get; set; }
 
     private void Awake()
     {
@@ -55,13 +58,35 @@ public class GameManager : NetworkBehaviour
 
     public override void Spawned()
     {
-        if (!HasStateAuthority) return;
+        if (!HasStateAuthority) { ApplyEnemyRoster(); return; }
 
         State = GameState.Lobby;
         currentBattery = maxBattery;
         InGameTime = 0f;
         LastWinning = WinningTeam.None;
+        EnemyRosterOwner = PlayerRef.None;
+        if (Asylum.Enemies.EnemySpawnSession.HasSelection)
+        {
+            EnemyRoster = Asylum.Enemies.EnemySpawnSession.ToNetworkData();
+            EnemyRosterReady = true;
+        }
     }
+
+    // The first VR player's pre-game menu controls this match, including when a PC hosts it.
+    public bool ConfigureEnemyRoster(Asylum.Enemies.EnemyRosterData data, PlayerRef owner)
+    {
+        if (!HasStateAuthority || EnemyRosterOwner != PlayerRef.None && EnemyRosterOwner != owner) return false;
+        EnemyRosterOwner = owner;
+        Asylum.Enemies.EnemySpawnSession.ApplyNetworkData(data);
+        EnemyRoster = Asylum.Enemies.EnemySpawnSession.ToNetworkData();
+        EnemyRosterReady = true;
+        return true;
+    }
+    private void ApplyEnemyRoster()
+    {
+        if (EnemyRosterReady) Asylum.Enemies.EnemySpawnSession.ApplyNetworkData(EnemyRoster);
+    }
+    public override void Render() => ApplyEnemyRoster();
 
     public override void FixedUpdateNetwork()
     {

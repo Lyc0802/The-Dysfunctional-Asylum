@@ -120,6 +120,7 @@
     <Compile Include="Assets\Scripts\lyc\Enemy\EnemyDemoPlayer.cs" />
     <Compile Include="Assets\Scripts\lyc\Traps\DoorFloorImpact.cs" />
     <Compile Include="Assets\Scripts\lyc\Menu\MainMenuPC.cs" />
+    <Compile Include="Assets\Scripts\lyc\Menu\EnemySetupMenu.cs" />
     <Compile Include="Assets\Scripts\lyc\ghostmove\skill\GlitchBackstabSkill.cs" />
     <Compile Include="Assets\Scripts\lyc\Network\Traps\NetworkBearTrapTrigger.cs" />
     <Compile Include="Assets\Scripts\lyc\Enemy\GlitchModelUtility.cs" />
@@ -138,6 +139,7 @@
     <Compile Include="Assets\Scripts\lyc\Network\Traps\NetworkDoorSlide.cs" />
     <Compile Include="Assets\Scripts\lyc\ghostmove\skill\MonsterCursorLock.cs" />
     <Compile Include="Assets\MRTK-Keyboard-main\MRTK\SDK\Experimental\NonNativeKeyboard\Scripts\KeyboardValueKey.cs" />
+    <Compile Include="Assets\Scripts\lyc\Enemy\EnemySpawnSession.cs" />
     <Compile Include="Assets\Scripts\lyc\Network\FirstPersonLocomotorNetwork.cs" />
     <Compile Include="Assets\Scripts\lyc\ghostmove\Commander.cs" />
     <Compile Include="Assets\MRTK-Keyboard-main\MRTK\SDK\Experimental\NonNativeKeyboard\Scripts\NonNativeKeyboard.cs" />

@@ -58,14 +58,16 @@ Inspector 內的權重是基礎值；選下一點時所有 AI 共用有效 AI Le
 在 MainScene 選取 `Temporary Enemy Test Spawner`，以 Inspector 的 `Groups` 調整測試敵人。預設為 1 隻 Freddy，從點位 1 出生；Glitch、Commander 各有一組，Count 預設為 0，需要測試時增加數量。
 
 - `Enemy Prefab`：選擇敵人種類。`Assets/Prefabs/Enemies/` 內已有 `FreddyEnemy.prefab`、`GlitchEnemy.prefab`、`CommanderEnemy.prefab`；以後新增帶有 EnemyPatrolBrain 的 AI Prefab 也可直接放入。
+- `Character`：對應 MainScene 的 ENEMY SETUP 面板 的敵人種類；現有三組已指定 Freddy／Glitch／Commander。
 - `Count`：該組數量，0 不生成；`Enabled` 可暫停該組。新增多組即可混合不同敵人與設定。
 - `Spawn Point`：該組出生點，可選路網中的 1～9；留空使用點位 1。10 是離場點，11～15 是通風點，不作為測試出生點。
 - `Override Settings`：開啟時套用下方 Settings 的速度、通風權重、AI Level、aggression、視距／視角、捕獲距離、搜索及導航參數；關閉時保留 Prefab 原有參數。aggression 目前仍為保留值。
 - `Spawn On Play`：進入 Play 時自動生成。生成物件位於此控制物件下的 `Spawned Test Enemies`，並自動接好 Network 的 Points 與各組出生點。
+- `Use Menu Settings`：有 MainScene 的 ENEMY SETUP 面板 的設定時，以選單的 Count 與 AI Level（0～20）覆蓋該組的這兩項值。其他設定仍沿用此物件；沒有選單資料或關閉此選項時，沿用 Inspector 的 Count／Enabled／Settings。
 
 在 Play 中修改 Inspector 後，使用元件右上角選單的 **Respawn Test Enemies (Play Mode)** 重新套用；舊測試敵人會先停用並清除。AI Level 於新實例 Start 時重新取樣。**Clear Test Enemies (Play Mode)** 只清除此控制物件生成的敵人；停用此元件也會清除。Play 中的 Inspector 調整遵循 Unity 原有規則，停止 Play 後不保存，需保留的數值請在非 Play 狀態設定。
 
-控制物件標記為 `EditorOnly`，不會包含在遊戲 Build。若刪掉後還要重建，可使用 **Tools > Asylum > Add Temporary Enemy Test Spawner**。這是 Editor 內的本機 AI 測試工具，並非多人遊戲的網路生成器。
+控制物件現已移除 `EditorOnly`，可在 Player 中生成選單指定的敵人。若刪掉後還要重建，可使用 **Tools > Asylum > Add Temporary Enemy Test Spawner**。VR 選單配置經 GameManager 同步，各端沿用相同的種類、數量與等級；AI 本身的位置／動畫仍是本機流程，並非 Fusion 網路敵人。
 
 Glitch／Commander 的技能設定在各自 AI Prefab 的 `GlitchBackstabAction`／`CommanderRallyAction` 元件上；測試物件的 Settings 仍負責一般 AI 參數。Commander 預設讓所有 AI 暫時 +2 級、持續 10 秒；相同增益不疊加，再次施放刷新時間。技能規則詳見 `Assets/Scripts/lyc/Enemy/README.md`。
 
