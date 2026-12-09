@@ -66,7 +66,7 @@ public class MotorcycleController : MonoBehaviour
         float steeringAngle = Mathf.DeltaAngle(0f, euler.x);
         float throttleAngle = Mathf.DeltaAngle(0f, euler.y);
 
-        Throttle = Mathf.Clamp01(-throttleAngle / maxThrottleAngle);
+        Throttle = Mathf.Clamp01(throttleAngle / maxThrottleAngle);
         Steering = Mathf.Clamp(steeringAngle / maxSteeringAngle, -1f, 1f);
 
         float targetSpeed = Throttle * maxSpeed;
