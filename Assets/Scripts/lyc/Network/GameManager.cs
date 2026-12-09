@@ -1,6 +1,7 @@
 
 using Fusion;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public enum GameState
 {
@@ -103,6 +104,7 @@ public class GameManager : NetworkBehaviour
     {
         if (!HasStateAuthority || State != GameState.Lobby) return;
 
+        ResetBearTrapsForRound();
         currentBattery = maxBattery;
         InGameTime = 0f;
         State = GameState.InGame;
@@ -138,6 +140,20 @@ public class GameManager : NetworkBehaviour
 
             Vector3 position = spawnPoint.TransformPoint(offset);
             player.Teleport(position, spawnPoint.rotation);
+        }
+    }
+
+    private void ResetBearTrapsForRound()
+    {
+        foreach (var trap in FindObjectsByType<NetworkBearTrapTrigger>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            if (trap.Object != null && trap.Object.IsValid && trap.Runner == Runner && trap.HasStateAuthority)
+                trap.ResetForRound();
+        foreach (var trap in FindObjectsByType<bear_trap_trigger>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+        {
+            if (trap.gameObject.scene.GetPhysicsScene() != gameObject.scene.GetPhysicsScene()) continue;
+            var network = trap.GetComponentInParent<NetworkObject>();
+            if (network != null && network.IsValid && network.Runner != Runner) continue;
+            trap.ResetForRound();
         }
     }
 

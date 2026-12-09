@@ -345,7 +345,7 @@ Transform:
   m_Children:
   - {fileID: 3839293187899828564}
   - {fileID: 7026998060715372047}
-  - {fileID: 7700311426871923002}
+  - {fileID: 7322567524245770555}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!54 &5258603780083432638
@@ -459,6 +459,7 @@ MonoBehaviour:
   minimumWait: 0.25
   maximumSpeedMultiplier: 2
   aggression: 0
+  ignorePlayers: 1
   eye: {fileID: 7026998060715372047}
   sightDistance: 45
   fieldOfView: 140
@@ -626,7 +627,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2d7d9414c7777cb4ab67c720a63dd9e9, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Asylum.Enemies.EnemyMovementAudio
   character: 1
   settings: {fileID: 11400000, guid: 61b71d292ef21414c9b2533890a37e33, type: 2}
@@ -688,7 +689,7 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f38125de23e34a5291bef8f493f0b93c, type: 3}
---- !u!4 &7700311426871923002 stripped
+--- !u!4 &7322567524245770555 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1100000000000000002, guid: f38125de23e34a5291bef8f493f0b93c, type: 3}
   m_PrefabInstance: {fileID: 7700311426871923001}

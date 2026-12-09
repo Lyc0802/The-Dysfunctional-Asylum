@@ -24,13 +24,22 @@ public class NetworkBearTrapTrigger : NetworkBehaviour
     private TickTimer killTimer;
     private Quaternion initialRotation1;
     private Quaternion initialRotation2;
+    private bool initialPoseCaptured;
     [SerializeField] private AudioSource audioSource;
 
 
     private void Awake()
     {
-        if (Trap_1 != null) initialRotation1 = Trap_1.transform.localRotation;
-        if (Trap_2 != null) initialRotation2 = Trap_2.transform.localRotation;
+        CaptureInitialPose();
+    }
+
+    private bool CaptureInitialPose()
+    {
+        if (initialPoseCaptured) return true;
+        if (Trap_1 == null || Trap_2 == null || Trap_1 == Trap_2) return false;
+        initialRotation1 = Trap_1.transform.localRotation;
+        initialRotation2 = Trap_2.transform.localRotation;
+        return initialPoseCaptured = true;
     }
 
     public override void Spawned()
@@ -43,11 +52,32 @@ public class NetworkBearTrapTrigger : NetworkBehaviour
             return;
         }
 
+        CaptureInitialPose();
         activationPending = false;
         victim = null;
         killTimer = TickTimer.None;
         ready = true;
         ApplyPose();
+    }
+
+    public void ResetForRound()
+    {
+        if (Object == null || !Object.IsValid || !HasStateAuthority) return;
+        IsActivated = false;
+        CloseProgress = 0;
+        activationPending = false;
+        victim = null;
+        capturedDeathCount = 0;
+        killTimer = TickTimer.None;
+        if (CaptureInitialPose()) ApplyPose();
+        RPC_StopAudio();
+    }
+
+    [Rpc(RpcSources.StateAuthority, RpcTargets.All)]
+    private void RPC_StopAudio()
+    {
+        if (audioSource == null) audioSource = GetComponent<AudioSource>();
+        if (audioSource != null) audioSource.Stop();
     }
 
     // Retains the original UnityEvent method name. Call on State Authority only,
@@ -78,6 +108,9 @@ public class NetworkBearTrapTrigger : NetworkBehaviour
     private void TryActivate(Collider other)
     {
         if (!ready || !isActiveAndEnabled || !HasStateAuthority || IsActivated || activationPending) return;
+        if (other == null || !other.enabled) return;
+        var shape = GetComponent<Collider>();
+        if (shape != null && !shape.bounds.Intersects(other.bounds)) return;
         if (other.transform.IsChildOf(Object.transform)) return;
         var enemy = EnemyDeathRespawn.FromCollider(other);
         if (enemy != null || (targetLayers.value & (1 << other.gameObject.layer)) != 0)

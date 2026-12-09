@@ -561,6 +561,12 @@ public class PlayerInfo : NetworkBehaviour
     }
 
     [Rpc(RpcSources.StateAuthority, RpcTargets.All)]
+    public void RPC_PlayAIFreddyCapture(Vector3 position, Quaternion rotation)
+    {
+        GlitchBackstabSkill.OnAIFreddyCapture(this, position, rotation);
+    }
+
+    [Rpc(RpcSources.StateAuthority, RpcTargets.All)]
     public void RPC_NotifyTrapDeath()
     {
         if (perceptionTarget == null) return;

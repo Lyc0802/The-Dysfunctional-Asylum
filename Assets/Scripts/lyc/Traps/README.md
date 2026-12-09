@@ -62,3 +62,17 @@ MainScene 的 Room 10 總控制面板已連接全部 8 扇門、6 個落石陷�
 PC 路徑呼叫現有 `GameManager.TryKillPlayerFromTrap`：發出 `RPC_NotifyTrapDeath`／`EnemyTarget.onCaptured`，傳送至 GameManager 的 PC Spawn Point 並恢復存活。不扣額外電量、不結束回合、不變更角色。沒有可用出生點、已被捕、不同 Runner 或沒有 State Authority 時不執行；AI 保留原本出生點／巡邏重設。
 
 落石、擋板、門與捕獸夾不因這次整合而殺死 VR 玩家。Vent Fire 仍在第 3 秒殺死管內的 PC、VR 與 AI；PC 火焰死亡也更新同一個 DeathCount，避免尚未結算的捕獸夾再次擊殺已重生的角色。
+
+## Bear Trap 回合重設
+
+Begin 成功開始新回合時，GameManager 會重設同一 Runner 的所有 NetworkBearTrapTrigger，以及同物理世界的本機 bear_trap_trigger（包含暫時未啟用的物件）。清除觸發、閉合進度、待處理的接觸、受害者及 0.5 秒延遲擊殺，停止觸發音效，將兩片夾口恢復至最初記錄的 localRotation。連線版的狀態由 State Authority 寫入，既有 CloseProgress 在各端呈現張開姿勢；停止音效以 RPC 通知所有端，不必重綁 Begin 或 Prefab。
+
+重設後可再次觸發；回合進行中重複呼叫 StartGame 仍由既有 Lobby 狀態檢查忽略。舊接觸若在角色已傳送離開後才送達，不會重新觸發。單機版的閉合動畫也改以本次觸發後的經過秒數插值，避免第二回合受累計遊戲時間影響而立即跳角度。
+
+## 門與 PC 角色的接觸擊殺
+
+DoorFloorImpact 現在檢查移動門上的所有已啟用實體 Collider（門板與把手），排除抓取偵測用的 Trigger。原本只用 Door_self 的 BoxCollider 做 OverlapBox，PC 的 CharacterController 會先被把手擋住，因此門板沒有重疊時漏判。控制器與實體表面接觸時，改依 center／height／radius／skinWidth 及世界縮放檢查膠囊，不依賴控制器在物理重疊查詢中的形狀；一般敵人 Collider 仍使用接觸距離篩選。
+
+門底到地板的 killFloorDistance 預設 0.3m 規則保留，門抬高時不殺人。每個角色根物件仍只觸發一次死亡／重生，VR 玩家不受影響；連線門沿用 State Authority 判定與既有死亡、擊殺音效 RPC，不需改綁場景或 Prefab。查詢前同步本幀 Transform，門接觸與地板掃描都使用門所在的 PhysicsScene。Enemy Contact Padding 只是一般 Collider 查詢的候選範圍，不是額外的擊殺半徑。
+
+PC 玩家清單在各門之間共用同幀快照，角色位置／尺寸仍在判定當下讀取。實體門 Collider 在 Awake 快取；編輯模式調整原有 Collider 尺寸或縮放不需要重新接線。

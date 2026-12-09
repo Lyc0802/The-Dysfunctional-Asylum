@@ -43,13 +43,14 @@ namespace Asylum.Enemies
             bool teleported = delta.magnitude > Mathf.Max(.5f, Time.deltaTime * 20);
             delta.y = 0;
             bool moving = !teleported && delta.sqrMagnitude > minimumSpeed * minimumSpeed * Time.deltaTime * Time.deltaTime;
+            bool canPlay = true;
             var selectedCharacter = character;
             if (brain != null)
             {
                 var view = brain.NetworkView;
                 bool proxy = view != null && view.IsRemoteProxy;
                 if (brain.Action == EnemyAction.Vent || brain.Action == EnemyAction.Departed ||
-                    (!proxy && !brain.isActiveAndEnabled)) moving = false;
+                    (!proxy && !brain.isActiveAndEnabled)) canPlay = false;
                 else if (proxy) moving = !teleported && view.Moving;
                 else moving &= agent != null && agent.enabled && agent.isOnNavMesh &&
                     agent.velocity.sqrMagnitude > minimumSpeed * minimumSpeed;
@@ -57,14 +58,15 @@ namespace Asylum.Enemies
             if (player != null)
             {
                 if (player.Object == null || !player.Object.IsValid || player.Device != DeviceType.PC || player.EnemyCaptured)
-                    moving = false;
+                    canPlay = false;
                 else
                 {
                     selectedCharacter = player.character;
-                    if (VentFootstepLoop.ContainsActor(this)) moving = false;
+                    if (VentFootstepLoop.ContainsActor(this)) canPlay = false;
                 }
             }
-            if (!moving) { StopSound(); return; }
+            // Glitch is an ambient emitter; other enemies still require actual movement.
+            if (!canPlay || (!moving && selectedCharacter != PCPlayerCharacter.Glitch)) { StopSound(); return; }
             if (listener == null || !listener.isActiveAndEnabled || Time.unscaledTime >= nextListenerCheck)
             {
                 listener = null; nextListenerCheck = Time.unscaledTime + 1;

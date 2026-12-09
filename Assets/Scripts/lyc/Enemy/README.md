@@ -81,7 +81,7 @@ FreddyEnemy 使用現有 Freddy 模型與 Animator Controller，將模型標準�
 
 場景已接好 15 點與出生點。拖入正式關卡時，仍需在 EnemyPatrolBrain 指定該關卡的 points、spawnPoint 與正確的 obstructionMask。Freddy 預設 walkSpeed=3，其他難度與通風管設定由通用 AI 管理。
 
-捕獲時依原規則先標記玩家被捕獲並發出事件，再進入 `Attack` action，停止導航並觸發 `attack` 動畫；預設等待 1 秒後直接傳送回出生點，重設出生朝向與房間，依出生點等待時間恢復巡邏。可在 EnemyTimedAction 的 duration 調整攻擊停留時間。真正的死亡畫面與傷害同步仍由捕獲事件接入。
+捕獲時先標記玩家被捕獲並發出事件，再進入 `FreddyCaptureAction`（ID `Attack`），停止導航並觸發 `attack` 動畫。它與 Glitch 共用驚嚇、扣除最大電量 10% 及 VR 出生點重生流程；受害者畫面使用 Freddy 模型與既有 2D jumpscare 音效。AI 至少等待完整的共用 CaptureDuration，再直接傳送回自己的出生點並恢復巡邏等待。繼承的 duration 是最短動作停留時間，不能縮短玩家驚嚇流程。
 
 ### 新增 Action 不必修改原有 enum 或巡邏流程
 
@@ -213,7 +213,7 @@ EnemyDeathRespawn 提供 onDeath／onRespawn 事件。現在的實際流程為�
 
 ### 敵人移動音效
 
-`EnemyMovementAudio` 已綁在 FreddyEnemy、CommanderEnemy、GlitchEnemy 及 MultiModePlayer。AI 依實際平移／NavMeshAgent 移動播放；網路客戶端使用既有的 Moving 同步狀態，允許 Brain 停用的 proxy 正常發聲。玩家操控的 PC 角色依複製後的位置及 character 切換。等待、原地轉向、停用、傳送、離場及被捕時停止；進管使用既有管道音效，不疊加一般腳步聲。音效只在本機呈現，不新增 RPC，也不影響 AI 感知用的噪音範圍。
+`EnemyMovementAudio` 已綁在 FreddyEnemy、CommanderEnemy、GlitchEnemy 及 MultiModePlayer。AI 依實際平移／NavMeshAgent 移動播放；網路客戶端使用既有的 Moving 同步狀態，允許 Brain 停用的 proxy 正常發聲。玩家操控的 PC 角色依複製後的位置及 character 切換。Freddy／Commander 在等待、原地轉向及傳送時停止；Glitch 站立、轉向或移動時都會持續發聲。停用、離場及被捕時停止；進管使用既有管道音效，不疊加一般腳步聲。音效只在本機呈現，不新增 RPC，也不影響 AI 感知用的噪音範圍。
 
 在 `Assets/Resources/Audio/EnemyMovementAudio.asset` 調整音量、一般敵人的可聽距離及 Glitch 的三段距離。預設 Freddy、Commander 最遠 15m；Glitch 為 close `[0,3)`、mid `[3,8)`、far `[8,18)`，18m 起停止。距離以敵人音源到本機有效 AudioListener 計算，採用單一循環 3D AudioSource，換段先停止舊片段，無交叉淡化或三個並行音源。三段共用衰減曲線，邊界不會因各段獨立衰減而歸零；Inspector 會維持三個界線遞增。
 
@@ -226,3 +226,9 @@ EnemyDeathRespawn 提供 onDeath／onRespawn 事件。現在的實際流程為�
 PC 與 AI Glitch 共用的本機 Jumpscare 協程，在轉頭結束、開始貼臉驚嚇時播放一次 Mapbot 音效。既有 `HasInputAuthority` 與本機 VR Rig 檢查保證只有受害玩家執行；旁觀者／攻擊者不會播放這個 2D 音效。獨立測試攝影機也沿用同一協程。
 
 電量的正常寫入集中在 `GameManager.SetBattery`／`AddBattery`。主機將電量由正值改成零時，以 StateAuthority → All RPC 讓每端播放一次 powerdown；維持零、繼續扣電、正常充電或重設回合電量不會重播，充電後再次耗盡才再觸發。RPC 不重播給事後加入的玩家。兩種聲音都是本機單次 2D AudioSource，不隨距離衰減、不送入 3D 空間化／Reverb Zone，播放後自行清除。
+
+### Commander 忽略玩家
+
+Commander Prefab 的 `EnemyPatrolBrain.ignorePlayers` 已開啟；CommanderRallyAction.Awake 也會補設此值，涵蓋舊場景內的 Commander。該模式不以視線或噪音改變巡邏、不追擊、不搜尋最後目擊／聽見位置，也拒絕透過額外 action 的捕獲接口傷害玩家。原本的點位權重、等待、通風管、終點離場、陷阱死亡及 Rally 增益維持。
+
+`Tools > Asylum > Update Enemy Capture Rules` 只更新 Freddy 的 capture action 與 Commander 的 ignorePlayers 設定，保留原有 Animator、Attack 事件、巡邏參數與技能。Freddy／其他敵人生成工具建立新 Prefab 時也採用上述規則。玩家鍵鼠操控的 FreddyAttackSkill 與 Glitch 背刺入口未在此變更。

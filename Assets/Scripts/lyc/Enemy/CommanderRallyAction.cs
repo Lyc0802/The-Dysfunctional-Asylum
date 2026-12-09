@@ -11,6 +11,12 @@ namespace Asylum.Enemies
         public UnityEvent onCast = new UnityEvent();
         private float elapsed;
 
+        private void Awake()
+        {
+            var brain = GetComponent<EnemyPatrolBrain>();
+            if (brain != null) brain.ignorePlayers = true;
+        }
+
         public override void Enter(EnemyPatrolBrain brain)
         {
             elapsed = 0;

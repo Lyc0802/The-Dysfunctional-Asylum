@@ -15,12 +15,12 @@ GameObject:
   - component: {fileID: 3949691990328173631}
   - component: {fileID: 7464897317992032233}
   - component: {fileID: 6334574716480469925}
-  - component: {fileID: 2369821018288746867}
   - component: {fileID: 7913947072413364425}
   - component: {fileID: 878287830046514371}
   - component: {fileID: 4232888517500957832}
   - component: {fileID: 375622347922890856}
   - component: {fileID: 6436684218706076347}
+  - component: {fileID: 2131622103638806914}
   m_Layer: 2
   m_Name: FreddyEnemy
   m_TagString: Untagged
@@ -156,6 +156,7 @@ MonoBehaviour:
   minimumWait: 0.25
   maximumSpeedMultiplier: 2
   aggression: 0
+  ignorePlayers: 0
   eye: {fileID: 1348251247870155362}
   sightDistance: 45
   fieldOfView: 140
@@ -178,7 +179,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   disableOnDeparture: 1
-  captureAction: {fileID: 2369821018288746867}
+  captureAction: {fileID: 2131622103638806914}
   arrivalAction: {fileID: 0}
   customActionId: 
   action: 0
@@ -196,28 +197,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Asylum.Enemies.FreddyEnemy
   animator: {fileID: 4226989382832982780}
---- !u!114 &2369821018288746867
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4933582118314043695}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 307a8a94afbc4ca3b51620d22acba20e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Asylum.Enemies.EnemyTimedAction
-  actionId: Attack
-  duration: 1
-  animator: {fileID: 4226989382832982780}
-  animationTrigger: attack
-  onEnter:
-    m_PersistentCalls:
-      m_Calls: []
-  onExit:
-    m_PersistentCalls:
-      m_Calls: []
 --- !u!114 &7913947072413364425
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -336,11 +315,33 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2d7d9414c7777cb4ab67c720a63dd9e9, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Asylum.Enemies.EnemyMovementAudio
   character: 3
   settings: {fileID: 11400000, guid: 61b71d292ef21414c9b2533890a37e33, type: 2}
   minimumSpeed: 0.05
+--- !u!114 &2131622103638806914
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4933582118314043695}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ada03f5476e12a74fb1ccfe8f1cdc5b3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Asylum.Enemies.FreddyCaptureAction
+  actionId: Attack
+  duration: 1
+  animator: {fileID: 4226989382832982780}
+  animationTrigger: attack
+  onEnter:
+    m_PersistentCalls:
+      m_Calls: []
+  onExit:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &6164656214272866306
 GameObject:
   m_ObjectHideFlags: 0

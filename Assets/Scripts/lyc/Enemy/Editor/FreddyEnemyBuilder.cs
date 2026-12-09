@@ -76,7 +76,7 @@ namespace Asylum.Enemies.Editor
                 var brain=root.AddComponent<EnemyPatrolBrain>(); brain.walkSpeed=3; brain.ventSpeed=3;
                 var eye=new GameObject("Eyes"); eye.transform.SetParent(root.transform,false); eye.transform.localPosition=Vector3.up*1.55f; eye.layer=2; brain.eye=eye.transform;
                 var adapter=root.AddComponent<FreddyEnemy>(); adapter.animator=animator;
-                var attack=root.AddComponent<EnemyTimedAction>(); attack.ActionId="Attack"; attack.animator=animator; attack.animationTrigger="attack"; attack.duration=1;
+                var attack=root.AddComponent<FreddyCaptureAction>(); attack.ActionId="Attack"; attack.animator=animator; attack.animationTrigger="attack"; attack.duration=1;
                 brain.captureAction=attack;
                 PrefabUtility.SaveAsPrefabAsset(root,PrefabPath);
             }

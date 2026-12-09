@@ -101,6 +101,7 @@ namespace Asylum.Enemies.Editor
                 var capsule = root.AddComponent<CapsuleCollider>(); capsule.height = 1.8f; capsule.radius = .35f; capsule.center = Vector3.up * .9f;
                 var agent = root.AddComponent<NavMeshAgent>(); agent.height = 1.8f; agent.radius = .35f; agent.acceleration = 12; agent.angularSpeed = 240;
                 var brain = root.AddComponent<EnemyPatrolBrain>(); brain.walkSpeed = kind == "Commander" ? 2.5f : 3;
+                brain.ignorePlayers = kind == "Commander";
                 var eye = new GameObject("Eyes"); eye.layer = 2; eye.transform.SetParent(root.transform, false); eye.transform.localPosition = Vector3.up * 1.55f;
                 brain.eye = eye.transform;
                 var attack = root.AddComponent<EnemyTimedAction>(); attack.ActionId = "Attack"; attack.duration = 1;

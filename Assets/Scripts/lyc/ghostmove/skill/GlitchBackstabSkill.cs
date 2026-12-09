@@ -238,7 +238,8 @@ public class GlitchBackstabSkill : MonoBehaviour
         return true;
     }
 
-    public static float BeginAICapture(Asylum.Enemies.EnemyTarget target, Transform killer)
+    public static float BeginAICapture(Asylum.Enemies.EnemyTarget target, Transform killer,
+        PCPlayerCharacter character = PCPlayerCharacter.Glitch)
     {
         if (Instance == null) Bootstrap();
         var self = Instance;
@@ -250,14 +251,15 @@ public class GlitchBackstabSkill : MonoBehaviour
             if (!player.HasStateAuthority || player.Device != DeviceType.VR || player.isUsingMonitor ||
                 player.EnemyCaptured || !self._serverVictims.Add(player)) return duration;
             player.SetEnemyCaptured(true);
-            player.RPC_PlayAIGlitchBackstab(killer.position, killer.rotation);
+            if (character == PCPlayerCharacter.Freddy) player.RPC_PlayAIFreddyCapture(killer.position, killer.rotation);
+            else player.RPC_PlayAIGlitchBackstab(killer.position, killer.rotation);
             self.StartCoroutine(self.ServerFinishKill(player));
         }
         else if (self._localVictims.Add(target))
         {
             var camera = target.GetComponentInChildren<Camera>();
             if (camera != null)
-                self.StartCoroutine(self.AIJumpscare(target.gameObject, camera.transform, killer.position, killer.rotation));
+                self.StartCoroutine(self.AIJumpscare(target.gameObject, camera.transform, killer.position, killer.rotation, character));
             self.StartCoroutine(self.FinishLocalCapture(target, duration));
         }
         return duration;
@@ -318,6 +320,12 @@ public class GlitchBackstabSkill : MonoBehaviour
         Instance.StartCoroutine(Instance.AIJumpscare(victim.vrRig, FindHead(victim.vrRig), position, rotation));
     }
 
+    public static void OnAIFreddyCapture(PlayerInfo victim, Vector3 position, Quaternion rotation)
+    {
+        if (Instance == null || victim == null || !victim.HasInputAuthority || victim.vrRig == null) return;
+        Instance.StartCoroutine(Instance.AIJumpscare(victim.vrRig, FindHead(victim.vrRig), position, rotation, PCPlayerCharacter.Freddy));
+    }
+
     private static Transform FindHead(GameObject rig)
     {
         var anchor = rig.GetComponent<RigAnchor>();
@@ -326,21 +334,22 @@ public class GlitchBackstabSkill : MonoBehaviour
         return camera != null ? camera.transform : null;
     }
 
-    private IEnumerator AIJumpscare(GameObject rig, Transform head, Vector3 position, Quaternion rotation)
+    private IEnumerator AIJumpscare(GameObject rig, Transform head, Vector3 position, Quaternion rotation,
+        PCPlayerCharacter character = PCPlayerCharacter.Glitch)
     {
         if (rig == null || head == null) yield break;
-        var proxy = new GameObject("AI Glitch Jumpscare");
+        var proxy = new GameObject("AI " + character + " Jumpscare");
         proxy.layer = 2;
         proxy.transform.SetPositionAndRotation(position, rotation);
         try
         {
-            var model = Asylum.Enemies.GlitchModelUtility.Create(proxy.transform);
-            AIJumpscareActive = true;
+            var model = Asylum.Enemies.GlitchModelUtility.Create(proxy.transform, character);
+            if (character == PCPlayerCharacter.Glitch) AIJumpscareActive = true;
             yield return Jumpscare(rig, head, proxy.transform, model.transform, false);
         }
         finally
         {
-            AIJumpscareActive = false;
+            if (character == PCPlayerCharacter.Glitch) AIJumpscareActive = false;
             if (proxy != null) Destroy(proxy);
         }
     }
