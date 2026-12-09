@@ -399,9 +399,10 @@ public class PlayerInfo : NetworkBehaviour
         }
 
 
-        if (UsingMotor)
+        if (input.usingMotor)
         {
             if (motorcycleController == null) return;
+            if (!HasStateAuthority) return;
             if (GameManager.Instance.currentBattery > 0  || GameManager.Instance.State == GameState.Lobby)
             {
                  MotorcycleSpeed = motorcycleController.MoveMotorcycle(
