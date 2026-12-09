@@ -564,7 +564,7 @@ MonoBehaviour:
   grabSync: {fileID: 7331017229618635825}
   gameManager: {fileID: 0}
   minimumSpeed: 0.8
-  chargePerUnit: 4
+  chargePerUnit: 2
   maximumSpeed: 10
   updatesPerSecond: 20
   feedbackInterval: 0.2

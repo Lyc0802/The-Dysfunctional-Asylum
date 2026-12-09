@@ -46164,8 +46164,24 @@ PrefabInstance:
       value: -1183493901
       objectReference: {fileID: 0}
     - target: {fileID: 4210522939753117672, guid: 29668b3b73813fd45b3c0cc58a0d9045, type: 3}
+      propertyPath: rockCooldownSeconds
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 4210522939753117672, guid: 29668b3b73813fd45b3c0cc58a0d9045, type: 3}
+      propertyPath: ventFireCooldownSeconds
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 4210522939753117672, guid: 29668b3b73813fd45b3c0cc58a0d9045, type: 3}
       propertyPath: doorDrainPercentPerSecond
       value: 0.075
+      objectReference: {fileID: 0}
+    - target: {fileID: 4210522939753117672, guid: 29668b3b73813fd45b3c0cc58a0d9045, type: 3}
+      propertyPath: rockActivationCostPercent
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 4210522939753117672, guid: 29668b3b73813fd45b3c0cc58a0d9045, type: 3}
+      propertyPath: ventFireActivationCostPercent
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 4210522939753117672, guid: 29668b3b73813fd45b3c0cc58a0d9045, type: 3}
       propertyPath: ventSnareDrainPercentPerSecond
