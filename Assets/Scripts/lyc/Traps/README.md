@@ -76,3 +76,11 @@ DoorFloorImpact 現在檢查移動門上的所有已啟用實體 Collider（門�
 門底到地板的 killFloorDistance 預設 0.3m 規則保留，門抬高時不殺人。每個角色根物件仍只觸發一次死亡／重生，VR 玩家不受影響；連線門沿用 State Authority 判定與既有死亡、擊殺音效 RPC，不需改綁場景或 Prefab。查詢前同步本幀 Transform，門接觸與地板掃描都使用門所在的 PhysicsScene。Enemy Contact Padding 只是一般 Collider 查詢的候選範圍，不是額外的擊殺半徑。
 
 PC 玩家清單在各門之間共用同幀快照，角色位置／尺寸仍在判定當下讀取。實體門 Collider 在 Awake 快取；編輯模式調整原有 Collider 尺寸或縮放不需要重新接線。
+
+### 熊夾與落石繩子抓取
+
+連線版 Bear_trap 的根物件已補上 Rigidbody、Grabbable、控制器／手部互動元件及獨立 GrabArea。NetworkBearTrapGrab 委派給 SDK GrabFreeTransformer，並透過既有 GrabSync 保留 VR 抓取權；通過授權的移動與旋轉由 State Authority 複製給其他玩家。它取代原本根物件的 NetworkTransform，避免兩套位置更新互相覆蓋。Rigidbody 保持 kinematic、不使用重力、不施加投擲速度；放開後保留放置位置。原本的敵人觸發 Collider、閉合、擊殺及 Begin 重設流程保持。
+
+連線版 Rock_trap 的 rope_grabable 下新增 GrabArea/CapsuleCollider，為獨立 Trigger。Radius 預設 1.5（原本實體繩子的 Radius 約 0.5），抓取半徑增加為三倍；保留原實體 Collider、模型尺寸與 Rock_Fall_Trigger。實際距離會跟隨父物件 Scale；目前 MainScene 六組繩子的抓取半徑為 22.5 或 30 cm。可在該 GrabArea 的 Inspector 繼續調整 Radius。
+
+`Tools > Asylum > Repair Trap Grabs` 可重建上述 Prefab 抓取設定；MainScene 的 4 個熊夾與 6 個落石陷阱透過 Prefab 繼承更新。

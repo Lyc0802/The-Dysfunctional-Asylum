@@ -62,6 +62,7 @@
     <Compile Include="Assets\Scripts\lyc\Enemy\Editor\VentFireBuilder.cs" />
     <Compile Include="Assets\Scripts\lyc\Enemy\Editor\EnemyPatrolDemoBuilder.cs" />
     <Compile Include="Assets\Scripts\lyc\Enemy\Editor\EnemyNetworkSetup.cs" />
+    <Compile Include="Assets\Scripts\lyc\Traps\Editor\TrapGrabSetup.cs" />
     <Compile Include="Assets\Editor\CustomHandSetup.cs" />
     <Compile Include="Assets\Shaders\Art shader\Editor\PHD_MakeDirtyCopy.cs" />
     <Compile Include="Assets\Scripts\lyc\Enemy\Editor\RockRoomVerification.cs" />
