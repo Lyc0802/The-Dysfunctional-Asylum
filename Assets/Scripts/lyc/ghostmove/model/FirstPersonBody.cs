@@ -125,6 +125,11 @@ public class FirstPersonBody : MonoBehaviour
                 if (!c.transform.IsChildOf(transform)) { _camera = c; break; }
             }
             if (_camera == null) return; // 鏡頭還沒生成
+
+            // 第一次接手鏡頭：從玩家原點開始算，不繼承上一個角色模型留下的高度（換角色時才不會一直往上疊）
+            if (_camera.transform.parent == transform.parent) _camera.transform.localPosition = Vector3.zero;
+            _extra = Vector3.zero;
+            _lastWritten = Vector3.zero;
         }
 
         Transform cam = _camera.transform;
@@ -139,6 +144,14 @@ public class FirstPersonBody : MonoBehaviour
         if (cur != _lastWritten) _extra = cur;
         _lastWritten = _eyeLocal + _extra;
         cam.localPosition = _lastWritten;
+    }
+
+    // 換角色時這個模型會被刪掉：把鏡頭放回玩家原點，交給下一個模型
+    private void OnDestroy()
+    {
+        if (_camera == null || transform.parent == null) return;
+        Transform cam = _camera.transform;
+        if (cam.parent == transform.parent) cam.localPosition = _extra;
     }
 
     private void Shrink()

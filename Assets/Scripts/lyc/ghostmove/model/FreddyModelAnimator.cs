@@ -17,7 +17,8 @@ public class FreddyModelAnimator : MonoBehaviour
     private static readonly int AttackId = Animator.StringToHash("attack");
 
     private Animator _animator;
-    private readonly MotionSampler _motion = new MotionSampler(); // 取 0.15 秒平均，避免網路 tick 造成抽動
+    // 取 0.1 秒平均就夠濾掉網路 tick 的抖動；不再另外平滑，停下來時動畫才不會拖
+    private readonly MotionSampler _motion = new MotionSampler(0.1f);
     private float _speed;
     private bool _moving;
 
@@ -34,7 +35,7 @@ public class FreddyModelAnimator : MonoBehaviour
         if (dt <= 0f) return;
 
         _motion.Update(transform, dt); // 瞬移不算
-        _speed = Mathf.Lerp(_speed, _motion.Speed, 1f - Mathf.Exp(-8f * dt));
+        _speed = _motion.Speed;
 
         if (!_moving && _speed > moveSpeed) _moving = true;
         else if (_moving && _speed < stopSpeed) _moving = false;
