@@ -315,7 +315,7 @@ MonoBehaviour:
   mouseSensitivity: 0.1
   minPitch: -60
   maxPitch: 60
-  moveSpeed: 6.5
+  moveSpeed: 6
   bobAmplitude: 0.05
   bobFrequency: 0.8
 --- !u!114 &283200129540257090
