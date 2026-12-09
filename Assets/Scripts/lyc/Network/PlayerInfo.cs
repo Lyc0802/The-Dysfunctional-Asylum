@@ -55,6 +55,7 @@ public class PlayerInfo : NetworkBehaviour
     [Networked] private float MotorcycleSpeed { get; set; }
     [Networked] public bool isUsingMonitor { get; set; }
     [Networked] public NetworkBool isUsingMapSkill { get; set; } // Commander 地圖技能開啟中（CommanderBookAnimator 翻書用）
+    [Networked] public float sightDeathPercent { get; set; } // Glitch 被監視器看到的死亡值 0～1（主機 GlitchSightDeath 寫入，GlitchDeathEyeHUD 顯示）
 
     [Networked, OnChangedRender(nameof(OnEnemyCapturedChanged))]
     public NetworkBool EnemyCaptured { get; set; }
