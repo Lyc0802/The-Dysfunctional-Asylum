@@ -25,25 +25,25 @@ Material:
     m_TexEnvs: []
     m_Ints: []
     m_Floats:
-    - _WainscotHeight: 4.3
-    - _StripeWidth: 0.24
     - _FloorHeight: 1
     - _GrimeHeight: 2.5
-    - _StreakAmount: 0.5
-    - _StreakTop: 21
-    - _StreakLength: 12
     - _MoldAmount: 0.35
     - _PeelAmount: 0.3
-    - _StainAmount: 0.15
     - _Smoothness: 0.3
+    - _StainAmount: 0.15
+    - _StreakAmount: 0.5
+    - _StreakLength: 12
+    - _StreakTop: 21
+    - _StripeWidth: 0.24
+    - _WainscotHeight: 1
     m_Colors:
-    - _UpperColor: {r: 0.7977, g: 0.7797, b: 0.6944, a: 1.0000}
-    - _LowerColor: {r: 0.5371, g: 0.5838, b: 0.5838, a: 1.0000}
-    - _StripeColor: {r: 0.2717, g: 0.3318, b: 0.4100, a: 1.0000}
-    - _GrimeColor: {r: 0.1897, g: 0.1680, b: 0.1232, a: 1.0000}
-    - _StreakColor: {r: 0.3811, g: 0.2717, b: 0.1601, a: 1.0000}
-    - _MoldColor: {r: 0.0999, g: 0.1232, b: 0.0785, a: 1.0000}
-    - _PeelColor: {r: 0.4845, g: 0.4731, b: 0.4492, a: 1.0000}
-    - _StainColor: {r: 0.2934, g: 0.0702, b: 0.0507, a: 1.0000}
+    - _GrimeColor: {r: 0.1897, g: 0.168, b: 0.1232, a: 1}
+    - _LowerColor: {r: 0.5371, g: 0.5838, b: 0.5838, a: 1}
+    - _MoldColor: {r: 0.0999, g: 0.1232, b: 0.0785, a: 1}
+    - _PeelColor: {r: 0.4845, g: 0.4731, b: 0.4492, a: 1}
+    - _StainColor: {r: 0.2934, g: 0.0702, b: 0.0507, a: 1}
+    - _StreakColor: {r: 0.3811, g: 0.2717, b: 0.1601, a: 1}
+    - _StripeColor: {r: 0.2717, g: 0.3318, b: 0.41, a: 1}
+    - _UpperColor: {r: 0.7977, g: 0.7797, b: 0.6944, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

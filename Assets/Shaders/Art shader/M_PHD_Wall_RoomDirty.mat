@@ -27,15 +27,15 @@ Material:
     m_Floats:
     - _FloorHeight: 1
     - _GrimeHeight: 2.5
-    - _MoldAmount: 0.426
-    - _PeelAmount: 0.283
+    - _MoldAmount: 0.432
+    - _PeelAmount: 0.233
     - _Smoothness: 0.324
     - _StainAmount: 0.188
     - _StreakAmount: 0.5
-    - _StreakLength: 12
+    - _StreakLength: 1.65
     - _StreakTop: 21
     - _StripeWidth: 0.24
-    - _WainscotHeight: 4.3
+    - _WainscotHeight: 1
     m_Colors:
     - _GrimeColor: {r: 0.1897, g: 0.168, b: 0.1232, a: 1}
     - _LowerColor: {r: 0.5271, g: 0.6097, b: 0.5371, a: 1}
