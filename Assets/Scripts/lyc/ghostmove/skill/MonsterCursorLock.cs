@@ -49,7 +49,7 @@ public class MonsterCursorLock : MonoBehaviour
 
         if (kb != null && kb.escapeKey.wasPressedThisFrame)
             _userUnlocked = true;
-        else if (_userUnlocked && mouse != null && mouse.leftButton.wasPressedThisFrame)
+        else if (_userUnlocked && mouse != null && mouse.rightButton.wasPressedThisFrame)
             _userUnlocked = false;
 
         if (_userUnlocked)

@@ -112,6 +112,7 @@
     <Compile Include="Assets\Scripts\lyc\Player\TransformTunneling.cs" />
     <Compile Include="Assets\Scripts\lyc\ghostmove\skill\GlitchMonitorVisibility.cs" />
     <Compile Include="Assets\Scripts\Map\DoorCutter.cs" />
+    <Compile Include="Assets\Scripts\lyc\Player\BatteryDiplayer.cs" />
     <Compile Include="Assets\Scripts\lyc\Traps\RockTrapRoom.cs" />
     <Compile Include="Assets\Scripts\Map\WallFloorFitTool.cs" />
     <Compile Include="Assets\Scripts\lyc\Traps\VentFire.cs" />
