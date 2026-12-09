@@ -4713,6 +4713,7 @@ MonoBehaviour:
   mButtons:
   - {fileID: 3600232109928662648}
   - {fileID: 5586231658506139594}
+  vehicleSwitchButton: {fileID: 790810702142746998}
   isActivated: 0
   isMActivated: 0
 --- !u!1 &5624097947806893126

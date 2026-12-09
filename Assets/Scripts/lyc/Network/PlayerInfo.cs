@@ -294,6 +294,9 @@ public class PlayerInfo : NetworkBehaviour
     public void SetIsUsingMonitor(bool b)
     {
         ChangeVisibilityOfVehicle(b);
+        if (vrRig == null) return;
+        var buttons = vrRig.GetComponentInChildren<VRButtonController>(true);
+        if (buttons != null) buttons.SetMonitorMode(b);
     }
 
     public void ChangeVisibilityOfVehicle(bool b)
