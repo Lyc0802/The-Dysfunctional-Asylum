@@ -49,7 +49,7 @@ public class CommanderPuppetAnimator : MonoBehaviour
     private Vector3 _bookInArmL, _bookInArmR; // 書在左右手座標裡的位置（靜止時）
     private bool _ready;
 
-    private Vector3 _lastPos;
+    private readonly MotionSampler _motion = new MotionSampler(); // 取 0.15 秒平均，避免網路 tick 造成抽動
     private float _speed, _move, _t;
 
     private void LateUpdate()
@@ -60,13 +60,9 @@ public class CommanderPuppetAnimator : MonoBehaviour
         if (dt <= 0f) return;
         _t += dt;
 
-        // ---- 移動速度（水平位移） ----
-        Vector3 pos = transform.position;
-        Vector3 delta = pos - _lastPos;
-        _lastPos = pos;
-        delta.y = 0f;
-        float raw = delta.magnitude > 2f ? 0f : delta.magnitude / dt; // 瞬移不算
-        _speed = Mathf.Lerp(_speed, raw, 1f - Mathf.Exp(-10f * dt));
+        // ---- 移動速度（水平位移，取一小段時間平均；瞬移不算） ----
+        _motion.Update(transform, dt);
+        _speed = Mathf.Lerp(_speed, _motion.Speed, 1f - Mathf.Exp(-8f * dt));
 
         float target = Mathf.InverseLerp(stopSpeed, fullMoveSpeed, _speed);
         _move = Mathf.Lerp(_move, target, 1f - Mathf.Exp(-blendSharpness * dt));
@@ -144,7 +140,6 @@ public class CommanderPuppetAnimator : MonoBehaviour
             _bookInArmR = _armR.t.InverseTransformPoint(_book.t.position);
         }
 
-        _lastPos = transform.position;
         _ready = true;
         return true;
     }

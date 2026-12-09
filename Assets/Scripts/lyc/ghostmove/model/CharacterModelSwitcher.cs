@@ -8,7 +8,7 @@ using UnityEngine;
 ///    大小、高度、位置都在 Prefab 的 Offset 物件上設定好，要調整直接改 Prefab。
 ///  - 對照表裡沒有的角色（還沒選角）維持原本的膠囊模型（PlayerInfo.prefabPC）。
 ///  - 換模型時把原本的膠囊整個停用，Prefab 直接生成在玩家底下（原點對齊玩家）。
-///  - 自己（本機玩家）的模型一樣把 Renderer 關掉，跟原本 PlayerInfo.SpawnModel 的第一人稱做法相同。
+///  - 自己（本機玩家）的模型：有 FirstPersonBody 就只藏頭等部位（看得到自己的手腳），沒有就整隻關掉 Renderer。
 ///  - 先放靜態模型（沒有動畫）。
 /// 執行期自動建立，不需要放進場景。
 /// </summary>
@@ -113,10 +113,13 @@ public class CharacterModelSwitcher : MonoBehaviour
         // 模型只是外觀：拿掉可能附帶的碰撞，避免影響移動
         foreach (Collider c in model.GetComponentsInChildren<Collider>(true)) c.enabled = false;
 
-        // 自己看不到自己的模型（第一人稱）
+        // 自己（第一人稱）：模型上有 FirstPersonBody 就只藏頭（和設定的部位），低頭看得到下半身和手；
+        // 沒有的話整隻藏起來（原本的做法）
         if (pi.HasInputAuthority)
         {
-            foreach (Renderer r in model.GetComponentsInChildren<Renderer>(true)) r.enabled = false;
+            FirstPersonBody fp = model.GetComponent<FirstPersonBody>();
+            if (fp != null) fp.EnableFirstPerson();
+            else foreach (Renderer r in model.GetComponentsInChildren<Renderer>(true)) r.enabled = false;
         }
 
         st.model = model;

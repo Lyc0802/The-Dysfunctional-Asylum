@@ -90,6 +90,7 @@
     <Compile Include="Assets\Scripts\lyc\Enemy\NetworkEnemy.cs" />
     <Compile Include="Assets\Scripts\lyc\ghostmove\model\CommanderWheelAnimator.cs" />
     <Compile Include="Assets\Scripts\lyc\Vehicle\Wheelchair.cs" />
+    <Compile Include="Assets\Scripts\lyc\ghostmove\model\MotionSampler.cs" />
     <Compile Include="Assets\Scripts\lyc\Network\HandTrackingSync.cs" />
     <Compile Include="Assets\Scripts\lyc\ghostmove\skill\CommanderMapSkill.cs" />
     <Compile Include="Assets\Scripts\Minimap\MinimapController.cs" />
@@ -105,6 +106,7 @@
     <Compile Include="Assets\Scripts\lyc\Enemy\GlitchEnemyVisibility.cs" />
     <Compile Include="Assets\Scripts\lyc\Traps\TrapControlPanel.cs" />
     <Compile Include="Assets\Scripts\lyc\Enemy\CommanderRallyAction.cs" />
+    <Compile Include="Assets\Scripts\lyc\ghostmove\model\FreddyModelAnimator.cs" />
     <Compile Include="Assets\Scripts\lyc\Enemy\EnemyPatrolDemo.cs" />
     <Compile Include="Assets\Scripts\lyc\Traps\VentSnare.cs" />
     <Compile Include="Assets\Scripts\lyc\Network\Traps\NetworkGenerator.cs" />
@@ -145,6 +147,7 @@
     <Compile Include="Assets\MRTK-Keyboard-main\MRTK\SDK\Experimental\NonNativeKeyboard\Scripts\UICollection.cs" />
     <Compile Include="Assets\Scripts\lyc\Enemy\EnemyTestSpawner.cs" />
     <Compile Include="Assets\Scripts\lyc\Player\InputModuleDeviceChecker.cs" />
+    <Compile Include="Assets\Scripts\lyc\ghostmove\model\FirstPersonBody.cs" />
     <Compile Include="Assets\Scripts\lyc\ghostmove\glitch.cs" />
     <Compile Include="Assets\Scripts\lyc\Network\RunnerPeerSettings.cs" />
     <Compile Include="Assets\Scripts\lyc\Traps\Door_slide.cs" />

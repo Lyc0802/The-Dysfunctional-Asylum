@@ -44,8 +44,7 @@ public class CommanderWheelAnimator : MonoBehaviour
     private Wheel[] _casters;
     private bool _ready;
 
-    private Vector3 _lastPos;
-    private float _lastYaw;
+    private readonly MotionSampler _motion = new MotionSampler(); // 取 0.15 秒平均，避免網路 tick 造成抽動
     private float _speed;      // 前進速度（m/s，後退為負）
     private float _yawRate;    // 轉向速度（rad/s，往右轉為正）
 
@@ -57,16 +56,10 @@ public class CommanderWheelAnimator : MonoBehaviour
         if (dt <= 0f) return;
 
         // 用整台輪椅的實際位移與轉向來算（網路同步的位置，所有玩家一致）
-        Vector3 pos = transform.position;
-        float yaw = transform.eulerAngles.y;
-        Vector3 delta = pos - _lastPos;
-        float rawSpeed = Vector3.Dot(delta, transform.forward) / dt;
-        float rawYaw = Mathf.DeltaAngle(_lastYaw, yaw) * Mathf.Deg2Rad / dt;
-        _lastPos = pos;
-        _lastYaw = yaw;
-
-        // 瞬移（例如復活傳送）不要讓輪子狂轉
-        if (delta.magnitude > 2f) { rawSpeed = 0f; rawYaw = 0f; }
+        // 取一小段時間的平均（MotionSampler），瞬移也已排除
+        _motion.Update(transform, dt);
+        float rawSpeed = _motion.ForwardSpeed;
+        float rawYaw = _motion.YawRate;
 
         float k = 1f - Mathf.Exp(-smoothing * dt);
         _speed = Mathf.Lerp(_speed, rawSpeed, k);
@@ -111,8 +104,6 @@ public class CommanderWheelAnimator : MonoBehaviour
         }
         _casters = list.ToArray();
 
-        _lastPos = transform.position;
-        _lastYaw = transform.eulerAngles.y;
         _ready = true;
         return true;
     }
