@@ -59,6 +59,7 @@
     <Compile Include="Assets\Scripts\lyc\Enemy\VentTransitionAudio.cs" />
     <Compile Include="Assets\Scripts\lyc\Traps\bear_trap_trigger.cs" />
     <Compile Include="Assets\Scripts\lyc\ghostmove\Freddy.cs" />
+    <Compile Include="Assets\Scripts\lyc\Enemy\GameEventAudio.cs" />
     <Compile Include="Assets\Scripts\lyc\Enemy\EnemyTimedAction.cs" />
     <Compile Include="Assets\Scripts\lyc\Network\GrabSync.cs" />
     <Compile Include="Assets\Scripts\lyc\Vehicle\WheelchairWheel.cs" />
@@ -115,6 +116,7 @@
     <Compile Include="Assets\Scripts\lyc\Traps\VentSnare.cs" />
     <Compile Include="Assets\Scripts\lyc\Network\Traps\NetworkGenerator.cs" />
     <Compile Include="Assets\Scripts\lyc\Player\MultiAxisRotateTransformer.cs" />
+    <Compile Include="Assets\Scripts\lyc\Enemy\GameEventAudioSettings.cs" />
     <Compile Include="Assets\Scripts\lyc\Player\TransformTunneling.cs" />
     <Compile Include="Assets\Scripts\lyc\ghostmove\skill\GlitchMonitorVisibility.cs" />
     <Compile Include="Assets\Scripts\Map\DoorCutter.cs" />

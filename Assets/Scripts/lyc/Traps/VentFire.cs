@@ -138,7 +138,12 @@ public class VentFire : MonoBehaviour
         }
         foreach (var enemy in enemies) if (enemy != null) enemy.DieAndRespawn();
         var manager = GameManager.Instance;
-        foreach (var player in players) if (player != null && manager != null) manager.TryKillPlayerFromTrap(player);
+        foreach (var player in players)
+        {
+            if (player == null || manager == null) continue;
+            if (player.Device == DeviceType.PC) EnemyDeathRespawn.ForPlayer(player)?.DieAndRespawn();
+            else manager.TryKillPlayerFromTrap(player);
+        }
         foreach (var target in localPlayers)
         {
             if (target == null || !target.CanBeCaptured) continue;

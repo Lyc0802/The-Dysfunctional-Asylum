@@ -166,12 +166,17 @@ public class GameManager : NetworkBehaviour
 
     public float MaxBattery => maxBattery;
 
-    public bool TryKillPlayerFromTrap(PlayerInfo player)
+    public bool CanKillPlayerFromTrap(PlayerInfo player)
     {
         if (Object == null || !Object.IsValid || !HasStateAuthority || player == null ||
             player.Object == null || !player.Object.IsValid || !player.HasStateAuthority || player.Runner != Runner || player.EnemyCaptured) return false;
-        var spawn = player.Device == DeviceType.VR ? vrSpawnPoint : player.Device == DeviceType.PC ? pcSpawnPoint : null;
-        if (spawn == null) return false;
+        return player.Device == DeviceType.VR ? vrSpawnPoint != null : player.Device == DeviceType.PC && pcSpawnPoint != null;
+    }
+
+    public bool TryKillPlayerFromTrap(PlayerInfo player)
+    {
+        if (!CanKillPlayerFromTrap(player)) return false;
+        var spawn = player.Device == DeviceType.VR ? vrSpawnPoint : pcSpawnPoint;
         player.SetEnemyCaptured(true);
         try
         {
@@ -195,8 +200,13 @@ public class GameManager : NetworkBehaviour
     {
         if (!HasStateAuthority) return;
 
+        bool hadPower = currentBattery > 0f;
         currentBattery = Mathf.Clamp(value, 0f, maxBattery);
+        if (hadPower && currentBattery <= 0f) RPC_PlayPowerDown();
     }
+
+    [Rpc(RpcSources.StateAuthority, RpcTargets.All)]
+    private void RPC_PlayPowerDown() => Asylum.Enemies.GameEventAudio.PlayPowerDown();
 
     public void AddBattery(float amount)
     {

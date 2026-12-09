@@ -72,10 +72,10 @@ public class VentSnare : MonoBehaviour
     private void Contact(Collider other)
     {
         if (!Ready || other == null || !other.enabled) return;
-        var brain = other.GetComponentInParent<EnemyPatrolBrain>();
+        var death = EnemyDeathRespawn.FromCollider(other);
         // Reject queued physics contacts after an enemy has already teleported back to spawn.
-        if (brain != null && Physics.ComputePenetration(trigger, trigger.transform.position, trigger.transform.rotation,
-            other, other.transform.position, other.transform.rotation, out _, out _)) Kill(brain);
+        if (death != null && Physics.ComputePenetration(trigger, trigger.transform.position, trigger.transform.rotation,
+            other, other.transform.position, other.transform.rotation, out _, out _)) Kill(death);
     }
     private bool Ready => IsOpen && trigger != null && trigger.enabled && trigger.isTrigger;
     private static bool CanKill(EnemyPatrolBrain brain)
@@ -84,13 +84,14 @@ public class VentSnare : MonoBehaviour
         var network = brain.GetComponentInParent<NetworkObject>();
         return network == null || !network.IsValid || network.HasStateAuthority;
     }
-    private bool Kill(EnemyPatrolBrain brain)
+    private bool Kill(EnemyPatrolBrain brain) => Kill(brain != null ? brain.GetComponent<EnemyDeathRespawn>() : null);
+    private bool Kill(EnemyDeathRespawn death)
     {
-        if (!Ready || processing || !CanKill(brain)) return false;
+        if (!Ready || processing || death == null || !death.CanRespawn ||
+            death.gameObject.scene.GetPhysicsScene() != gameObject.scene.GetPhysicsScene()) return false;
         processing = true;
         try
         {
-            var death = brain.GetComponent<EnemyDeathRespawn>();
             int before = death.DeathCount;
             bool respawned = death.DieAndRespawn();
             bool killed = respawned || death.DeathCount != before;

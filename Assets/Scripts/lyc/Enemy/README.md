@@ -218,3 +218,11 @@ EnemyDeathRespawn 提供 onDeath／onRespawn 事件。現在的實際流程為�
 在 `Assets/Resources/Audio/EnemyMovementAudio.asset` 調整音量、一般敵人的可聽距離及 Glitch 的三段距離。預設 Freddy、Commander 最遠 15m；Glitch 為 close `[0,3)`、mid `[3,8)`、far `[8,18)`，18m 起停止。距離以敵人音源到本機有效 AudioListener 計算，採用單一循環 3D AudioSource，換段先停止舊片段，無交叉淡化或三個並行音源。三段共用衰減曲線，邊界不會因各段獨立衰減而歸零；Inspector 會維持三個界線遞增。
 
 五個音檔由提供的 enemy_footsteps 資料夾原樣複製，對應 freddy_walk、better_wheel_chair、close／mid／far。重新建立敵人 prefab 後，可執行 `Tools > Asylum > Set Up Enemy Movement Audio` 補綁；已有音效設定資產時保留自訂值。
+
+### 遊戲事件 2D 音效
+
+`Assets/Resources/Audio/GameEventAudio.asset` 可調整 jumpscare／powerdown 的音檔與各自音量（預設 0.8）。來源為提供的 `Mapbot_jumpscare.ogg` 與 `powerdown.wav`，原樣複製到 `Assets/SFX/GameEvents`。`Tools > Asylum > Set Up Game Event Audio` 可建立缺少的設定資產，不覆蓋既有自訂值。
+
+PC 與 AI Glitch 共用的本機 Jumpscare 協程，在轉頭結束、開始貼臉驚嚇時播放一次 Mapbot 音效。既有 `HasInputAuthority` 與本機 VR Rig 檢查保證只有受害玩家執行；旁觀者／攻擊者不會播放這個 2D 音效。獨立測試攝影機也沿用同一協程。
+
+電量的正常寫入集中在 `GameManager.SetBattery`／`AddBattery`。主機將電量由正值改成零時，以 StateAuthority → All RPC 讓每端播放一次 powerdown；維持零、繼續扣電、正常充電或重設回合電量不會重播，充電後再次耗盡才再觸發。RPC 不重播給事後加入的玩家。兩種聲音都是本機單次 2D AudioSource，不隨距離衰減、不送入 3D 空間化／Reverb Zone，播放後自行清除。

@@ -54,6 +54,7 @@
     <Compile Include="Assets\Scripts\lyc\Enemy\Editor\EnemyMenuSetup.cs" />
     <Compile Include="Assets\TutorialInfo\Scripts\Editor\ReadmeEditor.cs" />
     <Compile Include="Assets\Scripts\lyc\Traps\Editor\DoorImpactSetup.cs" />
+    <Compile Include="Assets\Scripts\lyc\Enemy\Editor\GameEventAudioSetup.cs" />
     <Compile Include="Assets\Editor\CustomHandVisualEditor.cs" />
     <Compile Include="Assets\Scripts\lyc\Enemy\Editor\TrapControlPanelBuilder.cs" />
     <Compile Include="Assets\Scripts\lyc\Enemy\Editor\EnemyPatrolPlayVerification.cs" />
