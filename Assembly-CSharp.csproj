@@ -198,6 +198,7 @@
     <None Include="Assets\TextMesh Pro\Shaders\TMP_Bitmap.shader" />
     <None Include="Assets\Shaders\Art shader\PHD_Noise.hlsl" />
     <None Include="Assets\Shaders\Art shader\PHD_DirtyWainscot.shader" />
+    <None Include="Assets\texture\PUTrack\README.txt" />
     <None Include="Assets\TextMesh Pro\Shaders\TMPro_Mobile.cginc" />
     <None Include="Assets\Shaders\Art shader\PH_Emissive.shader" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF SSD.shader" />
