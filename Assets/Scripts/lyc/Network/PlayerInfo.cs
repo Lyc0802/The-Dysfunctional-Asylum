@@ -360,25 +360,22 @@ public class PlayerInfo : NetworkBehaviour
         {
             case PCPlayerCharacter.Commander:
                 if (commander == null) break;
+                commander.Look(input.Look, HasInputAuthority);
                 commander.Drive(input.Move, Runner.DeltaTime);
-                if (HasInputAuthority)
-                    commander.Look(input.Look);
                 break;
             case PCPlayerCharacter.Glitch:
                 if (glitch == null) break;
+                glitch.Look(input.Look, HasInputAuthority);
                 glitch.Move(input.Move, Runner.DeltaTime);
-                if (HasInputAuthority)
-                    glitch.Look(input.Look);
                 break;
             case PCPlayerCharacter.Freddy:
             case PCPlayerCharacter.Unknown:
             default:
                 if (freddy == null) break;
+                freddy.Look(input.Look, HasInputAuthority);
                 freddy.Move(input.Move, Runner.DeltaTime);
-                if (HasInputAuthority)
-                    freddy.Look(input.Look);
                 break;
-        }        
+        }
     }
 
     private void UpdateVR(PlayerInputData input)

@@ -25,7 +25,7 @@ public class Commander : MonoBehaviour
         motor = GetComponent<VehicleCharacterMotor>();
     }
 
-    public void Look(Vector2 delta)
+    public void Look(Vector2 delta, bool _)
     {
         if (cameraPivot == null) return;
 

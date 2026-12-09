@@ -43,7 +43,7 @@ public class Glitch : MonoBehaviour
         if (mouse != null && mouse.leftButton.wasPressedThisFrame) LockCursor(true);
 
         if (mouse != null && Cursor.lockState == CursorLockMode.Locked)
-            Look(mouse.delta.ReadValue());
+            Look(mouse.delta.ReadValue(), true);
 
         Vector2 moveInput = Vector2.zero;
         if (kb != null)
@@ -58,14 +58,18 @@ public class Glitch : MonoBehaviour
         Hover();
     }
 
-    public void Look(Vector2 delta)
+    public void Look(Vector2 delta, bool updateCamera)
     {
         Vector2 d = delta * mouseSensitivity;
-        headYaw += d.x;
-        pitch = Mathf.Clamp(pitch - d.y, minPitch, maxPitch);
 
-        transform.rotation = Quaternion.Euler(0f, headYaw, 0f);         // 身體左右轉，每幀直接跟上滑鼠
-        cameraPivot.localRotation = Quaternion.Euler(pitch, 0f, 0f);    // 頭只上下看
+        headYaw = transform.eulerAngles.y + d.x;
+        transform.rotation = Quaternion.Euler(0f, headYaw, 0f);
+
+        if (updateCamera && cameraPivot != null)
+        {
+            pitch = Mathf.Clamp(pitch - d.y, minPitch, maxPitch);
+            cameraPivot.localRotation = Quaternion.Euler(pitch, 0f, 0f);
+        }
     }
 
     public void Move(Vector2 move, float dt)
