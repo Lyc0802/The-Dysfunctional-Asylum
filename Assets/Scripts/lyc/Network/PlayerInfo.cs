@@ -361,13 +361,13 @@ public class PlayerInfo : NetworkBehaviour
             case PCPlayerCharacter.Commander:
                 if (commander == null) break;
                 commander.Drive(input.Move, Runner.DeltaTime);
-                if (HasInputAuthority && Runner.IsForward)
+                if (HasInputAuthority)
                     commander.Look(input.Look);
                 break;
             case PCPlayerCharacter.Glitch:
                 if (glitch == null) break;
                 glitch.Move(input.Move, Runner.DeltaTime);
-                if (HasInputAuthority && Runner.IsForward)
+                if (HasInputAuthority)
                     glitch.Look(input.Look);
                 break;
             case PCPlayerCharacter.Freddy:
@@ -375,7 +375,7 @@ public class PlayerInfo : NetworkBehaviour
             default:
                 if (freddy == null) break;
                 freddy.Move(input.Move, Runner.DeltaTime);
-                if (HasInputAuthority && Runner.IsForward)
+                if (HasInputAuthority)
                     freddy.Look(input.Look);
                 break;
         }        
