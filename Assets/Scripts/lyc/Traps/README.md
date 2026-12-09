@@ -8,9 +8,9 @@ VR 玩家不受傷，也不會被方塊擋住。AI 與 PC 操控的敵人接觸�
 
 - 本機：`Assets/Prefabs/Traps/vent_snare.prefab`，使用 `VentSnare`。
 - 連線：`Assets/Prefabs/Network/Traps/vent_snare - Network.prefab`，開關綁定 `NetworkVentSnare`。
-- MainScene 的五個通風管各已放置一個連線版 `vent_snare`，全部預設關閉；位於入口傳送後至第一個管內轉折／出口前的直線中段。Vent3 放在上層直線段。
+- MainScene 的五個通風管各已放置一個連線版 `vent_snare`，全部預設關閉；位於入口傳送後至第一個管內轉折／出口前的直線中段。新版五條 L 型通道均以入口落點與第一個 AI 轉角的中點定位，擋板法線沿行進方向。
 
-根物件以方塊底部為定位點。方塊／Trigger 預設寬 1.8m、高 2.8m、厚 0.12m，使用既有金屬材質。可調整根物件 Scale，一起縮放外觀與判定範圍；選取根物件可看到機關範圍 Gizmo。`Start Open` 決定進入 Play 時是否已開啟。
+根物件以通道地板為定位點。Prefab 方塊／Trigger 預設寬 1.8m、高 2.8m、厚 0.12m，使用既有金屬材質；MainScene 已適配為寬 1.9m、高 2.9m、厚 0.12m，與 2m × 3m 的管內四周各留 5cm。`Install Vent Snares in MainScene` 會重新定位及調整既有擋板，並保留機關與面板的引用。可調整根物件 Scale，一起縮放外觀與判定範圍；選取根物件可看到機關範圍 Gizmo。`Start Open` 決定進入 Play 時是否已開啟。
 
 ## 未來控制面板的接口
 
@@ -29,7 +29,7 @@ MainScene 使用連線版，請綁定 `NetworkVentSnare` 的方法。該元件�
 
 一般碰撞使用 OnTriggerEnter／Stay，並確認目前仍重疊，避免重生後的舊物理事件重複擊殺。現有 AI 在 Vent 狀態直接移動 Transform，所以 `EnemyPatrolBrain.UpdateVent` 另在每次管內移動前掃過 CapsuleCollider 的完整路段，處理高速穿過薄板及開啟時已站在機關內的情況；傳送點的瞬移不會被當成連續移動掃過。沒有啟用機關時不執行物理掃描。
 
-Editor 選單：`Tools > Asylum > Create Vent Snare Prefabs` 建立缺少的 Prefab；`Install Vent Snares in MainScene` 補回各通風管的機關，保留已存在的實例與 Prefab 設定。
+Editor 選單：`Tools > Asylum > Create Vent Snare Prefabs` 建立缺少的 Prefab；`Install Vent Snares in MainScene` 補回缺少的機關，並更新既有機關的位置、朝向與寬高；保留原實例、開關設定及事件綁定。
 
 實作參照 Unity 6000.3 的 [PhysicsScene.CapsuleCast](https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/physicsscene/capsulecast)、[Physics.ComputePenetration](https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/physics/computepenetration) 與 [OnTrigger events](https://docs.unity.com/en-us/engine/6000.3/manual/physics-section/physics-overview/collision-section/collider-interactions/ontrigger)。
 
@@ -41,15 +41,15 @@ Editor 選單：`Tools > Asylum > Create Vent Snare Prefabs` 建立缺少的 Pre
 
 - 本機 Prefab：`Assets/Prefabs/Traps/vent_fire.prefab`，使用 `VentFire`。
 - 連線 Prefab：`Assets/Prefabs/Network/Traps/vent_fire - Network.prefab`，使用 `NetworkVentFire`。
-- MainScene 五條管道各已安裝一個連線版，預設未啟動。Vent3 的下層落差直井也包含在內。各管分開判定，不依所有管道共用的房間 0 判定。
+- MainScene 五條管道各已安裝一個連線版，預設未啟動。新版每條 L 型通道都依 `Floor A/B` 與 `Ceiling A/B` 分成兩段傷害範圍與火焰，涵蓋轉角及出口；Vent3 已移除舊版下層直井範圍。各管分開判定，不依所有管道共用的房間 0 判定。
 
 其他 UnityEvent 可綁定 **NetworkVentFire.Fire()**（或 `Open()`、`SetOpen(true)`）。布林開關的 false 不會中止已開始的一輪。沒有 Runner 時可用同一接口在 Play Mode 本機測試；元件右上角也有 `Fire Burst (Play Mode)`。連線時請綁 NetworkVentFire，而非底下的 VentFire，以確保請求與計時經 State Authority 同步。需要計入面板耗電時，應經過 TrapControlPanel.Press，而非直接呼叫機關。
 
-根物件位於管道上層地面高度。`Regions` 指向子物件的 BoxCollider，定義管內範圍；這些 Collider 刻意停用，不影響通行，也不依賴 Trigger 事件。可以調整其 Transform／Size 以配合管道，粒子的發射範圍會在啟動時跟隨對應 BoxCollider；新增範圍時也要將該物件的 ParticleSystem 加入 `Flames`。根物件 Scale 會同時影響判定與火焰。選取機關可看橘色範圍線。
+根物件位於管道第一段地面高度。`Regions` 指向子物件的 BoxCollider，定義管內範圍；這些 Collider 刻意停用，不影響通行，也不依賴 Trigger 事件。可以調整其 Transform／Size 以配合管道，粒子的發射範圍會在啟動時跟隨對應 BoxCollider；新增範圍時也要將該物件的 ParticleSystem 加入 `Flames`。根物件 Scale 會同時影響判定與火焰。選取機關可看橘色範圍線。
 
 火焰使用本專案的 URP 粒子 Shader／材質。`onStarted`、`onFinished` 可接提示與音效，onFinished 會在死亡判定後發出。連線版使用 TickTimer，遠端中途加入只呈現剩餘火焰，不重播已結束的傷害；正式玩家與連線 AI 由 State Authority 處理死亡；獨立測試的本機 AI 維持原有死亡重生流程。
 
-Editor 選單 `Tools > Asylum > Create Vent Fire Prefabs` 建立缺少的 Prefab；`Install Vent Fires in MainScene` 依目前管道的地板、牆與天花板補上範圍，保留已存在的機關。之後改動管道幾何時須同步調整 Regions。
+Editor 選單 `Tools > Asylum > Create Vent Fire Prefabs` 建立缺少的 Prefab；`Install Vent Fires in MainScene` 依目前管道的地板與天花板重建範圍，會更新既有機關、移除不再使用的區域，保留原機關與面板引用。粒子發射量、起始爆發數量與最大粒子數會依各段體積配置，長通道不再沿用短通道的 600/s 上限。之後改動管道幾何時可重新執行這兩個 Install 選單。
 
 MainScene 的 Room 10 總控制面板已連接全部 8 扇門、6 個落石陷阱與五組擋板／火焰。門拉桿向下關門、向上開門；落石按鈕升起石頭並啟動 10 秒觸發窗口。配置與擴充方式見同目錄 `ControlPanel.md`。
 

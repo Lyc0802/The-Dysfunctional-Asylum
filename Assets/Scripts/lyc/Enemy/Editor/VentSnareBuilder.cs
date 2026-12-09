@@ -26,14 +26,31 @@ namespace Asylum.Enemies.Editor
             foreach (var point in UnityEngine.Object.FindObjectsByType<EnemyPatrolPoint>(FindObjectsSortMode.None).Where(p => p.IsVent && p.UsesPortals))
             {
                 var parent = point.exitPortal.transform.parent;
-                if (parent.GetComponentInChildren<VentSnare>(true) != null) continue;
+                var interior = VentFireBuilder.ReadPipeInteriors(parent)[0];
                 Vector3 start = point.entrancePortal.destination.position;
                 Vector3 end = point.ventRoute.Length > 0 ? point.ventRoute[0].position : point.exitPortal.AIStandingPosition;
                 Vector3 forward = end - start;
+                forward.y = 0;
                 if (forward.sqrMagnitude < .001f) throw new InvalidOperationException("Vent has no corridor segment: " + point.id);
-                var instance = (GameObject)PrefabUtility.InstantiatePrefab(prefab, parent);
+                var snare = parent.GetComponentInChildren<VentSnare>(true);
+                var instance = snare != null ? snare.gameObject : (GameObject)PrefabUtility.InstantiatePrefab(prefab, parent);
                 instance.name = "vent_snare";
-                instance.transform.SetPositionAndRotation((start + end) * .5f, Quaternion.LookRotation(forward.normalized, Vector3.up));
+                Vector3 localForward = parent.InverseTransformDirection(forward).normalized;
+                Vector3 position = parent.InverseTransformPoint((start + end) * .5f);
+                position.y = interior.min.y;
+                instance.transform.localPosition = position;
+                instance.transform.localRotation = Quaternion.LookRotation(localForward, Vector3.up);
+                instance.transform.localScale = Vector3.one;
+                var box = instance.GetComponent<BoxCollider>();
+                float width = Mathf.Abs(localForward.x) > Mathf.Abs(localForward.z) ? interior.size.z : interior.size.x;
+                box.size = new Vector3(Mathf.Max(.1f, width - .1f), Mathf.Max(.1f, interior.size.y - .1f), .12f);
+                box.center = Vector3.up * (box.size.y * .5f + .05f);
+                var visual = instance.transform.Find("Block");
+                if (visual == null) throw new InvalidOperationException("Missing snare block: " + parent.name);
+                visual.localPosition = box.center; visual.localScale = box.size;
+                PrefabUtility.RecordPrefabInstancePropertyModifications(instance.transform);
+                PrefabUtility.RecordPrefabInstancePropertyModifications(box);
+                PrefabUtility.RecordPrefabInstancePropertyModifications(visual);
             }
             EditorSceneManager.SaveScene(scene); AssetDatabase.SaveAssets();
         }
