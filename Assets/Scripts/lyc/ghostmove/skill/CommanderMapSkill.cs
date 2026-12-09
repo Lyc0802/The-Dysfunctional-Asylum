@@ -110,6 +110,21 @@ public class CommanderMapSkill : MonoBehaviour
     [SerializeField] private Color propColor = new Color(0.38f, 0.38f, 0.42f, 1f);
     [SerializeField] private Color wallColor = new Color(0.85f, 0.88f, 0.92f, 1f);
 
+    [Header("Style")]
+    [SerializeField] private Color panelColor = new Color(0.07f, 0.06f, 0.05f, 0.93f);
+    [Tooltip("指揮官地圖的主題色（金色，和卷軸圖示一致）")]
+    [SerializeField] private Color accentColor = new Color(1f, 0.8f, 0.35f, 1f);
+    [SerializeField] private Color textColor = new Color(0.94f, 0.92f, 0.88f, 0.95f);
+    [SerializeField] private Color hintColor = new Color(0.7f, 0.66f, 0.6f, 0.9f);
+    [Tooltip("開地圖時背景變暗的程度")]
+    [SerializeField] private float bigMapDim = 0.6f;
+    [SerializeField] private float cornerRadius = 16f;
+    [SerializeField] private float padding = 10f;
+    [SerializeField] private float headerHeight = 34f;
+    [SerializeField] private float footerHeight = 44f;
+    [Tooltip("右側資訊欄寬度（監視器 / 怪物清單放這裡，不蓋到地圖）")]
+    [SerializeField] private float sidebarWidth = 230f;
+
     /// <summary>地圖技能開啟中：RunnerPeerSettings 會把移動 / 視角輸入歸零。</summary>
     public static bool BlocksMovement { get; private set; }
 
@@ -119,7 +134,16 @@ public class CommanderMapSkill : MonoBehaviour
     private RectTransform _frame;
     private RectTransform _mapRoot;
     private RawImage _mapImage;
-    private RectTransform _arrow;
+    private RectTransform _arrow;      // 箭頭（白色描邊，位置 / 旋轉都設在這個）
+    private RectTransform _arrowInner; // 箭頭本體（黃色）
+    private Image _dim;
+    private Text _titleLabel;
+    private Text _hintLabel;
+    private Text _northLabel;
+    private RectTransform _statusCard;
+    private Texture2D _roundTexture;
+    private Sprite _roundSprite;
+    private float _mapPx;              // 地圖本身（正方形）的像素邊長
     private Text _scaleLabel;
     private Text _statusLabel;
     private Texture2D _mapTexture;
@@ -188,6 +212,7 @@ public class CommanderMapSkill : MonoBehaviour
 
         bool visible = _isBig;
         _frame.gameObject.SetActive(visible);
+        if (_dim != null) _dim.gameObject.SetActive(visible);
         SetOriginalMinimapHidden(visible);
         UpdateHint();
 
@@ -234,22 +259,83 @@ public class CommanderMapSkill : MonoBehaviour
         _canvas.renderMode = RenderMode.ScreenSpaceOverlay;
         _canvas.sortingOrder = 200; // 蓋在原本小地圖（100）之上
 
-        // 外框（小地圖在右上角；按 M 後移到畫面中央並放大）
-        var frameGo = new GameObject("Frame", typeof(RectTransform), typeof(Image));
+        _circleTexture = CreateCircleTexture(64);
+        _roundTexture = CreateRoundedTexture(64, 16);
+        _roundSprite = Sprite.Create(_roundTexture, new Rect(0, 0, 64, 64), new Vector2(0.5f, 0.5f), 100f,
+            0, SpriteMeshType.FullRect, new Vector4(16, 16, 16, 16));
+
+        // 開地圖時整個畫面變暗
+        var dimGo = new GameObject("Dim", typeof(RectTransform), typeof(Image));
+        dimGo.transform.SetParent(canvasGo.transform, false);
+        StretchFull((RectTransform)dimGo.transform, Vector2.zero, Vector2.zero);
+        _dim = dimGo.GetComponent<Image>();
+        _dim.color = new Color(0f, 0f, 0f, bigMapDim);
+        _dim.raycastTarget = false;
+
+        // 外框：金色細邊 + 深色圓角面板 + 陰影（畫面中央）
+        var frameGo = new GameObject("Frame", typeof(RectTransform), typeof(Image), typeof(Shadow));
         frameGo.transform.SetParent(canvasGo.transform, false);
         _frame = (RectTransform)frameGo.transform;
         var frameImg = frameGo.GetComponent<Image>();
-        frameImg.color = new Color(1f, 1f, 1f, 0.9f);
-        frameImg.raycastTarget = false;
+        SetupRounded(frameImg, cornerRadius);
+        frameImg.color = new Color(accentColor.r, accentColor.g, accentColor.b, 0.7f);
+        var shadow = frameGo.GetComponent<Shadow>();
+        shadow.effectColor = new Color(0f, 0f, 0f, 0.65f);
+        shadow.effectDistance = new Vector2(4f, -6f);
+
+        var panelGo = new GameObject("Panel", typeof(RectTransform), typeof(Image));
+        panelGo.transform.SetParent(frameGo.transform, false);
+        StretchFull((RectTransform)panelGo.transform, new Vector2(2f, 2f), new Vector2(-2f, -2f));
+        var panelImg = panelGo.GetComponent<Image>();
+        SetupRounded(panelImg, cornerRadius - 2f);
+        panelImg.color = panelColor;
+
+        // 標題列：左「戰術地圖」，右顯示範圍
+        _titleLabel = CreateText(panelGo.transform, "Title", 20, TextAnchor.MiddleLeft);
+        _titleLabel.fontStyle = FontStyle.Bold;
+        _titleLabel.color = accentColor;
+        _titleLabel.text = "戰術地圖";
+        var titleRt = _titleLabel.rectTransform;
+        titleRt.anchorMin = new Vector2(0f, 1f);
+        titleRt.anchorMax = new Vector2(1f, 1f);
+        titleRt.pivot = new Vector2(0.5f, 1f);
+        titleRt.offsetMin = new Vector2(padding + 4f, -headerHeight);
+        titleRt.offsetMax = new Vector2(-padding, 0f);
+
+        _scaleLabel = CreateText(panelGo.transform, "ScaleLabel", 15, TextAnchor.MiddleRight);
+        _scaleLabel.color = textColor;
+        var scaleRt = _scaleLabel.rectTransform;
+        scaleRt.anchorMin = new Vector2(0f, 1f);
+        scaleRt.anchorMax = new Vector2(1f, 1f);
+        scaleRt.pivot = new Vector2(0.5f, 1f);
+        scaleRt.offsetMin = new Vector2(padding, -headerHeight);
+        scaleRt.offsetMax = new Vector2(-padding - 4f, 0f);
+
+        // 標題下的分隔線
+        var lineGo = new GameObject("HeaderLine", typeof(RectTransform), typeof(Image));
+        lineGo.transform.SetParent(panelGo.transform, false);
+        var lineRt = (RectTransform)lineGo.transform;
+        lineRt.anchorMin = new Vector2(0f, 1f);
+        lineRt.anchorMax = new Vector2(1f, 1f);
+        lineRt.pivot = new Vector2(0.5f, 0.5f);
+        lineRt.offsetMin = new Vector2(padding, -headerHeight - 0.5f);
+        lineRt.offsetMax = new Vector2(-padding, -headerHeight + 0.5f);
+        var lineImg = lineGo.GetComponent<Image>();
+        lineImg.color = new Color(accentColor.r, accentColor.g, accentColor.b, 0.35f);
+        lineImg.raycastTarget = false;
+
+        // 地圖區：圓角遮罩（Mask）裡放地圖貼圖
+        var maskGo = new GameObject("MapMask", typeof(RectTransform), typeof(Image), typeof(Mask));
+        maskGo.transform.SetParent(panelGo.transform, false);
+        StretchFull((RectTransform)maskGo.transform, new Vector2(padding, footerHeight), new Vector2(-padding * 2f - sidebarWidth, -headerHeight - 6f));
+        SetupRounded(maskGo.GetComponent<Image>(), Mathf.Max(2f, cornerRadius - padding));
+        maskGo.GetComponent<Mask>().showMaskGraphic = false;
 
         // 地圖畫面（RectMask2D 讓超出範圍的標記被裁掉）
         var mapGo = new GameObject("Map", typeof(RectTransform), typeof(RawImage), typeof(RectMask2D));
-        mapGo.transform.SetParent(frameGo.transform, false);
+        mapGo.transform.SetParent(maskGo.transform, false);
         var mapRt = (RectTransform)mapGo.transform;
-        mapRt.anchorMin = Vector2.zero;
-        mapRt.anchorMax = Vector2.one;
-        mapRt.offsetMin = new Vector2(borderThickness, borderThickness);
-        mapRt.offsetMax = new Vector2(-borderThickness, -borderThickness);
+        StretchFull(mapRt, Vector2.zero, Vector2.zero);
         _mapImage = mapGo.GetComponent<RawImage>();
         _mapImage.texture = _mapTexture;
         _mapImage.raycastTarget = false;
@@ -258,48 +344,78 @@ public class CommanderMapSkill : MonoBehaviour
         // 使用中房間的高亮層（疊在地圖上，與地圖使用相同 uvRect）
         var roomGo = new GameObject("UsedRoomHighlight", typeof(RectTransform), typeof(RawImage));
         roomGo.transform.SetParent(mapGo.transform, false);
-        var roomRt = (RectTransform)roomGo.transform;
-        roomRt.anchorMin = Vector2.zero;
-        roomRt.anchorMax = Vector2.one;
-        roomRt.offsetMin = Vector2.zero;
-        roomRt.offsetMax = Vector2.zero;
+        StretchFull((RectTransform)roomGo.transform, Vector2.zero, Vector2.zero);
         _roomImage = roomGo.GetComponent<RawImage>();
         _roomImage.texture = _roomTexture;
         _roomImage.raycastTarget = false;
         _roomImage.enabled = false;
         _roomMonitorIndex = -1;
 
-        _circleTexture = CreateCircleTexture(64);
-
-        // 玩家箭頭（固定在地圖中央，北方朝上，依玩家面向旋轉）
+        // 玩家箭頭（白色描邊 + 黃色箭頭；依輪椅車身朝向旋轉）
         _arrowTexture = CreateArrowTexture(64);
         var arrowGo = new GameObject("PlayerArrow", typeof(RectTransform), typeof(RawImage));
         arrowGo.transform.SetParent(mapGo.transform, false);
         _arrow = (RectTransform)arrowGo.transform;
         _arrow.anchorMin = _arrow.anchorMax = _arrow.pivot = new Vector2(0.5f, 0.5f);
         _arrow.anchoredPosition = Vector2.zero;
-        var arrowImg = arrowGo.GetComponent<RawImage>();
+        var outlineImg = arrowGo.GetComponent<RawImage>();
+        outlineImg.texture = _arrowTexture;
+        outlineImg.color = Color.white;
+        outlineImg.raycastTarget = false;
+
+        var innerGo = new GameObject("Inner", typeof(RectTransform), typeof(RawImage));
+        innerGo.transform.SetParent(arrowGo.transform, false);
+        _arrowInner = (RectTransform)innerGo.transform;
+        _arrowInner.anchorMin = _arrowInner.anchorMax = _arrowInner.pivot = new Vector2(0.5f, 0.5f);
+        _arrowInner.anchoredPosition = new Vector2(0f, -1f);
+        var arrowImg = innerGo.GetComponent<RawImage>();
         arrowImg.texture = _arrowTexture;
         arrowImg.color = playerArrowColor;
         arrowImg.raycastTarget = false;
 
-        // 監視器狀態清單（大地圖左上角）
-        _statusLabel = CreateText(mapGo.transform, "MonitorStatus", 15, TextAnchor.UpperLeft);
-        var statusRt = _statusLabel.rectTransform;
-        statusRt.anchorMin = new Vector2(0f, 1f);
-        statusRt.anchorMax = new Vector2(0f, 1f);
-        statusRt.pivot = new Vector2(0f, 1f);
-        statusRt.anchoredPosition = new Vector2(10f, -8f);
-        statusRt.sizeDelta = new Vector2(260f, 160f);
+        // 北方標示
+        _northLabel = CreateText(maskGo.transform, "North", 15, TextAnchor.UpperCenter);
+        _northLabel.fontStyle = FontStyle.Bold;
+        _northLabel.color = new Color(textColor.r, textColor.g, textColor.b, 0.8f);
+        _northLabel.text = "N";
+        var northRt = _northLabel.rectTransform;
+        northRt.anchorMin = northRt.anchorMax = northRt.pivot = new Vector2(0.5f, 1f);
+        northRt.anchoredPosition = new Vector2(0f, -4f);
+        northRt.sizeDelta = new Vector2(24f, 20f);
 
-        // 比例 / 操作提示（框外正下方）
-        _scaleLabel = CreateText(frameGo.transform, "ScaleLabel", 14, TextAnchor.UpperRight);
-        var labelRt = _scaleLabel.rectTransform;
-        labelRt.anchorMin = new Vector2(0f, 0f);
-        labelRt.anchorMax = new Vector2(1f, 0f);
-        labelRt.pivot = new Vector2(0.5f, 1f);
-        labelRt.anchoredPosition = new Vector2(0f, -2f);
-        labelRt.sizeDelta = new Vector2(0f, 22f);
+        // 右側資訊欄（監視器 / 怪物清單）：在地圖旁邊，不會蓋到地圖
+        var cardGo = new GameObject("StatusCard", typeof(RectTransform), typeof(Image), typeof(VerticalLayoutGroup));
+        cardGo.transform.SetParent(panelGo.transform, false);
+        _statusCard = (RectTransform)cardGo.transform;
+        _statusCard.anchorMin = new Vector2(1f, 0f);
+        _statusCard.anchorMax = new Vector2(1f, 1f);
+        _statusCard.pivot = new Vector2(1f, 1f);
+        _statusCard.offsetMin = new Vector2(-padding - sidebarWidth, footerHeight);
+        _statusCard.offsetMax = new Vector2(-padding, -headerHeight - 6f);
+        var cardImg = cardGo.GetComponent<Image>();
+        SetupRounded(cardImg, Mathf.Max(2f, cornerRadius - padding));
+        cardImg.color = new Color(1f, 1f, 1f, 0.04f);
+        var layout = cardGo.GetComponent<VerticalLayoutGroup>();
+        layout.padding = new RectOffset(14, 12, 12, 12);
+        layout.childAlignment = TextAnchor.UpperLeft;
+        layout.childControlWidth = layout.childControlHeight = true;
+        layout.childForceExpandWidth = true;
+        layout.childForceExpandHeight = false;
+
+        _statusLabel = CreateText(cardGo.transform, "MonitorStatus", 15, TextAnchor.UpperLeft);
+        _statusLabel.color = textColor;
+        _statusLabel.lineSpacing = 1.2f;
+        _statusLabel.horizontalOverflow = HorizontalWrapMode.Wrap; // 太長自動換行，不超出資訊欄
+
+        // 下方：圖例 + 按鍵提示
+        _hintLabel = CreateText(panelGo.transform, "Hint", 13, TextAnchor.MiddleCenter);
+        _hintLabel.color = hintColor;
+        var hintRt = _hintLabel.rectTransform;
+        hintRt.anchorMin = new Vector2(0f, 0f);
+        hintRt.anchorMax = new Vector2(1f, 0f);
+        hintRt.pivot = new Vector2(0.5f, 0f);
+        hintRt.offsetMin = new Vector2(padding, 0f);
+        hintRt.offsetMax = new Vector2(-padding, footerHeight);
 
         BuildSkillIcon(canvasGo.transform);
 
@@ -348,6 +464,15 @@ public class CommanderMapSkill : MonoBehaviour
         _iconCooldownLabel.fontStyle = FontStyle.Bold;
         _iconCooldownLabel.gameObject.AddComponent<Outline>().effectColor = new Color(0f, 0f, 0f, 0.9f);
         _iconCooldownLabel.gameObject.SetActive(false);
+    }
+
+    // 圓角（九宮格）：圓角半徑 = radius 像素
+    private void SetupRounded(Image img, float radius)
+    {
+        img.sprite = _roundSprite;
+        img.type = Image.Type.Sliced;
+        img.pixelsPerUnitMultiplier = 16f / Mathf.Max(1f, radius);
+        img.raycastTarget = false;
     }
 
     private static void StretchFull(RectTransform rt, Vector2 offsetMin, Vector2 offsetMax)
@@ -449,9 +574,11 @@ public class CommanderMapSkill : MonoBehaviour
 
     private void ApplyLayout()
     {
+        // frameSize = 地圖（正方形）邊長；外框再加上邊距、標題列、提示列
         float frameSize;
         if (_isBig)
-            frameSize = Mathf.Min(Screen.width, Screen.height) * bigScreenRatio;
+            frameSize = Mathf.Min(Screen.width * bigScreenRatio - sidebarWidth - padding * 3f,
+                                  Screen.height * bigScreenRatio - headerHeight - footerHeight);
         else
             frameSize = size;
 
@@ -460,6 +587,7 @@ public class CommanderMapSkill : MonoBehaviour
         _layoutBig = _isBig;
         _layoutFrameSize = frameSize;
         _frameSize = frameSize;
+        _mapPx = frameSize;
 
         if (_isBig)
         {
@@ -472,9 +600,21 @@ public class CommanderMapSkill : MonoBehaviour
             _frame.anchoredPosition = new Vector2(-margin, -margin);
         }
 
-        _frame.sizeDelta = new Vector2(frameSize, frameSize);
-        _arrow.sizeDelta = _isBig ? new Vector2(30f, 30f) : new Vector2(20f, 20f);
-        _statusLabel.gameObject.SetActive(_isBig);
+        _frame.sizeDelta = new Vector2(frameSize + padding * 3f + sidebarWidth + 4f, frameSize + headerHeight + 6f + footerHeight + 4f);
+        float arrowSize = _isBig ? 28f : 18f;
+        _arrow.sizeDelta = new Vector2(arrowSize + 7f, arrowSize + 7f);
+        _arrowInner.sizeDelta = new Vector2(arrowSize, arrowSize);
+        _dim.enabled = _isBig;
+        _statusCard.gameObject.SetActive(_isBig);
+
+        string g = ColorUtility.ToHtmlStringRGB(glitchColor);
+        string f = ColorUtility.ToHtmlStringRGB(freddyPlayerColor);
+        string a = ColorUtility.ToHtmlStringRGB(aiEnemyColor);
+        string lit = ColorUtility.ToHtmlStringRGB(monitorLitColor);
+        string me = ColorUtility.ToHtmlStringRGB(playerArrowColor);
+        _hintLabel.text =
+            $"<color=#{me}>▲ 自己</color>   <color=#{lit}>● 使用中監視器</color>   <color=#{g}>● Glitch</color>   " +
+            $"<color=#{f}>● Freddy</color>   <color=#{a}>● AI</color>\n[ - ] [ + ] 縮放   [ {skillKey} ] 關閉（開啟時無法移動）";
     }
 
     private void UpdateMinimap()
@@ -482,9 +622,7 @@ public class CommanderMapSkill : MonoBehaviour
         ApplyLayout();
 
         float view = _isBig ? bigViewSizeMeters : viewSizeMeters;
-        _scaleLabel.text = _isBig
-            ? $"{view:0} m   [-] [+]   [{skillKey}] close (can't move)"
-            : "";
+        _scaleLabel.text = _isBig ? $"顯示範圍 {view:0} 公尺" : "";
 
         Vector3 p = _player.position;
 
@@ -502,7 +640,7 @@ public class CommanderMapSkill : MonoBehaviour
         _roomImage.uvRect = _mapImage.uvRect;
 
         // 箭頭位置（視圖中心 = 玩家時在正中央）與面向：輪椅車身朝向（按 W 前進的方向），不受滑鼠轉頭影響
-        float mapPx = _frameSize - borderThickness * 2f;
+        float mapPx = _mapPx;
         Vector2 arrowPos = new Vector2(p.x - center.x, p.z - center.z) * (mapPx / view);
         float limit = mapPx * 0.5f;
         _arrow.anchoredPosition = arrowPos;
@@ -514,11 +652,10 @@ public class CommanderMapSkill : MonoBehaviour
         UpdateMonitorMarkers(center, view);
 
         string monsters = UpdateMonsterMarkers(center, view);
-        if (_isBig) _statusLabel.text += "\n" + monsters;
+        if (_isBig) _statusLabel.text += "\n\n" + monsters;
 
         // 玩家箭頭與文字永遠在最上層
         _arrow.SetAsLastSibling();
-        _statusLabel.transform.SetAsLastSibling();
     }
 
     // ---------------------------------------------------------- Monitors
@@ -595,7 +732,7 @@ public class CommanderMapSkill : MonoBehaviour
         {
             foreach (MonitorMarker m in _markers) m.root.gameObject.SetActive(false);
 
-            if (_isBig) _statusLabel.text = "<color=#999999>Monitors: no data</color>";
+            if (_isBig) _statusLabel.text = "<color=#999999>監視器：沒有資料</color>";
             return;
         }
 
@@ -605,7 +742,7 @@ public class CommanderMapSkill : MonoBehaviour
             _markers.Add(CreateMarker($"Monitor_{n}", n.ToString()));
         }
 
-        float mapPx = _frameSize - borderThickness * 2f;
+        float mapPx = _mapPx;
         float pxPerMeter = mapPx / view;
         float half = mapPx * 0.5f;
         float edge = Mathf.Max(0f, half - edgePadding);
@@ -653,26 +790,27 @@ public class CommanderMapSkill : MonoBehaviour
 
             string hex = ColorUtility.ToHtmlStringRGB(color);
             string state;
-            if (lit && broken) state = $"ON (BROKEN {mm.GetMonitorRemainingTime(i):0}s)";
-            else if (lit) state = "ON";
-            else if (broken) state = $"BROKEN {mm.GetMonitorRemainingTime(i):0}s";
-            else state = "off";
+            if (lit && broken) state = $"使用中（損壞 {mm.GetMonitorRemainingTime(i):0} 秒）";
+            else if (lit) state = "使用中";
+            else if (broken) state = $"損壞 {mm.GetMonitorRemainingTime(i):0} 秒";
+            else state = "關閉";
             sb.AppendLine($"<color=#{hex}>● CAM {i + 1}: {state}</color>");
         }
 
         // 亮著的標記畫在其他監視器上面，玩家箭頭與文字再蓋在最上層
         if (litIndex >= 0 && litIndex < _markers.Count) _markers[litIndex].root.SetAsLastSibling();
         _arrow.SetAsLastSibling();
-        _statusLabel.transform.SetAsLastSibling();
 
+        string head = $"<b><color=#{ColorUtility.ToHtmlStringRGB(accentColor)}>監視器</color></b>";
         if (litIndex >= 0)
         {
             string litHex = ColorUtility.ToHtmlStringRGB(mm.IsMonitorBroken(litIndex) ? monitorBrokenColor : monitorLitColor);
-            _statusLabel.text = $"<color=#{litHex}>Monitor ON: CAM {litIndex + 1} - {_usedRoomName}</color>\n{sb}";
+            string room = string.IsNullOrEmpty(_usedRoomName) ? "" : $"（{_usedRoomName}）";
+            _statusLabel.text = $"{head}\n<color=#{litHex}>使用中：CAM {litIndex + 1}{room}</color>\n{sb.ToString().TrimEnd()}";
         }
         else
         {
-            _statusLabel.text = $"<color=#888888>Monitor ON: none</color>\n{sb}";
+            _statusLabel.text = $"{head}\n<color=#888888>使用中：無</color>\n{sb.ToString().TrimEnd()}";
         }
     }
 
@@ -720,7 +858,7 @@ public class CommanderMapSkill : MonoBehaviour
             _monsterMarkers.Add(m);
         }
 
-        float mapPx = _frameSize - borderThickness * 2f;
+        float mapPx = _mapPx;
         float pxPerMeter = mapPx / view;
         float half = mapPx * 0.5f;
 
@@ -776,7 +914,7 @@ public class CommanderMapSkill : MonoBehaviour
         string g = ColorUtility.ToHtmlStringRGB(glitchColor);
         string f = ColorUtility.ToHtmlStringRGB(freddyPlayerColor);
         string a = ColorUtility.ToHtmlStringRGB(aiEnemyColor);
-        return $"Monsters: <color=#{g}>Glitch {glitchCount}</color>  <color=#{f}>Freddy {freddyCount}</color>  <color=#{a}>AI {aiCount}</color>";
+        return $"<b><color=#{ColorUtility.ToHtmlStringRGB(accentColor)}>怪物</color></b>\n<color=#{g}>Glitch {glitchCount}</color>   <color=#{f}>Freddy {freddyCount}</color>   <color=#{a}>AI {aiCount}</color>";
     }
 
     private void Teardown()
@@ -787,6 +925,16 @@ public class CommanderMapSkill : MonoBehaviour
         if (_circleSprite != null) Destroy(_circleSprite);
         if (_circleTexture != null) Destroy(_circleTexture);
         if (_roomTexture != null) Destroy(_roomTexture);
+        if (_roundSprite != null) Destroy(_roundSprite);
+        if (_roundTexture != null) Destroy(_roundTexture);
+        _roundSprite = null;
+        _roundTexture = null;
+        _arrowInner = null;
+        _dim = null;
+        _titleLabel = null;
+        _hintLabel = null;
+        _northLabel = null;
+        _statusCard = null;
 
         _circleSprite = null;
         _canvas = null;
@@ -1144,6 +1292,34 @@ public class CommanderMapSkill : MonoBehaviour
     }
 
     // 向上的三角形箭頭（白色，透過 color 上色）
+    // 白色圓角方塊（邊緣柔化），給九宮格用：四角半徑 radius 像素
+    private static Texture2D CreateRoundedTexture(int res, int radius)
+    {
+        var tex = new Texture2D(res, res, TextureFormat.RGBA32, false)
+        {
+            wrapMode = TextureWrapMode.Clamp,
+            filterMode = FilterMode.Bilinear
+        };
+
+        var pixels = new Color32[res * res];
+        for (int y = 0; y < res; y++)
+        {
+            for (int x = 0; x < res; x++)
+            {
+                float px = x + 0.5f, py = y + 0.5f;
+                float cx = Mathf.Clamp(px, radius, res - radius);
+                float cy = Mathf.Clamp(py, radius, res - radius);
+                float d = Vector2.Distance(new Vector2(px, py), new Vector2(cx, cy));
+                byte a = (byte)(Mathf.Clamp01(radius - d + 0.5f) * 255f);
+                pixels[y * res + x] = new Color32(255, 255, 255, a);
+            }
+        }
+
+        tex.SetPixels32(pixels);
+        tex.Apply();
+        return tex;
+    }
+
     private static Texture2D CreateArrowTexture(int res)
     {
         var tex = new Texture2D(res, res, TextureFormat.RGBA32, false)
