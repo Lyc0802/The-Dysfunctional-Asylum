@@ -14,7 +14,13 @@ namespace Asylum.Enemies
         public override void Enter(EnemyPatrolBrain brain)
         {
             elapsed=0;
-            if(animator!=null && !string.IsNullOrEmpty(animationTrigger)) animator.SetTrigger(animationTrigger);
+            if(animator!=null && !string.IsNullOrEmpty(animationTrigger))
+            {
+                var networkAnimator = GetComponent<Fusion.NetworkMecanimAnimator>();
+                if (networkAnimator != null && networkAnimator.Object != null && networkAnimator.Object.IsValid)
+                    networkAnimator.SetTrigger(animationTrigger);
+                else animator.SetTrigger(animationTrigger);
+            }
             onEnter.Invoke();
         }
         public override bool Tick(EnemyPatrolBrain brain,float deltaTime)

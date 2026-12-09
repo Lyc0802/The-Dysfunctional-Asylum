@@ -35,11 +35,13 @@ namespace Asylum.Enemies
         }
 
         // Called only after a successful transfer; AI uses the same entry point after its own warp.
-        public void PlayTransitionAudio(PlayerInfo player = null, bool localTraveler = false)
+        public void PlayTransitionAudio(PlayerInfo player = null, bool localTraveler = false, NetworkEnemy enemy = null)
         {
             Vector3 position = ExteriorAudioPosition;
             if (player != null && player.Object != null && player.Object.IsValid)
                 player.PlayVentTransitionAudio(position);
+            else if (enemy != null && enemy.IsNetworked)
+                enemy.PlayVentTransitionAudio(position);
             else
                 VentTransitionAudio.Play(VentTransitionAudio.ChooseClipIndex(), position, localTraveler);
         }

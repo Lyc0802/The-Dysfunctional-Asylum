@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Fusion;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -88,12 +89,64 @@ namespace Asylum.Enemies
         private readonly List<EnemyPatrolBrain> spawned = new List<EnemyPatrolBrain>();
         private GameObject generatedRoot;
         private bool started;
+        private bool localInitialized, networkMode, networkSpawned;
+        private NetworkRunner sessionRunner;
+        private GameManager sceneGame;
         public IReadOnlyList<EnemyPatrolBrain> SpawnedEnemies => spawned;
+
+        private GameManager SceneGame
+        {
+            get
+            {
+                if (sceneGame != null) return sceneGame;
+                foreach (var game in FindObjectsByType<GameManager>(FindObjectsSortMode.None))
+                    if (game.gameObject.scene == gameObject.scene) { sceneGame = game; break; }
+                return sceneGame;
+            }
+        }
+        private NetworkRunner ResolveRunner()
+        {
+            var game = SceneGame;
+            if (game != null && game.Object != null && game.Object.IsValid) return game.Runner;
+            var mapped = NetworkRunner.GetRunnerForGameObject(gameObject);
+            if (mapped != null && mapped.IsRunning) return mapped;
+            foreach (var runner in FindObjectsByType<NetworkRunner>(FindObjectsSortMode.None))
+                if (runner.IsRunning && runner.Config.PeerMode == NetworkProjectConfig.PeerModes.Single) return runner;
+            return null;
+        }
+        public static EnemyTestSpawner FindFor(NetworkRunner runner)
+        {
+            foreach (var spawner in FindObjectsByType<EnemyTestSpawner>(FindObjectsSortMode.None))
+                if (spawner.ResolveRunner() == runner) return spawner;
+            return null;
+        }
 
         private void Start()
         {
             started = true;
-            if (spawnOnPlay) RespawnTestEnemies();
+            Update();
+        }
+
+        private void Update()
+        {
+            if (!started) return;
+            var runner = ResolveRunner();
+            // Network scene startup can precede GameManager.Spawned. Never create local duplicates during that gap.
+            if (runner != null || NetworkManager.Instance != null || networkMode)
+            {
+                if (!networkMode) { ClearTestEnemies(); networkMode = true; }
+                sessionRunner = runner;
+                var game = SceneGame;
+                if (runner == null || !runner.IsRunning || !runner.IsServer || game == null ||
+                    game.Object == null || !game.Object.IsValid || !game.HasStateAuthority) return;
+                if (game.State == GameState.InGame)
+                {
+                    if (spawnOnPlay && !networkSpawned) RespawnTestEnemies();
+                }
+                else if (networkSpawned) ClearTestEnemies();
+                return;
+            }
+            if (!localInitialized) { localInitialized = true; if (spawnOnPlay) RespawnTestEnemies(); }
         }
 
         private void OnEnable() => EnemySpawnSession.Changed += OnMenuSettingsChanged;
@@ -106,16 +159,27 @@ namespace Asylum.Enemies
         public void RespawnTestEnemies()
         {
             if (!Application.isPlaying || !isActiveAndEnabled) return;
+            sessionRunner = ResolveRunner();
+            if (sessionRunner != null || networkMode || NetworkManager.Instance != null)
+            {
+                networkMode = true;
+                var game = SceneGame;
+                if (sessionRunner == null || !sessionRunner.IsRunning || !sessionRunner.IsServer || game == null ||
+                    game.Object == null || !game.Object.IsValid || !game.HasStateAuthority || game.State != GameState.InGame) return;
+            }
             if (network == null || network.points == null || network.points.Length == 0)
             {
                 Debug.LogError("Test spawner needs a patrol network.", this);
                 return;
             }
             ClearTestEnemies();
-            generatedRoot = new GameObject("Spawned Test Enemies");
-            generatedRoot.transform.SetParent(transform, false);
-            // Configure every instance before its Brain.Start samples difficulty and caches its spawn point.
-            generatedRoot.SetActive(false);
+            networkSpawned = networkMode;
+            if (!networkMode)
+            {
+                generatedRoot = new GameObject("Spawned Test Enemies");
+                generatedRoot.transform.SetParent(transform, false);
+                generatedRoot.SetActive(false);
+            }
             bool fromMenu = useMenuSettings && EnemySpawnSession.HasSelection;
             if (groups != null) for (int groupIndex = 0; groupIndex < groups.Count; groupIndex++)
             {
@@ -142,6 +206,20 @@ namespace Asylum.Enemies
                 }
                 for (int i = 0; i < count; i++)
                 {
+                    if (networkMode)
+                    {
+                        var prefab = group.enemyPrefab.GetComponent<NetworkObject>();
+                        if (prefab == null || group.enemyPrefab.GetComponent<NetworkEnemy>() == null)
+                        { Debug.LogError("AI prefab needs NetworkObject and NetworkEnemy: " + group.enemyPrefab.name, this); break; }
+                        int groupId = groupIndex;
+                        int level = fromMenu ? selection.aiLevel : group.overrideSettings && group.settings != null ? group.settings.aiLevel : group.enemyPrefab.aiLevel;
+                        sessionRunner.Spawn(prefab, hit.position, point.transform.rotation, PlayerRef.None, (r, obj) =>
+                        {
+                            obj.GetComponent<NetworkEnemy>().Initialize(this, groupId, point, level);
+                            ConfigureNetworkInstance(obj.GetComponent<EnemyPatrolBrain>(), groupId, point.id, level);
+                        });
+                        continue;
+                    }
                     var brain = Instantiate(group.enemyPrefab, hit.position, point.transform.rotation, generatedRoot.transform);
                     brain.name = group.enemyPrefab.name + " [Group " + (groupIndex + 1) + " - " + (i + 1) + "]";
                     brain.points = network.points;
@@ -154,13 +232,35 @@ namespace Asylum.Enemies
                     spawned.Add(brain);
                 }
             }
-            generatedRoot.SetActive(true);
+            if (generatedRoot != null) generatedRoot.SetActive(true);
         }
+
+        internal bool ConfigureNetworkInstance(EnemyPatrolBrain brain, int groupIndex, int spawnId, int level)
+        {
+            if (brain == null || network == null || network.points == null || groups == null || groupIndex < 0 || groupIndex >= groups.Count) return false;
+            var group = groups[groupIndex];
+            EnemyPatrolPoint point = null;
+            foreach (var candidate in network.points) if (candidate != null && candidate.id == spawnId) { point = candidate; break; }
+            if (group == null || point == null) return false;
+            brain.points = network.points; brain.spawnPoint = point;
+            if (group.overrideSettings && group.settings != null) group.settings.Apply(brain);
+            brain.aiLevel = Mathf.Clamp(level, 0, 20);
+            return true;
+        }
+        internal void RegisterNetworkEnemy(EnemyPatrolBrain brain) { if (!spawned.Contains(brain)) spawned.Add(brain); }
+        internal void UnregisterNetworkEnemy(EnemyPatrolBrain brain) => spawned.Remove(brain);
 
         [ContextMenu("Clear Test Enemies (Play Mode)")]
         public void ClearTestEnemies()
         {
             if (!Application.isPlaying) return;
+            foreach (var brain in spawned.ToArray())
+            {
+                if (brain == null || brain.NetworkView == null || !brain.NetworkView.IsNetworked || !brain.NetworkView.HasStateAuthority) continue;
+                var view = brain.NetworkView;
+                if (view.Runner != null && view.Runner.IsRunning) view.Runner.Despawn(view.Object);
+            }
+            networkSpawned = false;
             if (generatedRoot != null)
             {
                 generatedRoot.SetActive(false);

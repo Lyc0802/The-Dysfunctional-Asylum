@@ -48,7 +48,8 @@ namespace Asylum.Enemies
         [Tooltip("抵達點位時，以 (Effective AI Level + 5) / 40 的機率施放一次。出生、重生及終點離場不抽選。")]
         public EnemyActionState arrivalAction;
         [SerializeField] private string customActionId;
-        public string CurrentActionId => activeAction!=null ? customActionId : action.ToString();
+        public string CurrentActionId => action==EnemyAction.Custom && !string.IsNullOrEmpty(customActionId) ? customActionId : action.ToString();
+        public NetworkEnemy NetworkView { get; internal set; }
         [SerializeField] private EnemyAction action;
         [SerializeField] private int currentRoom;
         public EnemyAction Action => action;
@@ -82,7 +83,7 @@ namespace Asylum.Enemies
         private int baseAILevel, appliedAILevel = -1;
         private EnemyPatrolPoint actionResumePoint;
         public int BaseAILevel => baseAILevel;
-        public int EffectiveAILevel => baseAILevel + EnemyAILevelBoost.Bonus;
+        public int EffectiveAILevel => NetworkView != null && NetworkView.IsRemoteProxy ? NetworkView.EffectiveLevel : baseAILevel + EnemyAILevelBoost.Bonus;
         public float ArrivalSkillChance => Mathf.Clamp01((EffectiveAILevel + 5) / 40f);
         public bool CanRespawn => isActiveAndEnabled && agent!=null && path!=null && spawnPoint!=null && action!=EnemyAction.Departed;
 
@@ -183,6 +184,7 @@ namespace Asylum.Enemies
 
         private void Start()
         {
+            if (NetworkView != null && NetworkView.IsRemoteProxy) return;
             agent = GetComponent<NavMeshAgent>();
             path = new NavMeshPath();
             if (points == null || points.Length == 0 || spawnPoint == null)
@@ -204,6 +206,7 @@ namespace Asylum.Enemies
 
         private void Update()
         {
+            if (NetworkView != null && NetworkView.IsRemoteProxy) return;
             if (action==EnemyAction.Departed) return;
             RefreshDifficulty();
             currentRoom = action==EnemyAction.Vent ? 0 : EnemyRoomVolume.FindRoom(transform.position);
@@ -369,6 +372,7 @@ namespace Asylum.Enemies
                 return;
             }
             transform.rotation=spawnPoint.transform.rotation;
+            if (NetworkView != null) NetworkView.Teleport();
             currentRoom=EnemyRoomVolume.FindRoom(transform.position);
             nextVision=0;
             returnAfterAction=false;
@@ -408,6 +412,8 @@ namespace Asylum.Enemies
             if(point.IsTerminal)
             {
                 action=EnemyAction.Departed; onDeparted.Invoke();
+                OfficeTrigger.TryWinForEnemy(this);
+                if (NetworkView != null && NetworkView.IsNetworked) { NetworkView.Depart(); return; }
                 if(disableOnDeparture) gameObject.SetActive(false);
                 return;
             }
@@ -488,7 +494,21 @@ namespace Asylum.Enemies
             {
                 Transform start = ventEntry.entrancePortal.destination;
                 transform.SetPositionAndRotation(start.position, Quaternion.Euler(0,start.eulerAngles.y,0));
-                ventEntry.entrancePortal.PlayTransitionAudio();
+                if (NetworkView != null) NetworkView.Teleport();
+                ventEntry.entrancePortal.PlayTransitionAudio(enemy: NetworkView);
+            }
+        }
+        internal void ApplyNetworkPresentation(EnemyAction state, int room, int currentId, int targetId, string id, int level)
+        {
+            action = state; currentRoom = room; customActionId = id;
+            baseAILevel = aiLevel = level;
+            CurrentPoint = TargetPoint = null;
+            if (points == null) return;
+            foreach (var point in points)
+            {
+                if (point == null) continue;
+                if (point.id == currentId) CurrentPoint = point;
+                if (point.id == targetId) TargetPoint = point;
             }
         }
         private bool PortalDwellComplete(VentTeleportPoint portal,ref Vector3 anchor,ref float since)
@@ -527,7 +547,8 @@ namespace Asylum.Enemies
             currentRoom=exit.id;
             // Avoid retaining the vertical pipe orientation after rejoining navigation.
             transform.rotation=Quaternion.Euler(0,atExitPortal ? ventEntry.exitPortal.destination.eulerAngles.y : transform.eulerAngles.y,0);
-            if (atExitPortal) ventEntry.exitPortal.PlayTransitionAudio();
+            if (NetworkView != null) NetworkView.Teleport();
+            if (atExitPortal) ventEntry.exitPortal.PlayTransitionAudio(enemy: NetworkView);
             TargetPoint=exit; action=EnemyAction.Patrol; nextVision=0;
             if(!Navigate(exit.transform.position)) Recover();
         }
