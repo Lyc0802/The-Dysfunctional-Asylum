@@ -32,7 +32,7 @@ public class MinimapController : MonoBehaviour
 
     [Header("Excluded Areas")]
     [Tooltip("不畫進地圖的場景根物件名稱（例如起始大廳 floor），地圖範圍也不會把它算進去")]
-    [SerializeField] private string[] excludedRootNames = { "floor" };
+    [SerializeField] private string[] excludedRootNames = { "floor", "Vent" }; // Vent：通風管在地圖外，不畫進地圖
 
     [Header("Big Map (press M)")]
     [Tooltip("大地圖邊長 = 螢幕較短邊 × 此比例")]

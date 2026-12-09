@@ -47,6 +47,10 @@ public class GlitchBackstabSkill : MonoBehaviour
     [Tooltip("Glitch 貼臉時離頭的距離（公尺）")]
     [SerializeField] private float faceDistance = 0.6f;
     [SerializeField] private float shakeDegrees = 2.5f;
+    [Tooltip("貼臉時周圍變暗：只留下這個距離（公尺）以內看得到，也就是 Glitch 的臉；超過的全部變黑")]
+    [SerializeField] private float darkRadius = 0.95f;
+    [Tooltip("變暗的速度（秒）：黑色從遠處收攏到臉旁邊")]
+    [SerializeField] private float darkCloseTime = 0.35f;
     [Header("Death Penalty")]
     [Tooltip("被擊殺後扣除的電量（最大電量的百分比）")]
     [SerializeField] private float batteryPenaltyPercent = 10f;
@@ -370,6 +374,7 @@ public class GlitchBackstabSkill : MonoBehaviour
         Vector3 modelLocalPos = model != null ? model.localPosition : Vector3.zero;
         Quaternion modelLocalRot = model != null ? model.localRotation : Quaternion.identity;
         Transform faceBone = FindFaceBone(model); // Glitch 的頭，用來讓臉對準人類的眼睛
+        GameObject darkness = null;
         try
         {
 
@@ -400,9 +405,18 @@ public class GlitchBackstabSkill : MonoBehaviour
             // 2. Glitch 貼到臉前 + 畫面抖動
             // This coroutine runs only on the victim's input-authority peer (or a local test camera).
             Asylum.Enemies.GameEventAudio.PlayJumpscare();
+            darkness = CreateDarkness(head);
             for (float t = 0f; t < holdDuration; t += Time.deltaTime)
             {
                 if (rig == null || head == null) yield break;
+
+                // 視角變暗：黑色球從遠處收攏，最後只剩 Glitch 的臉看得到
+                if (darkness != null)
+                {
+                    float k = darkCloseTime > 0f ? Mathf.Clamp01(t / darkCloseTime) : 1f;
+                    float r = Mathf.Lerp(8f, darkRadius, 1f - (1f - k) * (1f - k));
+                    darkness.transform.localScale = Vector3.one * r * 2f;
+                }
 
                 if (model != null)
                 {
@@ -437,6 +451,7 @@ public class GlitchBackstabSkill : MonoBehaviour
         }
         finally
         {
+            if (darkness != null) Destroy(darkness);
             // Also restore camera following if the rig disappears or playback is interrupted.
             if (model != null)
             {
@@ -447,6 +462,48 @@ public class GlitchBackstabSkill : MonoBehaviour
             if (revealGlitches) GlitchMonitorVisibility.ForceVisible = wasForceVisible;
             if (follower != null) follower.enabled = followerWasEnabled;
         }
+    }
+
+    // 包住人類頭部的黑色球（內面朝內）：球外的東西全部看不到，球內（Glitch 的臉）照常顯示
+    private static Mesh _darkMesh;
+    private static Material _darkMaterial;
+
+    private static GameObject CreateDarkness(Transform head)
+    {
+        if (head == null) return null;
+
+        if (_darkMesh == null)
+        {
+            var temp = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+            Mesh src = temp.GetComponent<MeshFilter>().sharedMesh;
+            _darkMesh = Instantiate(src);
+            int[] tris = _darkMesh.triangles;
+            for (int i = 0; i < tris.Length; i += 3) { int a = tris[i]; tris[i] = tris[i + 1]; tris[i + 1] = a; } // 翻面：從裡面看得到
+            _darkMesh.triangles = tris;
+            _darkMesh.bounds = new Bounds(Vector3.zero, Vector3.one * 1000f); // 不要被視錐剔除
+            Destroy(temp);
+        }
+
+        if (_darkMaterial == null)
+        {
+            Shader shader = Shader.Find("Universal Render Pipeline/Unlit");
+            if (shader == null) shader = Shader.Find("Unlit/Color");
+            _darkMaterial = new Material(shader);
+            _darkMaterial.color = Color.black;
+            if (_darkMaterial.HasProperty("_BaseColor")) _darkMaterial.SetColor("_BaseColor", Color.black);
+        }
+
+        var go = new GameObject("Jumpscare Darkness", typeof(MeshFilter), typeof(MeshRenderer));
+        go.layer = head.gameObject.layer;
+        go.transform.SetParent(head, false);
+        go.transform.localPosition = Vector3.zero;
+        go.transform.localScale = Vector3.one * 16f;
+        go.GetComponent<MeshFilter>().sharedMesh = _darkMesh;
+        var mr = go.GetComponent<MeshRenderer>();
+        mr.sharedMaterial = _darkMaterial;
+        mr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+        mr.receiveShadows = false;
+        return go;
     }
 
     // 模型裡的頭部骨架（Glitch 模型是 DEF-head）；找不到就回傳 null，維持原本只對水平位置

@@ -11,7 +11,7 @@ using UnityEngine.SceneManagement;
 public static class VentZones
 {
     /// <summary>在通風管裡的速度倍率</summary>
-    public const float VentSpeedMultiplier = 0.5f;
+    public const float VentSpeedMultiplier = 1f; // 通風管裡速度跟外面一樣（之前是 0.5 減半）
 
     private const string GameSceneName = "MainScene";
     private const string VentRootName = "Vent";

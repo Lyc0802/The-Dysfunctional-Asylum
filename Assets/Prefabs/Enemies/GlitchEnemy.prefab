@@ -182,7 +182,7 @@ MonoBehaviour:
   points: []
   spawnPoint: {fileID: 0}
   walkSpeed: 1.5
-  ventSpeed: 0.75
+  ventSpeed: 1.5
   ventWeight: 1
   aiLevel: 1
   minimumWait: 0.25
