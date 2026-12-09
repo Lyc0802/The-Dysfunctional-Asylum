@@ -268,6 +268,63 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 967ff0d4c2417274ca1c1aada68aef96, type: 3}
+--- !u!1001 &1021007674
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: dfbf32205a5d24cae84cb9ba9044f489, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -1.2401782
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: dfbf32205a5d24cae84cb9ba9044f489, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.1603314
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: dfbf32205a5d24cae84cb9ba9044f489, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -3.939813
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: dfbf32205a5d24cae84cb9ba9044f489, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071067
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: dfbf32205a5d24cae84cb9ba9044f489, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: dfbf32205a5d24cae84cb9ba9044f489, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: dfbf32205a5d24cae84cb9ba9044f489, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: dfbf32205a5d24cae84cb9ba9044f489, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: dfbf32205a5d24cae84cb9ba9044f489, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: dfbf32205a5d24cae84cb9ba9044f489, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: dfbf32205a5d24cae84cb9ba9044f489, type: 3}
+      propertyPath: m_Name
+      value: BandageManBhead
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: dfbf32205a5d24cae84cb9ba9044f489, type: 3}
 --- !u!1 &1148664037
 GameObject:
   m_ObjectHideFlags: 0
@@ -395,6 +452,63 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
+--- !u!1001 &1327519105
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: b845d8f84e7f742fcb6bb332bb9b86c2, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.2733506
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: b845d8f84e7f742fcb6bb332bb9b86c2, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.99999994
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: b845d8f84e7f742fcb6bb332bb9b86c2, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -4.0727882
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: b845d8f84e7f742fcb6bb332bb9b86c2, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: b845d8f84e7f742fcb6bb332bb9b86c2, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: b845d8f84e7f742fcb6bb332bb9b86c2, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: b845d8f84e7f742fcb6bb332bb9b86c2, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: b845d8f84e7f742fcb6bb332bb9b86c2, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: b845d8f84e7f742fcb6bb332bb9b86c2, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: b845d8f84e7f742fcb6bb332bb9b86c2, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: b845d8f84e7f742fcb6bb332bb9b86c2, type: 3}
+      propertyPath: m_Name
+      value: BandageManA
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: b845d8f84e7f742fcb6bb332bb9b86c2, type: 3}
 --- !u!1001 &1939956247
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -554,3 +668,5 @@ SceneRoots:
   - {fileID: 724784539}
   - {fileID: 1939956247}
   - {fileID: 4776260534551668129}
+  - {fileID: 1327519105}
+  - {fileID: 1021007674}
