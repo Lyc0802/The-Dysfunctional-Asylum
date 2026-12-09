@@ -191,7 +191,9 @@ public class PlayerInfo : NetworkBehaviour
     void DetectKeyOfCharacterUI()
     {
         if (Object == null || !Object.IsValid || !HasInputAuthority || Device != DeviceType.PC) return;
-        if (GameManager.Instance.State != GameState.Lobby) return;
+        var game = GameManager.Instance;
+        if (game == null || game.Object == null || !game.Object.IsValid ||
+            (game.State != GameState.Lobby && game.State != GameState.Preparation)) return;
         if (Keyboard.current == null || !Keyboard.current[characterUIKey].wasPressedThisFrame) return;
 
         if (characterUI == null)

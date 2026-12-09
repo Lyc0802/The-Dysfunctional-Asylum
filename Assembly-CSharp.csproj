@@ -183,6 +183,7 @@
     <Compile Include="Assets\Scripts\lyc\Enemy\EnemyActionState.cs" />
     <Compile Include="Assets\Scripts\lyc\Traps\Flash_light_recharge.cs" />
     <Compile Include="Assets\Scripts\lyc\Enemy\NewMonoBehaviourScript.cs" />
+    <Compile Include="Assets\Scripts\lyc\Network\Traps\NetworkBearTrapGrab.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Assets\Photon\Fusion\Plugins\NanoSockets\libnanosockets_LICENSE.txt" />

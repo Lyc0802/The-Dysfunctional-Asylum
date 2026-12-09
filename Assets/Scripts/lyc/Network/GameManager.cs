@@ -2,12 +2,15 @@
 using Fusion;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using TMPro;
+
 
 public enum GameState
 {
-    Lobby,
-    InGame,
-    GameOver
+    Lobby = 0,
+    InGame = 1,
+    GameOver = 2,
+    Preparation = 3
 }
 
 public enum WinningTeam
@@ -23,6 +26,7 @@ public class GameManager : NetworkBehaviour
 
     [Header("Game Settings")]
     [SerializeField] private float maxBattery = 100f;
+    [SerializeField, Min(0f)] private float preparationDuration = 60f;
 
     [Header("Spawn Points")]
     [SerializeField] private Transform pcSpawnPoint;
@@ -39,7 +43,17 @@ public class GameManager : NetworkBehaviour
 
     [Networked] public float currentBattery { get; set; }
     [Networked] public float InGameTime { get; set; }
+    [Networked] private TickTimer PreparationTimer { get; set; }
+    public float PreparationTimeRemaining => Object != null && Object.IsValid && State == GameState.Preparation
+        ? Mathf.Max(0f, PreparationTimer.RemainingTime(Runner) ?? 0f)
+        : 0f;
     [SerializeField] private float VRWinningTime = 600f;
+    [SerializeField] private TMP_Text winningText;
+    private WinningTeam displayedWinner;
+    private bool winningTextInitialized;
+    private WinningTextEffect winningMarquee;
+
+
 
     [Networked] public WinningTeam LastWinning { get; set; }
     [Networked] public NetworkBool EnemyRosterReady { get; set; }
@@ -64,6 +78,7 @@ public class GameManager : NetworkBehaviour
         State = GameState.Lobby;
         currentBattery = maxBattery;
         InGameTime = 0f;
+        PreparationTimer = TickTimer.None;
         LastWinning = WinningTeam.None;
         EnemyRosterOwner = PlayerRef.None;
         if (Asylum.Enemies.EnemySpawnSession.HasSelection)
@@ -87,11 +102,29 @@ public class GameManager : NetworkBehaviour
     {
         if (EnemyRosterReady) Asylum.Enemies.EnemySpawnSession.ApplyNetworkData(EnemyRoster);
     }
-    public override void Render() => ApplyEnemyRoster();
+    public override void Render()
+    {
+        ApplyEnemyRoster();
+        if (winningText == null || (winningTextInitialized && displayedWinner == LastWinning)) return;
+        winningTextInitialized = true;
+        displayedWinner = LastWinning;
+        if (winningMarquee == null) winningMarquee = winningText.GetComponent<WinningTextEffect>();
+        if (winningMarquee != null) winningMarquee.SetWinningTeam(LastWinning);
+        else winningText.text = LastWinning == WinningTeam.None ? "Hotel? Trivago!" :
+            (LastWinning == WinningTeam.PC ? "MONSTERS WIN!" : "GUARDS WIN!");
+    }
 
     public override void FixedUpdateNetwork()
     {
-        if (!HasStateAuthority || State != GameState.InGame) return;
+        if (!HasStateAuthority) return;
+
+        if (State == GameState.Preparation)
+        {
+            if (PreparationTimer.Expired(Runner)) BeginMatch();
+            return;
+        }
+
+        if (State != GameState.InGame) return;
 
         InGameTime += Runner.DeltaTime;
         if (InGameTime >= VRWinningTime)
@@ -107,38 +140,39 @@ public class GameManager : NetworkBehaviour
         ResetBearTrapsForRound();
         currentBattery = maxBattery;
         InGameTime = 0f;
-        State = GameState.InGame;
+        // Preserve the last completed round's result until the next round ends.
+        State = GameState.Preparation;
+        PreparationTimer = TickTimer.CreateFromSeconds(Runner, Mathf.Max(0f, preparationDuration));
+        TeleportTeamToSpawn(DeviceType.VR);
 
-        int pcIndex = 0;
-        int vrIndex = 0;
+        if (preparationDuration <= 0f) BeginMatch();
+    }
+
+    private void BeginMatch()
+    {
+        if (!HasStateAuthority || State != GameState.Preparation) return;
+
+        PreparationTimer = TickTimer.None;
+        InGameTime = 0f;
+        State = GameState.InGame;
+        // VR keeps the position reached during preparation; only PC leaves the lobby now.
+        TeleportTeamToSpawn(DeviceType.PC);
+    }
+
+    private void TeleportTeamToSpawn(DeviceType team)
+    {
+        Transform spawnPoint = team == DeviceType.VR ? vrSpawnPoint : pcSpawnPoint;
+        Vector3 spawnOffset = team == DeviceType.VR ? vrSpawnOffset : pcSpawnOffset;
+        if (spawnPoint == null) return;
+        int index = 0;
 
         foreach (PlayerRef playerRef in Runner.ActivePlayers)
         {
             if (!Runner.TryGetPlayerObject(playerRef, out NetworkObject obj)) continue;
             if (!obj.TryGetComponent(out PlayerInfo player)) continue;
+            if (player.Device != team) continue;
 
-            Transform spawnPoint;
-            Vector3 offset;
-
-            switch (player.Device)
-            {
-                case DeviceType.PC:
-                    spawnPoint = pcSpawnPoint;
-                    offset = pcSpawnOffset * pcIndex++;
-                    break;
-
-                case DeviceType.VR:
-                    spawnPoint = vrSpawnPoint;
-                    offset = vrSpawnOffset * vrIndex++;
-                    break;
-
-                default:
-                    continue;
-            }
-
-            if (spawnPoint == null) continue;
-
-            Vector3 position = spawnPoint.TransformPoint(offset);
+            Vector3 position = spawnPoint.TransformPoint(spawnOffset * index++);
             player.Teleport(position, spawnPoint.rotation);
         }
     }
@@ -163,7 +197,6 @@ public class GameManager : NetworkBehaviour
 
         LastWinning = winner;
         State = GameState.GameOver;
-
         int index = 0;
 
         foreach (PlayerRef playerRef in Runner.ActivePlayers)
