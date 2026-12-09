@@ -51,6 +51,7 @@ public class GameManager : NetworkBehaviour
     [SerializeField] private TMP_Text winningText;
     private WinningTeam displayedWinner;
     private bool winningTextInitialized;
+    private WinningTextEffect winningMarquee;
 
 
 
@@ -107,8 +108,9 @@ public class GameManager : NetworkBehaviour
         if (winningText == null || (winningTextInitialized && displayedWinner == LastWinning)) return;
         winningTextInitialized = true;
         displayedWinner = LastWinning;
-        winningText.text = LastWinning == WinningTeam.None ? "Hotel? Trivago!" :
-            "<size=50%><cspace=4>CONGRATULATIONS</cspace></size>\n" +
+        if (winningMarquee == null) winningMarquee = winningText.GetComponent<WinningTextEffect>();
+        if (winningMarquee != null) winningMarquee.SetWinningTeam(LastWinning);
+        else winningText.text = LastWinning == WinningTeam.None ? "Hotel? Trivago!" :
             (LastWinning == WinningTeam.PC ? "MONSTERS WIN!" : "GUARDS WIN!");
     }
 
@@ -138,7 +140,7 @@ public class GameManager : NetworkBehaviour
         ResetBearTrapsForRound();
         currentBattery = maxBattery;
         InGameTime = 0f;
-        LastWinning = WinningTeam.None;
+        // Preserve the last completed round's result until the next round ends.
         State = GameState.Preparation;
         PreparationTimer = TickTimer.CreateFromSeconds(Runner, Mathf.Max(0f, preparationDuration));
         TeleportTeamToSpawn(DeviceType.VR);

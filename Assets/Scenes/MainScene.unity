@@ -41924,6 +41924,10 @@ MonoBehaviour:
   waveHeight: 1.5
   gold: {r: 1, g: 0.64, b: 0.12, a: 1}
   cyan: {r: 0.2, g: 0.9, b: 1, a: 1}
+  messages:
+  - Hotel? Trivago!
+  scrollSpeed: 100
+  messageGapSeconds: 0.6
 --- !u!1 &1483103988
 GameObject:
   m_ObjectHideFlags: 0

@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -13,6 +14,18 @@ public class WinningTextEffect : MonoBehaviour
     [SerializeField] private Color gold = new Color(1f, 0.64f, 0.12f);
     [SerializeField] private Color cyan = new Color(0.2f, 0.9f, 1f);
 
+    [Header("Scrolling Messages")]
+    [SerializeField, TextArea(1, 3)] private List<string> messages = new List<string> { "Hotel? Trivago!" };
+    [SerializeField, Min(1f)] private float scrollSpeed = 100f;
+    [SerializeField, Min(0f)] private float messageGapSeconds = 0.6f;
+
+    private TMP_Text sourceLabel;
+    private RectTransform viewport, scrollingRect;
+    private string winningMessage;
+    private int messageIndex = -1;
+    private bool scrolling, showingWinner;
+    private float gapRemaining;
+
     private TMP_Text label;
     private Material originalMaterial, glowMaterial;
     private WinningMarqueeFrame frame;
@@ -20,8 +33,33 @@ public class WinningTextEffect : MonoBehaviour
 
     private void Awake()
     {
-        label = GetComponent<TMP_Text>();
-        originalMaterial = label.fontSharedMaterial;
+        sourceLabel = GetComponent<TMP_Text>();
+        // Keep the scene reference and frame stationary; only this clipped child moves.
+        var window = new GameObject("Message Viewport", typeof(RectTransform), typeof(RectMask2D));
+        window.layer = gameObject.layer;
+        viewport = (RectTransform)window.transform;
+        viewport.SetParent(transform, false);
+        viewport.anchorMin = Vector2.zero;
+        viewport.anchorMax = Vector2.one;
+        viewport.offsetMin = Vector2.zero;
+        viewport.offsetMax = Vector2.zero;
+        var textObject = new GameObject("Scrolling Text", typeof(RectTransform), typeof(CanvasRenderer));
+        textObject.layer = gameObject.layer;
+        scrollingRect = (RectTransform)textObject.transform;
+        scrollingRect.SetParent(viewport, false);
+        scrollingRect.anchorMin = scrollingRect.anchorMax = new Vector2(0f, 0.5f);
+        scrollingRect.pivot = new Vector2(0f, 0.5f);
+        label = textObject.AddComponent<TextMeshProUGUI>();
+        label.font = sourceLabel.font;
+        label.fontSize = sourceLabel.fontSize;
+        label.fontStyle = sourceLabel.fontStyle;
+        label.alignment = TextAlignmentOptions.MidlineLeft;
+        label.textWrappingMode = TextWrappingModes.NoWrap;
+        label.richText = true;
+        label.fontSharedMaterial = sourceLabel.fontSharedMaterial;
+        label.text = string.Empty;
+        sourceLabel.enabled = false;
+        originalMaterial = sourceLabel.fontSharedMaterial;
         if (originalMaterial != null && glowShader != null)
         {
             glowMaterial = new Material(originalMaterial) { name = "Winning Text Glow (Instance)" };
@@ -59,6 +97,7 @@ public class WinningTextEffect : MonoBehaviour
 
     private void LateUpdate()
     {
+        UpdateScroll();
         bool visible = !string.IsNullOrWhiteSpace(label.text);
         if (frame != null)
         {
@@ -69,6 +108,62 @@ public class WinningTextEffect : MonoBehaviour
         phase = Time.unscaledTime * animationSpeed;
         // Rebuild the original vertices before applying offsets: no accumulated drift.
         label.ForceMeshUpdate();
+    }
+
+    /// <summary>One replaceable slot, never an accumulating list of past winners.</summary>
+    public void SetWinningTeam(WinningTeam winner)
+    {
+        string next = winner == WinningTeam.None ? null :
+            "CONGRATULATIONS!  " + (winner == WinningTeam.PC ? "MONSTERS WIN!" : "GUARDS WIN!");
+        if (winningMessage == next) return;
+        winningMessage = next;
+        if (label == null) return;
+        // A newly received result gets the next pass immediately, replacing any old result.
+        if (!string.IsNullOrEmpty(next))
+        {
+            messageIndex = messages.Count;
+            BeginMessage(next, true);
+        }
+        else if (showingWinner)
+        {
+            scrolling = false;
+            label.text = string.Empty;
+            gapRemaining = 0f;
+        }
+    }
+
+    private void UpdateScroll()
+    {
+        if (scrolling)
+        {
+            scrollingRect.anchoredPosition += Vector2.left * Mathf.Max(1f, scrollSpeed) * Time.unscaledDeltaTime;
+            if (scrollingRect.anchoredPosition.x + scrollingRect.rect.width >= -20f) return;
+            scrolling = false;
+            label.text = string.Empty;
+            gapRemaining = messageGapSeconds;
+        }
+        gapRemaining -= Time.unscaledDeltaTime;
+        if (gapRemaining > 0f) return;
+        int count = messages.Count + (string.IsNullOrEmpty(winningMessage) ? 0 : 1);
+        for (int attempt = 0; attempt < count; attempt++)
+        {
+            messageIndex = (messageIndex + 1) % count;
+            bool winner = messageIndex == messages.Count;
+            string message = winner ? winningMessage : messages[messageIndex];
+            if (string.IsNullOrWhiteSpace(message)) continue;
+            BeginMessage(message, winner);
+            return;
+        }
+    }
+
+    private void BeginMessage(string message, bool winner)
+    {
+        label.text = message.Replace("\r", " ").Replace("\n", " ");
+        float width = label.GetPreferredValues(label.text, Mathf.Infinity, Mathf.Infinity).x + 40f;
+        scrollingRect.sizeDelta = new Vector2(width, viewport.rect.height);
+        scrollingRect.anchoredPosition = new Vector2(viewport.rect.width + 20f, 0f);
+        showingWinner = winner;
+        scrolling = true;
     }
 
     private void AnimateLetters(TMP_TextInfo info)
@@ -112,6 +207,8 @@ public class WinningTextEffect : MonoBehaviour
         if (label != null && label.fontSharedMaterial == glowMaterial) label.fontSharedMaterial = originalMaterial;
         if (glowMaterial != null) Destroy(glowMaterial);
         if (frame != null) Destroy(frame.gameObject);
+        if (viewport != null) Destroy(viewport.gameObject);
+        if (sourceLabel != null) sourceLabel.enabled = true;
     }
 }
 
