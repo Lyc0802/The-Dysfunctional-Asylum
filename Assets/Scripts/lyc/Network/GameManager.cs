@@ -49,6 +49,8 @@ public class GameManager : NetworkBehaviour
         : 0f;
     [SerializeField] private float VRWinningTime = 600f;
     [SerializeField] private TMP_Text winningText;
+    private WinningTeam displayedWinner;
+    private bool winningTextInitialized;
 
 
 
@@ -99,7 +101,16 @@ public class GameManager : NetworkBehaviour
     {
         if (EnemyRosterReady) Asylum.Enemies.EnemySpawnSession.ApplyNetworkData(EnemyRoster);
     }
-    public override void Render() => ApplyEnemyRoster();
+    public override void Render()
+    {
+        ApplyEnemyRoster();
+        if (winningText == null || (winningTextInitialized && displayedWinner == LastWinning)) return;
+        winningTextInitialized = true;
+        displayedWinner = LastWinning;
+        winningText.text = LastWinning == WinningTeam.None ? "Hotel? Trivago!" :
+            "<size=50%><cspace=4>CONGRATULATIONS</cspace></size>\n" +
+            (LastWinning == WinningTeam.PC ? "MONSTERS WIN!" : "GUARDS WIN!");
+    }
 
     public override void FixedUpdateNetwork()
     {
@@ -184,8 +195,6 @@ public class GameManager : NetworkBehaviour
 
         LastWinning = winner;
         State = GameState.GameOver;
-        string winningTeam = LastWinning == WinningTeam.None ? "None " :LastWinning == WinningTeam.PC?"Monsters ":"Guards "; 
-        winningText.text = "Congragulation!\n" + winningTeam + "Win!!!";
         int index = 0;
 
         foreach (PlayerRef playerRef in Runner.ActivePlayers)
