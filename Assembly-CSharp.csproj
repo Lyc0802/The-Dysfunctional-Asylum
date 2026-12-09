@@ -43,7 +43,7 @@
     <UnityVersion>6000.3.24f1</UnityVersion>
   </PropertyGroup>
   <ItemGroup>
-    <Analyzer Include="C:\Users\user\.vscode\extensions\visualstudiotoolsforunity.vstuc-1.3.2\Analyzers\Microsoft.Unity.Analyzers.dll" />
+    <Analyzer Include="C:\Program Files\Microsoft Visual Studio\18\Community\Common7\IDE\Extensions\Microsoft\Visual Studio Tools for Unity\Analyzers\Microsoft.Unity.Analyzers.dll" />
     <Analyzer Include="C:\Program Files\Unity\Hub\Editor\6000.3.24f1\Editor\Data\Tools\BuildPipeline\Unity.SourceGenerators\Unity.SourceGenerators.dll" />
     <Analyzer Include="C:\Program Files\Unity\Hub\Editor\6000.3.24f1\Editor\Data\Tools\BuildPipeline\Unity.SourceGenerators\Unity.Properties.SourceGenerator.dll" />
     <Analyzer Include="C:\Program Files\Unity\Hub\Editor\6000.3.24f1\Editor\Data\Tools\BuildPipeline\Unity.SourceGenerators\Unity.UIToolkit.SourceGenerator.dll" />
@@ -112,6 +112,7 @@
     <Compile Include="Assets\Scripts\lyc\Player\TransformTunneling.cs" />
     <Compile Include="Assets\Scripts\lyc\ghostmove\skill\GlitchMonitorVisibility.cs" />
     <Compile Include="Assets\Scripts\Map\DoorCutter.cs" />
+    <Compile Include="Assets\Scripts\lyc\Player\BatteryDiplayer.cs" />
     <Compile Include="Assets\Scripts\lyc\Traps\RockTrapRoom.cs" />
     <Compile Include="Assets\Scripts\Map\WallFloorFitTool.cs" />
     <Compile Include="Assets\Scripts\lyc\Traps\VentFire.cs" />
@@ -160,6 +161,7 @@
     <Compile Include="Assets\Scripts\lyc\Enemy\EnemyPatrolBrain.cs" />
     <Compile Include="Assets\Scripts\lyc\Traps\Rope_pulling.cs" />
     <Compile Include="Assets\Scripts\lyc\ghostmove\model\GlitchAnimator.cs" />
+    <Compile Include="Assets\Scripts\lyc\ghostmove\model\CommanderPuppetAnimator.cs" />
     <Compile Include="Assets\Scripts\lyc\Player\PokeButton.cs" />
     <Compile Include="Assets\Scripts\lyc\Enemy\GlitchCaptureAction.cs" />
     <Compile Include="Assets\Scripts\lyc\Network\PlayerInputData.cs" />
