@@ -14,6 +14,17 @@ namespace Asylum.Enemies
         private static VentFootstepAudioSettings settings;
         private static int snapshotFrame = -1;
         private static readonly List<Actor> actors = new List<Actor>();
+        private static readonly List<VentFootstepLoop> activeLoops = new List<VentFootstepLoop>();
+        public static bool ContainsActor(Component actor)
+        {
+            foreach (var loop in activeLoops)
+                if (loop != null && loop.gameObject.scene.GetPhysicsScene() == actor.gameObject.scene.GetPhysicsScene() &&
+                    loop.ContainsInterior(actor.transform.position)) return true;
+            return false;
+        }
+        public bool ContainsInterior(Vector3 position) => hasInterior && localInterior.Contains(
+            fallbackInterior || pipe == null ? position : pipe.InverseTransformPoint(position));
+        private void OnEnable() { if (!activeLoops.Contains(this)) activeLoops.Add(this); }
         private struct Actor
         {
             public Component owner;
@@ -33,7 +44,7 @@ namespace Asylum.Enemies
         private float nextCheck;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        private static void ResetStatics() { settings = null; snapshotFrame = -1; actors.Clear(); }
+        private static void ResetStatics() { settings = null; snapshotFrame = -1; actors.Clear(); activeLoops.Clear(); }
 
         private void Start()
         {
@@ -108,8 +119,7 @@ namespace Asylum.Enemies
             foreach (var actor in actors)
             {
                 if (actor.owner == null || actor.owner.gameObject.scene.GetPhysicsScene() != gameObject.scene.GetPhysicsScene()) continue;
-                Vector3 position = fallbackInterior ? actor.feet : pipe != null ? pipe.InverseTransformPoint(actor.feet) : actor.feet;
-                if (hasInterior && localInterior.Contains(position)) OccupantCount++;
+                if (ContainsInterior(actor.feet)) OccupantCount++;
             }
             EntranceSource.transform.position = point.entrancePortal.exteriorAudioPoint != null
                 ? point.entrancePortal.exteriorAudioPoint.position : point.entrancePortal.transform.position;
@@ -140,6 +150,6 @@ namespace Asylum.Enemies
             if (EntranceSource != null) { EntranceSource.Stop(); EntranceSource.clip = null; }
             if (ExitSource != null) { ExitSource.Stop(); ExitSource.clip = null; }
         }
-        private void OnDisable() { OccupantCount = 0; nextCheck = 0; StopLoop(); }
+        private void OnDisable() { activeLoops.Remove(this); OccupantCount = 0; nextCheck = 0; StopLoop(); }
     }
 }

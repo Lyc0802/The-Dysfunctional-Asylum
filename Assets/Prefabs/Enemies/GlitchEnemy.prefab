@@ -51,6 +51,7 @@ GameObject:
   - component: {fileID: 693689933078355686}
   - component: {fileID: 7636669709928129451}
   - component: {fileID: 7291600343694972111}
+  - component: {fileID: 8803445886054848044}
   m_Layer: 2
   m_Name: GlitchEnemy
   m_TagString: Untagged
@@ -345,6 +346,21 @@ MonoBehaviour:
   _Moving:
     RawValue: 0
   _DeathCount: 0
+--- !u!114 &8803445886054848044
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8632406041116519177}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d7d9414c7777cb4ab67c720a63dd9e9, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Asylum.Enemies.EnemyMovementAudio
+  character: 2
+  settings: {fileID: 11400000, guid: 61b71d292ef21414c9b2533890a37e33, type: 2}
+  minimumSpeed: 0.05
 --- !u!1001 &3458247601930353783
 PrefabInstance:
   m_ObjectHideFlags: 0

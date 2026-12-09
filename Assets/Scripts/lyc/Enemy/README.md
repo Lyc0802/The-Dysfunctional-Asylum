@@ -210,3 +210,11 @@ Collider 提前觸發與倒數到期自動落石，都在開始落石時呼叫�
 EnemyDeathRespawn 提供 onDeath／onRespawn 事件。現在的實際流程為發出死亡事件 → 取消 Attack／自訂 action、清除視覺與聲音記憶 → 立即傳送出生點、重設房間與朝向、恢復出生點等待 → 發出重生事件。未加入死亡動畫延遲；可將特效掛到事件，請勿在事件中 Destroy 怪物根物件。此流程處理 AI 怪物，不會將玩家目標的 alive 欄位改成死亡。
 
 房間擊殺僅在每次開始落石時執行一次；重生在同房間也不會因同一次下落反覆死亡。重新拉繩並再次觸發則是另一次陷阱啟動。
+
+### 敵人移動音效
+
+`EnemyMovementAudio` 已綁在 FreddyEnemy、CommanderEnemy、GlitchEnemy 及 MultiModePlayer。AI 依實際平移／NavMeshAgent 移動播放；網路客戶端使用既有的 Moving 同步狀態，允許 Brain 停用的 proxy 正常發聲。玩家操控的 PC 角色依複製後的位置及 character 切換。等待、原地轉向、停用、傳送、離場及被捕時停止；進管使用既有管道音效，不疊加一般腳步聲。音效只在本機呈現，不新增 RPC，也不影響 AI 感知用的噪音範圍。
+
+在 `Assets/Resources/Audio/EnemyMovementAudio.asset` 調整音量、一般敵人的可聽距離及 Glitch 的三段距離。預設 Freddy、Commander 最遠 15m；Glitch 為 close `[0,3)`、mid `[3,8)`、far `[8,18)`，18m 起停止。距離以敵人音源到本機有效 AudioListener 計算，採用單一循環 3D AudioSource，換段先停止舊片段，無交叉淡化或三個並行音源。三段共用衰減曲線，邊界不會因各段獨立衰減而歸零；Inspector 會維持三個界線遞增。
+
+五個音檔由提供的 enemy_footsteps 資料夾原樣複製，對應 freddy_walk、better_wheel_chair、close／mid／far。重新建立敵人 prefab 後，可執行 `Tools > Asylum > Set Up Enemy Movement Audio` 補綁；已有音效設定資產時保留自訂值。

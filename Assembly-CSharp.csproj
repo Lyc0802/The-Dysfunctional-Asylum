@@ -73,6 +73,8 @@
     <Compile Include="Assets\Scripts\lyc\Player\MotorcycleModel.cs" />
     <Compile Include="Assets\Scripts\lyc\PCCharacterChangeUITrigger.cs" />
     <Compile Include="Assets\Scripts\lyc\Player\CustomHandVisual.cs" />
+    <Compile Include="Assets\Scripts\lyc\Enemy\EnemyMovementAudio.cs" />
+    <Compile Include="Assets\Scripts\lyc\Enemy\EnemyMovementAudioSettings.cs" />
     <Compile Include="Assets\Scripts\lyc\Network\PlayerSpawner.cs" />
     <Compile Include="Assets\Scripts\lyc\Player\Monitor.cs" />
     <Compile Include="Assets\Scripts\lyc\Traps\TrapPanelControl.cs" />

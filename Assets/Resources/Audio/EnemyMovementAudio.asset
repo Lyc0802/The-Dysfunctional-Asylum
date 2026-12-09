@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5462e3b767d2ac24ba1ca9abb6464182, type: 3}
+  m_Name: EnemyMovementAudio
+  m_EditorClassIdentifier: Assembly-CSharp::Asylum.Enemies.EnemyMovementAudioSettings
+  freddy: {fileID: 8300000, guid: e169bc7afda5d5b4b83190f1d7848961, type: 3}
+  commander: {fileID: 8300000, guid: de25ad2d662e59e47bf6686d3805e804, type: 3}
+  glitchClose: {fileID: 8300000, guid: f953292812f17ae4eb912bab2f529543, type: 3}
+  glitchMid: {fileID: 8300000, guid: 3cb3f99ed80bb96418c4c57374e6bf60, type: 3}
+  glitchFar: {fileID: 8300000, guid: 3aeb92f91788c91498203e54c96536a1, type: 3}
+  volume: 0.8
+  minDistance: 1
+  ordinaryMaxDistance: 15
+  closeEnd: 3
+  midEnd: 8
+  farEnd: 18

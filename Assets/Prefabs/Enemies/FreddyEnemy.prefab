@@ -20,6 +20,7 @@ GameObject:
   - component: {fileID: 878287830046514371}
   - component: {fileID: 4232888517500957832}
   - component: {fileID: 375622347922890856}
+  - component: {fileID: 6436684218706076347}
   m_Layer: 2
   m_Name: FreddyEnemy
   m_TagString: Untagged
@@ -325,6 +326,21 @@ MonoBehaviour:
   StateHashes: 00000000b618b9643457f5e178373eef2a6d41c6958341e2423da34e3b2dc04738efb420
   TriggerHashes: 000000003b2dc047
   TotalWords: 2
+--- !u!114 &6436684218706076347
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4933582118314043695}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d7d9414c7777cb4ab67c720a63dd9e9, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Asylum.Enemies.EnemyMovementAudio
+  character: 3
+  settings: {fileID: 11400000, guid: 61b71d292ef21414c9b2533890a37e33, type: 2}
+  minimumSpeed: 0.05
 --- !u!1 &6164656214272866306
 GameObject:
   m_ObjectHideFlags: 0

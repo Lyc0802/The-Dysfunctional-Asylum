@@ -153,6 +153,7 @@ GameObject:
   - component: {fileID: 1833184659148640545}
   - component: {fileID: 1705412936287502704}
   - component: {fileID: 2008036467441429978}
+  - component: {fileID: 1862299537786229524}
   m_Layer: 3
   m_Name: MultiModePlayer
   m_TagString: Untagged
@@ -197,6 +198,7 @@ MonoBehaviour:
   commander: {fileID: -4593345138282915084}
   glitch: {fileID: 9201376461903754224}
   freddy: {fileID: 283200129540257090}
+  characterUIKey: 3
   prefabVR: {fileID: 4285688294624625951, guid: 84e145bf5001629419ecdeea4b8e2768, type: 3}
   VRRigPrefab: {fileID: 5416297768405025165, guid: 2ee0b4e58fd6fc64898845c5f1a702c6, type: 3}
   vrRig: {fileID: 0}
@@ -207,6 +209,10 @@ MonoBehaviour:
   wheelchair: {fileID: -7816371721059583508}
   motorcycleController: {fileID: -2646353196525242035}
   _isUsingMonitor: 0
+  _isUsingMapSkill:
+    RawValue: 0
+  _EnemyCaptured:
+    RawValue: 0
   leftHandVisual: {fileID: 0}
   rightHandVisual: {fileID: 0}
 --- !u!114 &589814293760505198
@@ -621,3 +627,18 @@ MonoBehaviour:
   onCaptured:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &1862299537786229524
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9016506478830814873}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d7d9414c7777cb4ab67c720a63dd9e9, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Asylum.Enemies.EnemyMovementAudio
+  character: 0
+  settings: {fileID: 11400000, guid: 61b71d292ef21414c9b2533890a37e33, type: 2}
+  minimumSpeed: 0.05

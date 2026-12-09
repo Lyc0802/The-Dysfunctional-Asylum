@@ -63,6 +63,7 @@
     <Compile Include="Assets\Editor\CustomHandSetup.cs" />
     <Compile Include="Assets\Shaders\Art shader\Editor\PHD_MakeDirtyCopy.cs" />
     <Compile Include="Assets\Scripts\lyc\Enemy\Editor\RockRoomVerification.cs" />
+    <Compile Include="Assets\Scripts\lyc\Enemy\Editor\EnemyMovementAudioSetup.cs" />
     <Compile Include="Assets\Scripts\lyc\Enemy\Editor\OtherEnemyAIBuilder.cs" />
     <Compile Include="Assets\Scripts\lyc\Enemy\Editor\EnemyTestSpawnerSetup.cs" />
     <Compile Include="Assets\Scripts\lyc\Enemy\Editor\VentSnareBuilder.cs" />
