@@ -7,7 +7,7 @@ using Behaviour = UnityEngine.Behaviour;
 
 /// <summary>
 /// Host/Client grab reservation. Add under a scene/spawned NetworkObject and assign
-/// ONE local Grabbable plus its controller/hand interactables. Empty arrays are
+/// ONE local Grabbable plus its near/distance controller/hand interactables. Empty arrays are
 /// discovered below that Grabbable. No UnityEvent wiring is required.
 /// Only synchronizes permission, not transforms, rope movement or trap state.
 /// Gameplay code must check CanApplyGrab before applying local grab input.
@@ -18,6 +18,8 @@ public class GrabSync : NetworkBehaviour
     [SerializeField] private Grabbable grabbable;
     [SerializeField] private GrabInteractable[] controllerGrabs;
     [SerializeField] private HandGrabInteractable[] handGrabs;
+    [SerializeField] private DistanceGrabInteractable[] distanceControllerGrabs;
+    [SerializeField] private DistanceHandGrabInteractable[] distanceHandGrabs;
 
     [Networked] public PlayerRef CurrentGrabber { get; private set; }
     [Networked] private int GrabRequestId { get; set; }
@@ -57,9 +59,15 @@ public class GrabSync : NetworkBehaviour
             controllerGrabs = grabbable.GetComponentsInChildren<GrabInteractable>(true);
         if (handGrabs == null || handGrabs.Length == 0)
             handGrabs = grabbable.GetComponentsInChildren<HandGrabInteractable>(true);
+        if (distanceControllerGrabs == null || distanceControllerGrabs.Length == 0)
+            distanceControllerGrabs = grabbable.GetComponentsInChildren<DistanceGrabInteractable>(true);
+        if (distanceHandGrabs == null || distanceHandGrabs.Length == 0)
+            distanceHandGrabs = grabbable.GetComponentsInChildren<DistanceHandGrabInteractable>(true);
 
         foreach (var grab in controllerGrabs) AddInteractable(grab);
         foreach (var grab in handGrabs) AddInteractable(grab);
+        foreach (var grab in distanceControllerGrabs) AddInteractable(grab);
+        foreach (var grab in distanceHandGrabs) AddInteractable(grab);
         if (interactables.Count == 0)
         {
             Debug.LogError("Assign the controller/hand interactables belonging to this Grabbable.", this);

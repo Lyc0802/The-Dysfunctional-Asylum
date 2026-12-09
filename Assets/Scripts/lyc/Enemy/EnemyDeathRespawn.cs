@@ -51,6 +51,16 @@ namespace Asylum.Enemies
                 ? lifecycle : brain.gameObject.AddComponent<EnemyDeathRespawn>();
         }
 
+        public static bool IsVRPlayerCollider(Collider other)
+        {
+            if (other == null) return false;
+            var player = other.GetComponentInParent<PlayerInfo>();
+            if (player != null) return player.Device == DeviceType.VR;
+            // The local VR rig is instantiated separately from its network PlayerInfo.
+            // These markers also cover hands/vehicles before their owner is assigned.
+            return other.GetComponentInParent<Vehicle>() != null || other.GetComponentInParent<RigAnchor>() != null;
+        }
+
         public static EnemyDeathRespawn FindTouchingEnemy(Collider trigger)
         {
             if (trigger == null || !trigger.enabled) return null;
