@@ -68,7 +68,7 @@ public class MotorcycleController : MonoBehaviour
 
         Throttle = Mathf.Clamp01(-throttleAngle / maxThrottleAngle);
         Steering = Mathf.Clamp(steeringAngle / maxSteeringAngle, -1f, 1f);
-
+        Debug.Log("Throttle: "+Throttle);
         float targetSpeed = Throttle * maxSpeed;
         float speedChange = targetSpeed > currentSpeed ? acceleration : deceleration;
 
