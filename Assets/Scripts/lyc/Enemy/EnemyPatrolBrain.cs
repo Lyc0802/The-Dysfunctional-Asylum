@@ -488,6 +488,7 @@ namespace Asylum.Enemies
             {
                 Transform start = ventEntry.entrancePortal.destination;
                 transform.SetPositionAndRotation(start.position, Quaternion.Euler(0,start.eulerAngles.y,0));
+                ventEntry.entrancePortal.PlayTransitionAudio();
             }
         }
         private bool PortalDwellComplete(VentTeleportPoint portal,ref Vector3 anchor,ref float since)
@@ -526,6 +527,7 @@ namespace Asylum.Enemies
             currentRoom=exit.id;
             // Avoid retaining the vertical pipe orientation after rejoining navigation.
             transform.rotation=Quaternion.Euler(0,atExitPortal ? ventEntry.exitPortal.destination.eulerAngles.y : transform.eulerAngles.y,0);
+            if (atExitPortal) ventEntry.exitPortal.PlayTransitionAudio();
             TargetPoint=exit; action=EnemyAction.Patrol; nextVision=0;
             if(!Navigate(exit.transform.position)) Recover();
         }

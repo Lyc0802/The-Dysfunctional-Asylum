@@ -30,6 +30,11 @@ namespace Asylum.Enemies
             (entrancePortal != null && entrancePortal.Allows(actor) && exitPortal != null && exitPortal.Allows(actor));
         public bool IsVent => id > 10;
         public bool IsTerminal => id == 10;
+        private void Start()
+        {
+            if (IsVent && entrancePortal != null && exitPortal != null && GetComponent<VentFootstepLoop>() == null)
+                gameObject.AddComponent<VentFootstepLoop>();
+        }
         public int EntryRoom => IsVent ? LinkedRoom(PatrolDirection.Backward) : id;
         public int ExitRoom => LinkedRoom(PatrolDirection.Forward);
         private int LinkedRoom(PatrolDirection direction)

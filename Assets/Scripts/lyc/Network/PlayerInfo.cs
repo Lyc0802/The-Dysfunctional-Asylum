@@ -307,6 +307,19 @@ public class PlayerInfo : NetworkBehaviour
         RPC_TeleportLocalRig(position, rotation);
     }
 
+    public void PlayVentTransitionAudio(Vector3 exteriorPosition)
+    {
+        if (Object == null || !Object.IsValid || !HasStateAuthority) return;
+        int clip = Asylum.Enemies.VentTransitionAudio.ChooseClipIndex();
+        if (clip >= 0) RPC_PlayVentTransitionAudio(clip, exteriorPosition);
+    }
+
+    [Rpc(RpcSources.StateAuthority, RpcTargets.All)]
+    private void RPC_PlayVentTransitionAudio(int clip, Vector3 exteriorPosition)
+    {
+        Asylum.Enemies.VentTransitionAudio.Play(clip, exteriorPosition, HasInputAuthority);
+    }
+
     [Rpc(RpcSources.StateAuthority, RpcTargets.InputAuthority)]
     private void RPC_TeleportLocalRig(Vector3 position, Quaternion rotation)
     {

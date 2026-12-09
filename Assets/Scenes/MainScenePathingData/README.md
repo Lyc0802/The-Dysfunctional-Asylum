@@ -73,6 +73,12 @@ Glitch／Commander 的技能設定在各自 AI Prefab 的 `GlitchBackstabAction`
 
 Glitch 的 `Proximity Kill Distance` 預設為 1 公尺，可直接在 `GlitchEnemy.prefab` 調整；此範圍內不需繞到背後或抽中點位技能，即可立即捕獲玩家，仍保留遮擋檢查。設為 0 可關閉這個近距離保底機制。
 
+## 通風管傳送音效
+
+通風管傳送已加上隨機 ladder_climb 音效：玩家本人聽 2D，其他端在主地圖對應入口／出口聽 3D；巡路 AI 進出也在主地圖管口播放 3D。設定在 `Assets/Resources/Audio/VentTransitionAudio.asset`，詳細位置與調整方式見 `Assets/Scripts/lyc/Enemy/VentTransitionAudio.md`。
+
+管內有玩家或敵人時，兩個主地圖管口會再播放同一段循環 vent_walk 音效。每條管道在第一人進入時抽選，最後一人離開才停止；有人加入或部分離開不重抽。設定在 `Assets/Resources/Audio/VentFootstepAudio.asset`，規則見 `Assets/Scripts/lyc/Enemy/VentFootstepLoop.md`。
+
 ## 通風管機關 vent_snare
 
 MainScene 的五條管道各有一個預設關閉的 `vent_snare`，使用連線 Prefab，放在管內直線中段；Vent3 位於上層。開啟時顯示方塊，怪物碰到後走既有死亡／回出生點流程，玩家可通過。已接上 Room 10 總控面板；其他事件也可綁定 `NetworkVentSnare.Open`／`Close`／`Toggle`／`SetOpen(bool)`。操作與 Prefab 接法見 `Assets/Scripts/lyc/Traps/README.md`。

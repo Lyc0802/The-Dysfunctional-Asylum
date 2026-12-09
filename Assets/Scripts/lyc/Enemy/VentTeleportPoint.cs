@@ -16,7 +16,33 @@ namespace Asylum.Enemies
         [Min(0)] public float stationaryPositionTolerance = .02f;
         [Tooltip("選填：AI 在此傳送點停留的腳底位置。留空使用傳送點本身。")]
         public Transform aiStandingPoint;
+        [Tooltip("選填：主地圖上的 3D 發聲位置。留空會依巡路點的入口／出口關係自動決定。")]
+        public Transform exteriorAudioPoint;
         public Vector3 AIStandingPosition => aiStandingPoint != null ? aiStandingPoint.position : transform.position;
+        public Vector3 ExteriorAudioPosition
+        {
+            get
+            {
+                if (exteriorAudioPoint != null) return exteriorAudioPoint.position;
+                foreach (var point in FindObjectsByType<EnemyPatrolPoint>(FindObjectsSortMode.None))
+                {
+                    if (point.gameObject.scene != gameObject.scene || !point.IsVent) continue;
+                    if (point.entrancePortal == this) return transform.position;
+                    if (point.exitPortal == this && destination != null) return destination.position;
+                }
+                return transform.position;
+            }
+        }
+
+        // Called only after a successful transfer; AI uses the same entry point after its own warp.
+        public void PlayTransitionAudio(PlayerInfo player = null, bool localTraveler = false)
+        {
+            Vector3 position = ExteriorAudioPosition;
+            if (player != null && player.Object != null && player.Object.IsValid)
+                player.PlayVentTransitionAudio(position);
+            else
+                VentTransitionAudio.Play(VentTransitionAudio.ChooseClipIndex(), position, localTraveler);
+        }
 
         private sealed class Occupant
         {
@@ -129,10 +155,19 @@ namespace Asylum.Enemies
 
         private void Teleport(Occupant entry)
         {
-            if (entry.player != null) { entry.player.Teleport(destination.position, destination.rotation); return; }
+            if (entry.player != null)
+            {
+                entry.player.Teleport(destination.position, destination.rotation);
+                PlayTransitionAudio(entry.player);
+                return;
+            }
             if (entry.nav != null && entry.nav.isActiveAndEnabled)
             {
-                if (entry.nav.Warp(destination.position)) entry.actor.rotation = destination.rotation;
+                if (entry.nav.Warp(destination.position))
+                {
+                    entry.actor.rotation = destination.rotation;
+                    PlayTransitionAudio(localTraveler: entry.target != null);
+                }
                 return;
             }
             if (entry.controller != null && entry.controller.enabled)
@@ -147,6 +182,7 @@ namespace Asylum.Enemies
                 entry.body.rotation = destination.rotation;
             }
             else entry.actor.SetPositionAndRotation(destination.position, destination.rotation);
+            PlayTransitionAudio(localTraveler: entry.target != null);
         }
     }
 }

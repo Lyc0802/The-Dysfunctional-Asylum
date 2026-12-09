@@ -49,12 +49,14 @@
     <Analyzer Include="C:\Program Files\Unity\Hub\Editor\6000.3.24f1\Editor\Data\Tools\BuildPipeline\Unity.SourceGenerators\Unity.UIToolkit.SourceGenerator.dll" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Assets\Scripts\lyc\Enemy\VentTransitionAudioSettings.cs" />
     <Compile Include="Assets\Scripts\lyc\Network\Traps\NetworkRockFall.cs" />
     <Compile Include="Assets\Scripts\lyc\ghostmove\model\CharacterModelSet.cs" />
     <Compile Include="Assets\Scripts\lyc\Network\Traps\NetworkRockGrab.cs" />
     <Compile Include="Assets\Scripts\lyc\Player\MonitorEffectController.cs" />
     <Compile Include="Assets\Scripts\lyc\Player\VRCameraSeatFollower.cs" />
     <Compile Include="Assets\Scripts\lyc\Enemy\GlitchBackstabAction.cs" />
+    <Compile Include="Assets\Scripts\lyc\Enemy\VentTransitionAudio.cs" />
     <Compile Include="Assets\Scripts\lyc\Traps\bear_trap_trigger.cs" />
     <Compile Include="Assets\Scripts\lyc\ghostmove\Freddy.cs" />
     <Compile Include="Assets\Scripts\lyc\Enemy\EnemyTimedAction.cs" />
@@ -122,6 +124,7 @@
     <Compile Include="Assets\Scripts\lyc\ghostmove\Runner.cs" />
     <Compile Include="Assets\Scripts\lyc\Enemy\EnemyPatrolPoint.cs" />
     <Compile Include="Assets\Scripts\Map\WallThicknessTool.cs" />
+    <Compile Include="Assets\Scripts\lyc\Enemy\VentFootstepLoop.cs" />
     <Compile Include="Assets\MRTK-Keyboard-main\MRTK\SDK\Experimental\NonNativeKeyboard\Scripts\AxisSlider.cs" />
     <Compile Include="Assets\MRTK-Keyboard-main\MRTK\SDK\Experimental\NonNativeKeyboard\Scripts\CapsLockHighlight.cs" />
     <Compile Include="Assets\Scripts\lyc\Enemy\EnemyDemoPlayer.cs" />
@@ -145,6 +148,7 @@
     <Compile Include="Assets\Scripts\lyc\Traps\Rope_Grab.cs" />
     <Compile Include="Assets\Scripts\lyc\Network\Traps\NetworkDoorSlide.cs" />
     <Compile Include="Assets\Scripts\lyc\ghostmove\skill\MonsterCursorLock.cs" />
+    <Compile Include="Assets\Scripts\lyc\Enemy\VentFootstepAudioSettings.cs" />
     <Compile Include="Assets\MRTK-Keyboard-main\MRTK\SDK\Experimental\NonNativeKeyboard\Scripts\KeyboardValueKey.cs" />
     <Compile Include="Assets\Scripts\lyc\Enemy\EnemySpawnSession.cs" />
     <Compile Include="Assets\Scripts\lyc\Network\FirstPersonLocomotorNetwork.cs" />
