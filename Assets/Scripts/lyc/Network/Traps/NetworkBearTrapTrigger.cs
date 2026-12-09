@@ -108,7 +108,7 @@ public class NetworkBearTrapTrigger : NetworkBehaviour
     private void TryActivate(Collider other)
     {
         if (!ready || !isActiveAndEnabled || !HasStateAuthority || IsActivated || activationPending) return;
-        if (other == null || !other.enabled) return;
+        if (other == null || !other.enabled || EnemyDeathRespawn.IsVRPlayerCollider(other)) return;
         var shape = GetComponent<Collider>();
         if (shape != null && !shape.bounds.Intersects(other.bounds)) return;
         if (other.transform.IsChildOf(Object.transform)) return;

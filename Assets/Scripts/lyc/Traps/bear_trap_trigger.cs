@@ -76,7 +76,7 @@ public class bear_trap_trigger : MonoBehaviour
     private void TryActivate(Collider other)
     {
         if (F) return;
-        if (other == null || !other.enabled) return;
+        if (other == null || !other.enabled || EnemyDeathRespawn.IsVRPlayerCollider(other)) return;
         var shape = GetComponent<Collider>();
         if (shape != null && !shape.bounds.Intersects(other.bounds)) return;
         var enemy = EnemyDeathRespawn.FromCollider(other);

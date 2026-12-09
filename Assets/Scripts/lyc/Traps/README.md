@@ -84,3 +84,7 @@ PC 玩家清單在各門之間共用同幀快照，角色位置／尺寸仍在�
 連線版 Rock_trap 的 rope_grabable 下新增 GrabArea/CapsuleCollider，為獨立 Trigger。Radius 預設 1.5（原本實體繩子的 Radius 約 0.5），抓取半徑增加為三倍；保留原實體 Collider、模型尺寸與 Rock_Fall_Trigger。實際距離會跟隨父物件 Scale；目前 MainScene 六組繩子的抓取半徑為 22.5 或 30 cm。可在該 GrabArea 的 Inspector 繼續調整 Radius。
 
 `Tools > Asylum > Repair Trap Grabs` 可重建上述 Prefab 抓取設定；MainScene 的 4 個熊夾與 6 個落石陷阱透過 Prefab 繼承更新。
+
+熊夾同時支援近距離與 remote grab：`ISDK_DistanceGrabInteraction` 上的 DistanceGrabInteractable／DistanceHandGrabInteractable 共用根 Rigidbody、Grabbable 與 MoveTowardsTargetProvider，將物件拉到手邊。GrabSync 的 Distance Controller Grabs／Distance Hand Grabs 與近距離元件一起管理，依 VR 身分與佔用狀態啟用／停用；未手動指定陣列時會在該 Grabbable 下自動尋找。`Tools > Asylum > Repair Bear Trap Remote Grab` 可只修復熊夾 Prefab 的這些設定。
+
+熊夾的接觸觸發會先排除 VR 玩家：包含 PlayerInfo.Device == VR 的本體／子 Collider，以及獨立本機 VR Rig 下的手部、輪椅或滑板 Collider（透過 Vehicle／RigAnchor 辨識，未綁定玩家時也忽略）。單機 bear_trap_trigger 與連線 NetworkBearTrapTrigger 都在 Layer 判定前過濾，不會因 VR 接觸而閉合或播放觸發音效；AI 與 PC 敵人沿用原觸發及死亡流程。
