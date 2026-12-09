@@ -22,6 +22,8 @@ namespace Asylum.Enemies
         [Min(1)] public float maximumSpeedMultiplier = 2;
         [Tooltip("Reserved for future dynamic difficulty; currently has no effect.")]
         public float aggression;
+        [Tooltip("Skip sight, hearing, pursuit and capture; keep patrol, vents and arrival actions.")]
+        public bool ignorePlayers;
         [Header("Vision")]
         public Transform eye;
         [Min(.1f)] public float sightDistance = 45;
@@ -226,7 +228,13 @@ namespace Asylum.Enemies
                 catch(System.Exception error) { Debug.LogException(error,this); EndAction(true,true); }
                 return;
             }
-            if (action!=EnemyAction.ReturnToSpawn && Time.time>=nextVision)
+            if (ignorePlayers && (action==EnemyAction.Chase || action==EnemyAction.LastSeen ||
+                action==EnemyAction.NoiseChase || action==EnemyAction.LastHeard || action==EnemyAction.Searching))
+            {
+                LastSeenPosition=default; LastHeardPosition=default;
+                Recover(); return;
+            }
+            if (!ignorePlayers && action!=EnemyAction.ReturnToSpawn && Time.time>=nextVision)
             {
                 nextVision=Time.time+Mathf.Max(.05f,visionInterval);
                 EnemyTarget visible = FindVisible();
@@ -348,7 +356,7 @@ namespace Asylum.Enemies
             return nearest;
         }
 
-        private bool CanCapture(EnemyTarget victim) => victim!=null && victim.CanBeCaptured &&
+        private bool CanCapture(EnemyTarget victim) => !ignorePlayers && victim!=null && victim.CanBeCaptured &&
             (captureAction==null || captureAction.CanCapture(victim));
 
         private void CaptureTarget()
