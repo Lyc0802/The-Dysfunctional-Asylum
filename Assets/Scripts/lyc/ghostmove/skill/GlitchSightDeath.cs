@@ -8,8 +8,9 @@ using UnityEngine;
 ///    GameManager.TryKillPlayerFromTrap → 傳送回 PC 出生點。
 ///  - 「看到」的條件：
 ///     1. 有 VR 玩家正在用監視器（MonitorManager.currentUser，且 isUsingMonitor），該監視器沒有損壞；
-///     2. 監視器畫面 = 該台監視器的位置，方向 = VR 玩家的頭部方向（MonitorManager.Render 也是這樣轉監視器）；
-///     3. Glitch 在視角範圍（viewAngle）和距離（maxDistance）內，而且中間沒有牆擋住（身體或頭任一點看得到就算）。
+///     2. 監視器畫面 = VR 玩家「實際的鏡頭」：用 VR 玩家每個 tick 送上來的頭部位置和方向（用監視器時 VR Rig 會被移到監視器那裡），
+///        所以判定範圍會跟著鏡頭一起移動、轉動；
+///     3. 只要畫面上看得到就算：Glitch 在鏡頭的水平 / 垂直視角內，而且腳、身體、頭任一點沒有被牆擋住。
 ///  - 「總共」的意思：不需要連續，被看到的時間會累加；死亡後歸零，遊戲不在進行中（大廳 / 結束）也歸零。
 ///  - 死亡值（0～1）寫到 PlayerInfo.sightDeathPercent（網路同步），Glitch 玩家畫面上由 GlitchDeathEyeHUD 用 DeathEye 眼睛顯示。
 /// 執行期自動建立，不需要放進場景。
@@ -18,10 +19,12 @@ public class GlitchSightDeath : MonoBehaviour
 {
     [Tooltip("被監視器看到累計多少秒會死亡")]
     [SerializeField] private float deathSeconds = 5f;
-    [Tooltip("監視器畫面的視角（度，整個畫面的寬度）")]
-    [SerializeField] private float viewAngle = 100f;
-    [Tooltip("監視器看得到的最遠距離（公尺）")]
-    [SerializeField] private float maxDistance = 40f;
+    [Tooltip("鏡頭的水平視角（度，整個畫面的寬度）")]
+    [SerializeField] private float horizontalFov = 110f;
+    [Tooltip("鏡頭的垂直視角（度，整個畫面的高度）")]
+    [SerializeField] private float verticalFov = 100f;
+    [Tooltip("看得到的最遠距離（公尺）")]
+    [SerializeField] private float maxDistance = 100f;
     [Tooltip("擋住視線的圖層")]
     [SerializeField] private LayerMask obstructionMask = ~0;
 
@@ -61,7 +64,7 @@ public class GlitchSightDeath : MonoBehaviour
             return;
         }
 
-        bool viewing = TryGetMonitorView(out Vector3 eye, out Vector3 forward, out PlayerInfo viewer);
+        bool viewing = TryGetMonitorView(gm.Runner, out Vector3 eye, out Quaternion view, out PlayerInfo viewer, out Transform monitor);
 
         float dt = Time.deltaTime;
         foreach (PlayerInfo p in players)
@@ -75,7 +78,7 @@ public class GlitchSightDeath : MonoBehaviour
             }
 
             _seenSeconds.TryGetValue(p, out float s);
-            if (viewing && !p.EnemyCaptured && IsSeen(eye, forward, p, viewer))
+            if (viewing && !p.EnemyCaptured && IsSeen(eye, view, p, viewer, monitor))
             {
                 s += dt;
                 if (s >= deathSeconds && gm.TryKillPlayerFromTrap(p))
@@ -102,11 +105,13 @@ public class GlitchSightDeath : MonoBehaviour
         if (!Mathf.Approximately(p.sightDeathPercent, percent)) p.sightDeathPercent = percent;
     }
 
-    // 目前的監視器畫面：位置 = 監視器，方向 = 正在用的 VR 玩家的頭
-    private static bool TryGetMonitorView(out Vector3 eye, out Vector3 forward, out PlayerInfo viewer)
+    // 目前的監視器畫面 = 正在用監視器的 VR 玩家實際的鏡頭（頭部位置和方向）
+    private static bool TryGetMonitorView(NetworkRunner runner, out Vector3 eye, out Quaternion view, out PlayerInfo viewer, out Transform monitor)
     {
-        eye = forward = Vector3.zero;
+        eye = Vector3.zero;
+        view = Quaternion.identity;
         viewer = null;
+        monitor = null;
 
         MonitorManager mm = MonitorManager.Instance;
         if (mm == null || mm.Object == null || !mm.Object.IsValid || mm.monitors == null) return false;
@@ -118,36 +123,64 @@ public class GlitchSightDeath : MonoBehaviour
         if (index < 0 || index >= mm.monitors.Length || mm.monitors[index] == null) return false;
         if (mm.IsMonitorBroken(index)) return false; // 壞掉的監視器看不到
 
-        eye = mm.monitors[index].transform.position;
-        forward = viewer.GetHeadRotation() * Vector3.forward;
+        monitor = mm.monitors[index].transform;
+
+        // VR 玩家每個 tick 都會送頭部位置 / 方向（用監視器時 PlayerInfo 不會把它存進網路變數，所以直接讀輸入）
+        if (runner != null && runner.TryGetInputForPlayer(viewer.Object.InputAuthority, out PlayerInputData input) &&
+            IsValidRotation(input.headRotation))
+        {
+            eye = input.headPosition;
+            view = input.headRotation;
+            if (eye == Vector3.zero) eye = monitor.position;
+        }
+        else
+        {
+            // 拿不到輸入時退回：監視器位置 + 監視器方向
+            eye = monitor.position;
+            view = monitor.rotation;
+        }
         return true;
     }
 
-    private bool IsSeen(Vector3 eye, Vector3 forward, PlayerInfo glitch, PlayerInfo viewer)
+    private static bool IsValidRotation(Quaternion q)
+    {
+        float m = q.x * q.x + q.y * q.y + q.z * q.z + q.w * q.w;
+        return m > 0.5f && !float.IsNaN(m);
+    }
+
+    private bool IsSeen(Vector3 eye, Quaternion view, PlayerInfo glitch, PlayerInfo viewer, Transform monitor)
     {
         CharacterController cc = glitch.GetComponent<CharacterController>();
         float height = cc != null ? cc.height : 2f;
         Vector3 basePos = glitch.transform.position + (cc != null ? cc.center - Vector3.up * height * 0.5f : Vector3.zero);
 
-        // 身體中間、頭部附近兩個點，任一點看得到就算被看到
-        return CanSee(eye, forward, basePos + Vector3.up * height * 0.5f, glitch, viewer) ||
-               CanSee(eye, forward, basePos + Vector3.up * height * 0.9f, glitch, viewer);
+        // 腳、身體、頭任一點看得到就算
+        return CanSee(eye, view, basePos + Vector3.up * height * 0.15f, glitch, viewer, monitor) ||
+               CanSee(eye, view, basePos + Vector3.up * height * 0.5f, glitch, viewer, monitor) ||
+               CanSee(eye, view, basePos + Vector3.up * height * 0.9f, glitch, viewer, monitor);
     }
 
-    private bool CanSee(Vector3 eye, Vector3 forward, Vector3 target, PlayerInfo glitch, PlayerInfo viewer)
+    private bool CanSee(Vector3 eye, Quaternion view, Vector3 target, PlayerInfo glitch, PlayerInfo viewer, Transform monitor)
     {
         Vector3 delta = target - eye;
         float dist = delta.magnitude;
         if (dist > maxDistance || dist < 0.01f) return false;
-        if (Vector3.Angle(forward, delta) > viewAngle * 0.5f) return false;
 
-        // 視線上第一個擋住的東西（略過 Glitch 自己、看的人自己、觸發器）
+        // 在鏡頭畫面裡（水平、垂直視角分開算，跟畫面的長方形一樣）
+        Vector3 local = Quaternion.Inverse(view) * delta;
+        if (local.z <= 0f) return false;
+        float h = Mathf.Atan2(Mathf.Abs(local.x), local.z) * Mathf.Rad2Deg;
+        float v = Mathf.Atan2(Mathf.Abs(local.y), local.z) * Mathf.Rad2Deg;
+        if (h > horizontalFov * 0.5f || v > verticalFov * 0.5f) return false;
+
+        // 視線上有沒有東西擋住（略過 Glitch 自己、看的人自己、監視器本身、觸發器）
         int n = Physics.RaycastNonAlloc(eye, delta / dist, _hits, dist, obstructionMask, QueryTriggerInteraction.Ignore);
         for (int i = 0; i < n; i++)
         {
             Transform t = _hits[i].transform;
             if (t == null) continue;
             if (t.IsChildOf(glitch.transform)) continue;
+            if (monitor != null && t.IsChildOf(monitor)) continue;
             if (viewer != null && (t.IsChildOf(viewer.transform) ||
                 (viewer.vrRig != null && t.IsChildOf(viewer.vrRig.transform)))) continue;
             return false; // 被牆或其他東西擋住

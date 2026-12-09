@@ -360,6 +360,7 @@ public class GlitchBackstabSkill : MonoBehaviour
         if (revealGlitches) GlitchMonitorVisibility.ForceVisible = true;
         Vector3 modelLocalPos = model != null ? model.localPosition : Vector3.zero;
         Quaternion modelLocalRot = model != null ? model.localRotation : Quaternion.identity;
+        Transform faceBone = FindFaceBone(model); // Glitch 的頭，用來讓臉對準人類的眼睛
         try
         {
 
@@ -399,10 +400,23 @@ public class GlitchBackstabSkill : MonoBehaviour
                     Vector3 face = head.forward;
                     face.y = 0f;
                     face.Normalize();
-                    Vector3 pos = head.position + face * faceDistance;
-                    pos.y = model.position.y;
-                    model.position = pos;
-                    model.rotation = Quaternion.LookRotation(-face, Vector3.up);
+
+                    // 臉朝向人類：用「Glitch 本體朝 -face」再套回模型原本相對本體的旋轉，
+                    // 這樣不管模型檔本身的朝向怎麼設，看到的都是正面
+                    model.rotation = Quaternion.LookRotation(-face, Vector3.up) * modelLocalRot;
+
+                    Vector3 facePoint = head.position + face * faceDistance; // Glitch 的臉要在的位置（人類眼前）
+                    if (faceBone != null)
+                    {
+                        // 把 Glitch 的頭（不是腳底）對到人類眼前，高度也對齊
+                        model.position += facePoint - faceBone.position;
+                    }
+                    else
+                    {
+                        Vector3 pos = facePoint;
+                        pos.y = model.position.y;
+                        model.position = pos;
+                    }
                 }
 
                 float shake = Random.Range(-shakeDegrees, shakeDegrees);
@@ -424,6 +438,20 @@ public class GlitchBackstabSkill : MonoBehaviour
             if (revealGlitches) GlitchMonitorVisibility.ForceVisible = wasForceVisible;
             if (follower != null) follower.enabled = followerWasEnabled;
         }
+    }
+
+    // 模型裡的頭部骨架（Glitch 模型是 DEF-head）；找不到就回傳 null，維持原本只對水平位置
+    private static Transform FindFaceBone(Transform model)
+    {
+        if (model == null) return null;
+        Transform best = null;
+        foreach (Transform t in model.GetComponentsInChildren<Transform>(true))
+        {
+            string n = t.name.ToLowerInvariant();
+            if (n == "def-head" || n == "mixamorig:head") return t;
+            if (best == null && n.EndsWith("head") && !n.Contains("top") && !n.Contains("end")) best = t;
+        }
+        return best;
     }
 
     // Glitch 玩家底下的模型（PlayerInfo.SpawnModel 生成的那個子物件）

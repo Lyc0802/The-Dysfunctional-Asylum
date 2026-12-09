@@ -10,7 +10,9 @@ using UnityEngine.SceneManagement;
 /// （移動由 PlayerInfo 透過網路呼叫），所以多人時 Update 不會跑、攻擊也就沒有了。
 ///  - 流程：本機 Freddy 在滑鼠鎖定時按左鍵 → PlayerInfo.RPC_RequestFreddyAttack（送給主機）
 ///          → 主機檢查冷卻、做命中判定 → PlayerInfo.RPC_PlayFreddyAttack（所有人）→ 播攻擊動畫。
-///  - 攻擊範圍、半徑、冷卻、可打到的 Layer 沿用玩家身上 Freddy 元件的設定（attackRange / attackRadius / attackCooldown / attackLayers）。
+///  - 命中判定（扇形）：目標跟 Freddy 的「水平距離」在 attackRange + attackRadius 以內、在 Freddy 面向的 ±hitHalfAngle 度內，
+///    而且中間沒有牆擋住才算打中。高度不影響（VR 玩家坐著、Freddy 比較高也打得到），背後和隔牆打不到。
+///    冷卻、可打到的 Layer 沿用玩家身上 Freddy 元件的設定（attackCooldown / attackLayers）。
 ///  - 打中 VR 玩家 = 擊殺：跟 Glitch 背後擊殺同一套流程（GlitchBackstabSkill.ServerKill）：
 ///    被殺的人看 jumpscare → 在 VR 出生點復活，並扣除最大電量的 10%。遊戲開始（InGame）後才會殺；用監視器中的人不會被殺。
 ///  - 打到其他東西跟原本一樣送 "Die" 訊息。
@@ -20,7 +22,11 @@ public class FreddyAttackSkill : MonoBehaviour
 {
     private const string GameSceneName = "MainScene";
 
+    /// <summary>攻擊扇形的半角（度）：面向左右各幾度內算打中</summary>
+    public const float HitHalfAngle = 50f;
+
     private float _nextLocalAttack;
+    private static readonly RaycastHit[] _losHits = new RaycastHit[16];
     private static readonly Dictionary<PlayerInfo, float> _serverNextAttack = new Dictionary<PlayerInfo, float>();
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
@@ -60,44 +66,87 @@ public class FreddyAttackSkill : MonoBehaviour
         _serverNextAttack[attacker] = now + Cooldown(attacker);
 
         Freddy settings = attacker.freddy;
-        float range = settings != null ? settings.attackRange : 1.5f;
-        float radius = settings != null ? settings.attackRadius : 1f;
+        float reach = settings != null ? settings.attackRange + settings.attackRadius : 2.5f;
         LayerMask layers = settings != null ? settings.attackLayers : (LayerMask)~0;
 
         CharacterController cc = attacker.GetComponent<CharacterController>();
-        Vector3 center = attacker.transform.position
-                         + Vector3.up * (cc != null ? cc.height * 0.5f : 1f)
-                         + attacker.transform.forward * range;
+        float height = cc != null ? cc.height : 2f;
+        Vector3 origin = attacker.transform.position + Vector3.up * (height * 0.5f);
+        Vector3 forward = attacker.transform.forward;
+        forward.y = 0f;
+        forward = forward.sqrMagnitude > 0.0001f ? forward.normalized : Vector3.forward;
 
         var killed = new HashSet<PlayerInfo>();
 
-        // 1) 範圍內的 VR 玩家：直接看距離（不依賴碰撞器有沒有設定好）
+        // 1) VR 玩家：扇形 + 沒被擋住（不依賴 VR 玩家碰撞器有沒有設定好）
         foreach (PlayerInfo p in FindObjectsByType<PlayerInfo>(FindObjectsSortMode.None))
         {
-            if (p == null || p == attacker || p.Device != DeviceType.VR) continue;
+            if (p == null || p == attacker || p.Object == null || !p.Object.IsValid || p.Device != DeviceType.VR) continue;
             Vector3 body = p.transform.position + Vector3.up * 0.8f;
-            if (Vector3.Distance(body, center) > radius + 0.5f) continue;
+            if (!InFan(origin, forward, body, reach)) continue;
+            if (!HasLineOfSight(origin, body, attacker, p)) continue;
             if (GlitchBackstabSkill.ServerKill(attacker, p)) killed.Add(p);
         }
 
-        // 2) 其他被打到的東西（碰撞器）
-        foreach (Collider hit in Physics.OverlapSphere(center, radius, layers, QueryTriggerInteraction.Ignore))
+        // 2) 其他東西（碰撞器）：同一個扇形
+        foreach (Collider hit in Physics.OverlapSphere(origin, reach + 0.5f, layers, QueryTriggerInteraction.Ignore))
         {
             if (hit.transform.IsChildOf(attacker.transform)) continue; // 不打到自己
 
             PlayerInfo victim = hit.GetComponentInParent<PlayerInfo>();
-            if (victim != null)
-            {
-                if (victim != attacker && !killed.Contains(victim) && GlitchBackstabSkill.ServerKill(attacker, victim))
-                    killed.Add(victim);
-                continue;
-            }
+            if (victim != null) continue; // 玩家在上面處理過了（PC 怪物隊友不會被打）
+
+            Vector3 point = hit.bounds.ClosestPoint(origin); // 用 bounds，非凸 MeshCollider 也能用
+            if (!InFan(origin, forward, point, reach)) continue;
+            if (!HasLineOfSight(origin, point, attacker, null, hit)) continue;
 
             hit.SendMessageUpwards("Die", SendMessageOptions.DontRequireReceiver);
         }
 
         foreach (PlayerInfo v in killed) Debug.Log($"Freddy 擊殺 {v.playerName}");
         return true;
+    }
+
+    // 水平距離在 reach 內，而且在面向的 ±HitHalfAngle 度內（太近的直接算中）
+    private static bool InFan(Vector3 origin, Vector3 forward, Vector3 target, float reach)
+    {
+        Vector3 flat = target - origin;
+        flat.y = 0f;
+        float dist = flat.magnitude;
+        if (dist > reach) return false;
+        if (dist < 0.4f) return true;
+        return Vector3.Angle(forward, flat) <= HitHalfAngle;
+    }
+
+    // 中間有沒有牆（略過攻擊者、目標自己和觸發器）
+    private static bool HasLineOfSight(Vector3 from, Vector3 to, PlayerInfo attacker, PlayerInfo target, Collider targetCollider = null)
+    {
+        Vector3 d = to - from;
+        float dist = d.magnitude;
+        if (dist < 0.05f) return true;
+
+        int n = Physics.RaycastNonAlloc(from, d / dist, _losHits, dist, ~0, QueryTriggerInteraction.Ignore);
+        for (int i = 0; i < n; i++)
+        {
+            Collider c = _losHits[i].collider;
+            if (c == null || c == targetCollider) continue;
+            if (targetCollider != null && SameObject(c, targetCollider)) continue;
+            Transform t = c.transform;
+            if (t.IsChildOf(attacker.transform)) continue;
+            if (target != null && (t.IsChildOf(target.transform) ||
+                (target.vrRig != null && t.IsChildOf(target.vrRig.transform)))) continue;
+            if (c.GetComponentInParent<PlayerInfo>() != null) continue; // 其他玩家不算牆
+            return false;
+        }
+        return true;
+    }
+
+    // 兩個碰撞器是不是同一個東西（同一個 NetworkObject，或同一個 Rigidbody）
+    private static bool SameObject(Collider a, Collider b)
+    {
+        NetworkObject na = a.GetComponentInParent<NetworkObject>();
+        if (na != null && na == b.GetComponentInParent<NetworkObject>()) return true;
+        return a.attachedRigidbody != null && a.attachedRigidbody == b.attachedRigidbody;
     }
 
     private static float Cooldown(PlayerInfo p)
