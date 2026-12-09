@@ -85,6 +85,7 @@ public class MinimapController : MonoBehaviour
     private Text _scaleLabel;   // 右上角：顯示範圍（公尺）
     private Text _statusLabel;
     private Text _titleLabel;   // 左上角：標題
+    private Text _clockLabel;   // 標題列中間：遊戲時鐘（12AM → 6AM）
     private Text _hintLabel;    // 下方：按鍵提示
     private Text _ventLabel;    // 在通風管裡時的提示
     private Text _northLabel;   // 地圖上方的 N
@@ -225,6 +226,17 @@ public class MinimapController : MonoBehaviour
         titleRt.anchoredPosition = new Vector2(0f, 0f);
         titleRt.offsetMin = new Vector2(padding + 2f, -headerHeight);
         titleRt.offsetMax = new Vector2(-padding, 0f);
+
+        // 遊戲時鐘（標題列正中間）：遊戲開始到人類獲勝 = 半夜 12 點到早上 6 點
+        _clockLabel = CreateText(panelGo.transform, "Clock", 13, TextAnchor.MiddleCenter);
+        _clockLabel.fontStyle = FontStyle.Bold;
+        _clockLabel.color = textColor;
+        var clockRt = _clockLabel.rectTransform;
+        clockRt.anchorMin = new Vector2(0f, 1f);
+        clockRt.anchorMax = new Vector2(1f, 1f);
+        clockRt.pivot = new Vector2(0.5f, 1f);
+        clockRt.offsetMin = new Vector2(padding, -headerHeight);
+        clockRt.offsetMax = new Vector2(-padding, 0f);
 
         _scaleLabel = CreateText(panelGo.transform, "ScaleLabel", 12, TextAnchor.MiddleRight);
         _scaleLabel.color = textColor;
@@ -417,6 +429,7 @@ public class MinimapController : MonoBehaviour
         _arrow.sizeDelta = new Vector2(arrowSize, arrowSize);
         _dim.enabled = _isBig;
         _titleLabel.fontSize = _isBig ? 16 : 13;
+        _clockLabel.fontSize = _isBig ? 18 : 14;
         _scaleLabel.fontSize = _isBig ? 14 : 12;
         _hintLabel.fontSize = _isBig ? 13 : 11;
         _hintLabel.text = _isBig
@@ -442,6 +455,7 @@ public class MinimapController : MonoBehaviour
         float ppm = _mapPxW / Mathf.Max(0.01f, view);                   // 每公尺幾像素（寬高一樣）
         float viewH = _mapPxH / ppm;                                    // 高度方向顯示的公尺數
         _scaleLabel.text = $"{view:0} m";
+        UpdateClock();
 
         Vector3 p = _player.position;
         bool inVent = false;
@@ -485,6 +499,22 @@ public class MinimapController : MonoBehaviour
         UpdateMonitorMarkers(center, ppm);
         UpdateVentMarkers(center, ppm);
         _arrowOutline.SetAsLastSibling();
+    }
+
+    // 遊戲時鐘：一局 6 分鐘，每過 1 分鐘直接跳 1 小時（12 AM → 1 AM → … → 6 AM），5 點以後變亮黃色
+    private void UpdateClock()
+    {
+        if (_clockLabel == null) return;
+        GameManager gm = GameManager.Instance;
+        if (gm == null || gm.Object == null || !gm.Object.IsValid || gm.State != GameState.InGame)
+        {
+            _clockLabel.text = "";
+            return;
+        }
+
+        int hour = Mathf.Clamp(Mathf.FloorToInt(gm.InGameTime / 60f), 0, 6);
+        _clockLabel.text = $"{(hour == 0 ? 12 : hour)} AM";
+        _clockLabel.color = hour >= 5 ? new Color(1f, 0.85f, 0.4f, 1f) : textColor;
     }
 
     private void CacheVentBounds(Scene scene)
@@ -690,6 +720,7 @@ public class MinimapController : MonoBehaviour
         _roundSprite = null;
         _roundTexture = null;
         _titleLabel = null;
+        _clockLabel = null;
         _hintLabel = null;
         _ventLabel = null;
         _northLabel = null;

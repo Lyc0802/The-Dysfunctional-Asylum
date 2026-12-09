@@ -48,6 +48,7 @@ public class GameManager : NetworkBehaviour
         ? Mathf.Max(0f, PreparationTimer.RemainingTime(Runner) ?? 0f)
         : 0f;
     [SerializeField] private float VRWinningTime = 600f;
+    public float WinningTime => VRWinningTime; // 小地圖的遊戲時鐘（12AM→6AM）用
     [SerializeField] private TMP_Text winningText;
     private WinningTeam displayedWinner;
     private bool winningTextInitialized;
