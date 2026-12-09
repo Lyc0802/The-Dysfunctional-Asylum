@@ -530,6 +530,23 @@ public class PlayerInfo : NetworkBehaviour
         GlitchBackstabSkill.OnBackstab(this, killer);
     }
 
+    // ---- Freddy 攻擊（邏輯在 FreddyAttackSkill.cs） ----
+
+    // Freddy 端 → 主機：請求攻擊（主機檢查冷卻並做命中判定）
+    [Rpc(RpcSources.InputAuthority, RpcTargets.StateAuthority)]
+    public void RPC_RequestFreddyAttack()
+    {
+        if (FreddyAttackSkill.ServerTryAttack(this)) RPC_PlayFreddyAttack();
+    }
+
+    // 主機 → 所有人：播放這個 Freddy 的攻擊動畫
+    [Rpc(RpcSources.StateAuthority, RpcTargets.All)]
+    public void RPC_PlayFreddyAttack()
+    {
+        FreddyModelAnimator anim = GetComponentInChildren<FreddyModelAnimator>();
+        if (anim != null) anim.PlayAttack();
+    }
+
     // Commander 端 → 主機：地圖技能開 / 關（CommanderMapSkill 呼叫）
     [Rpc(RpcSources.InputAuthority, RpcTargets.StateAuthority)]
     public void RPC_SetMapSkill(NetworkBool on)

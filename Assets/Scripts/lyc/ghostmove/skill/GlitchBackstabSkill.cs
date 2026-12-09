@@ -19,6 +19,7 @@ using UnityEngine.UI;
 ///     2. Glitch 強制現形（平常只能在監視器看到），並貼到臉前，
 ///     3. 畫面抖動一下後結束。
 ///  - 人類在用監視器時不能被背後擊殺（身體不在原位）。
+///  - 遊戲開始（GameManager.State == InGame）後才能擊殺；大廳階段圖示變暗、按 E 沒反應，主機也會擋掉。
 /// 執行期自動建立，不需要放進場景。
 /// </summary>
 [DefaultExecutionOrder(2000)] // 在 VRCameraSeatFollower(1000) 之後
@@ -103,7 +104,11 @@ public class GlitchBackstabSkill : MonoBehaviour
             return;
         }
 
-        if (Time.unscaledTime >= _nextScan)
+        if (!IsGameStarted())
+        {
+            _target = null; // 遊戲還沒開始（大廳）：不能擊殺，圖示維持變暗
+        }
+        else if (Time.unscaledTime >= _nextScan)
         {
             _nextScan = Time.unscaledTime + 0.1f;
             _target = FindBackstabTarget(glitch, maxDistance, backAngle);
@@ -124,6 +129,13 @@ public class GlitchBackstabSkill : MonoBehaviour
             _cooldownEnd = Time.unscaledTime + cooldown;
             glitch.RPC_RequestBackstab(_target);
         }
+    }
+
+    // 遊戲開始後（GameManager.State == InGame）才能背後擊殺；大廳階段不行
+    private static bool IsGameStarted()
+    {
+        GameManager gm = GameManager.Instance;
+        return gm != null && gm.Object != null && gm.Object.IsValid && gm.State == GameState.InGame;
     }
 
     private static PlayerInfo FindLocalGlitch()
@@ -191,6 +203,7 @@ public class GlitchBackstabSkill : MonoBehaviour
         if (self == null || killer == null || victim == null) return;
         if (!killer.HasStateAuthority || self._serverVictims.Contains(victim) || victim.EnemyCaptured) return;
 
+        if (!IsGameStarted()) return; // 遊戲開始（InGame）後才能擊殺
         if (killer.Device != DeviceType.PC || killer.character != PCPlayerCharacter.Glitch) return;
         if (victim.Device != DeviceType.VR || victim.isUsingMonitor) return;
 
@@ -203,6 +216,26 @@ public class GlitchBackstabSkill : MonoBehaviour
         victim.SetEnemyCaptured(true);
         victim.RPC_PlayBackstab(killer);
         self.StartCoroutine(self.ServerFinishKill(victim));
+    }
+
+    /// <summary>
+    /// 其他怪物（例如 Freddy 攻擊）在主機上直接擊殺 VR 玩家：跟背後擊殺同一套流程
+    /// （所有人播動畫、被殺的人看 jumpscare → 復活 + 扣電量），只是不檢查「在背後」。回傳 true = 擊殺成立。
+    /// </summary>
+    public static bool ServerKill(PlayerInfo killer, PlayerInfo victim)
+    {
+        if (Instance == null) Bootstrap();
+        GlitchBackstabSkill self = Instance;
+        if (self == null || killer == null || victim == null || killer == victim) return false;
+        if (!killer.HasStateAuthority || self._serverVictims.Contains(victim) || victim.EnemyCaptured) return false;
+        if (!IsGameStarted()) return false; // 遊戲開始後才能擊殺
+        if (victim.Device != DeviceType.VR || victim.isUsingMonitor) return false;
+
+        self._serverVictims.Add(victim);
+        victim.SetEnemyCaptured(true);
+        victim.RPC_PlayBackstab(killer);
+        self.StartCoroutine(self.ServerFinishKill(victim));
+        return true;
     }
 
     public static float BeginAICapture(Asylum.Enemies.EnemyTarget target, Transform killer)

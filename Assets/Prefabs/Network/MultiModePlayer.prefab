@@ -296,7 +296,7 @@ MonoBehaviour:
   maxHeadYaw: 100
   minPitch: -60
   maxPitch: 60
-  forwardSpeed: 2.5
+  forwardSpeed: 5
   backwardSpeed: 1.2
   turnSpeed: 90
 --- !u!114 &9201376461903754224
@@ -315,7 +315,7 @@ MonoBehaviour:
   mouseSensitivity: 0.1
   minPitch: -60
   maxPitch: 60
-  moveSpeed: 3
+  moveSpeed: 6.5
   bobAmplitude: 0.05
   bobFrequency: 0.8
 --- !u!114 &283200129540257090
@@ -334,7 +334,7 @@ MonoBehaviour:
   mouseSensitivity: 0.1
   minPitch: -60
   maxPitch: 60
-  moveSpeed: 3
+  moveSpeed: 8
   gravity: -20
   attackRange: 1.5
   attackRadius: 1
