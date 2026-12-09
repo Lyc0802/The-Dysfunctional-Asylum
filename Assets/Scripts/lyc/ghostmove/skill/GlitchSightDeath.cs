@@ -3,7 +3,8 @@ using Fusion;
 using UnityEngine;
 
 /// <summary>
-/// Glitch（PC 玩家）被 VR 玩家「用監視器」看到，累計滿 deathSeconds 秒就死亡。
+/// Glitch（PC 玩家，以及 AI Glitch）被 VR 玩家「用監視器」看到，累計滿 deathSeconds 秒就死亡。
+///  - AI Glitch（有 GlitchEnemyVisibility 的敵人）同樣判定，死亡走 EnemyDeathRespawn（死亡後重生）。
 ///  - 只在主機上判斷（GameManager 的 State Authority），結果透過既有的陷阱死亡流程處理：
 ///    GameManager.TryKillPlayerFromTrap → 傳送回 PC 出生點。
 ///  - 「看到」的條件：
@@ -29,6 +30,8 @@ public class GlitchSightDeath : MonoBehaviour
     [SerializeField] private LayerMask obstructionMask = ~0;
 
     private readonly Dictionary<PlayerInfo, float> _seenSeconds = new Dictionary<PlayerInfo, float>();
+    private readonly Dictionary<Asylum.Enemies.GlitchEnemyVisibility, float> _aiSeen = new Dictionary<Asylum.Enemies.GlitchEnemyVisibility, float>(); // AI Glitch
+    private readonly List<Asylum.Enemies.GlitchEnemyVisibility> _aiDead = new List<Asylum.Enemies.GlitchEnemyVisibility>();
     private readonly List<PlayerInfo> _dead = new List<PlayerInfo>();
     private readonly RaycastHit[] _hits = new RaycastHit[16];
 
@@ -60,6 +63,7 @@ public class GlitchSightDeath : MonoBehaviour
         if (gm.State != GameState.InGame)
         {
             _seenSeconds.Clear();
+            _aiSeen.Clear();
             foreach (PlayerInfo p in players) Publish(p, 0f);
             return;
         }
@@ -90,6 +94,35 @@ public class GlitchSightDeath : MonoBehaviour
             _seenSeconds[p] = s;
             Publish(p, s / Mathf.Max(0.01f, deathSeconds));
         }
+
+        // AI Glitch：同樣的判定，累計滿 deathSeconds 秒就死亡並重生（EnemyDeathRespawn）
+        foreach (var ai in FindObjectsByType<Asylum.Enemies.GlitchEnemyVisibility>(FindObjectsSortMode.None))
+        {
+            if (ai == null || !ai.isActiveAndEnabled) continue;
+            var brain = ai.GetComponent<Asylum.Enemies.EnemyPatrolBrain>();
+            if (brain == null || !brain.isActiveAndEnabled) { _aiSeen.Remove(ai); continue; }
+
+            _aiSeen.TryGetValue(ai, out float s);
+            if (viewing && IsSeenAI(eye, view, ai.transform, viewer, monitor))
+            {
+                s += dt;
+                if (s >= deathSeconds)
+                {
+                    if (!ai.TryGetComponent(out Asylum.Enemies.EnemyDeathRespawn life))
+                        life = ai.gameObject.AddComponent<Asylum.Enemies.EnemyDeathRespawn>();
+                    if (life.DieAndRespawn())
+                    {
+                        s = 0f;
+                        Debug.Log($"AI Glitch {ai.name} 被監視器看到 {deathSeconds:0} 秒，死亡");
+                    }
+                    else s = deathSeconds; // 現在不能死（例如正在處理別的事），下一幀再試
+                }
+            }
+            _aiSeen[ai] = s;
+        }
+        _aiDead.Clear();
+        foreach (var ai in _aiSeen.Keys) if (ai == null) _aiDead.Add(ai);
+        foreach (var ai in _aiDead) _aiSeen.Remove(ai);
 
         // 離開的玩家
         _dead.Clear();
@@ -155,12 +188,24 @@ public class GlitchSightDeath : MonoBehaviour
         Vector3 basePos = glitch.transform.position + (cc != null ? cc.center - Vector3.up * height * 0.5f : Vector3.zero);
 
         // 腳、身體、頭任一點看得到就算
-        return CanSee(eye, view, basePos + Vector3.up * height * 0.15f, glitch, viewer, monitor) ||
-               CanSee(eye, view, basePos + Vector3.up * height * 0.5f, glitch, viewer, monitor) ||
-               CanSee(eye, view, basePos + Vector3.up * height * 0.9f, glitch, viewer, monitor);
+        return CanSee(eye, view, basePos + Vector3.up * height * 0.15f, glitch.transform, viewer, monitor) ||
+               CanSee(eye, view, basePos + Vector3.up * height * 0.5f, glitch.transform, viewer, monitor) ||
+               CanSee(eye, view, basePos + Vector3.up * height * 0.9f, glitch.transform, viewer, monitor);
     }
 
-    private bool CanSee(Vector3 eye, Quaternion view, Vector3 target, PlayerInfo glitch, PlayerInfo viewer, Transform monitor)
+    // AI Glitch：腳底 = NavMeshAgent 位置減掉 baseOffset，高度用 agent.height
+    private bool IsSeenAI(Vector3 eye, Quaternion view, Transform ai, PlayerInfo viewer, Transform monitor)
+    {
+        var agent = ai.GetComponent<UnityEngine.AI.NavMeshAgent>();
+        float height = agent != null ? Mathf.Max(0.5f, agent.height) : 2f;
+        Vector3 basePos = ai.position - Vector3.up * (agent != null ? agent.baseOffset : 0f);
+
+        return CanSee(eye, view, basePos + Vector3.up * height * 0.15f, ai, viewer, monitor) ||
+               CanSee(eye, view, basePos + Vector3.up * height * 0.5f, ai, viewer, monitor) ||
+               CanSee(eye, view, basePos + Vector3.up * height * 0.9f, ai, viewer, monitor);
+    }
+
+    private bool CanSee(Vector3 eye, Quaternion view, Vector3 target, Transform glitch, PlayerInfo viewer, Transform monitor)
     {
         Vector3 delta = target - eye;
         float dist = delta.magnitude;
@@ -179,7 +224,7 @@ public class GlitchSightDeath : MonoBehaviour
         {
             Transform t = _hits[i].transform;
             if (t == null) continue;
-            if (t.IsChildOf(glitch.transform)) continue;
+            if (t.IsChildOf(glitch)) continue;
             if (monitor != null && t.IsChildOf(monitor)) continue;
             if (viewer != null && (t.IsChildOf(viewer.transform) ||
                 (viewer.vrRig != null && t.IsChildOf(viewer.vrRig.transform)))) continue;

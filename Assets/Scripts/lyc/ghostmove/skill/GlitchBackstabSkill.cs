@@ -226,7 +226,10 @@ public class GlitchBackstabSkill : MonoBehaviour
     /// 其他怪物（例如 Freddy 攻擊）在主機上直接擊殺 VR 玩家：跟背後擊殺同一套流程
     /// （所有人播動畫、被殺的人看 jumpscare → 復活 + 扣電量），只是不檢查「在背後」。回傳 true = 擊殺成立。
     /// </summary>
-    public static bool ServerKill(PlayerInfo killer, PlayerInfo victim)
+    public static bool ServerKill(PlayerInfo killer, PlayerInfo victim) => ServerKill(killer, victim, true);
+
+    /// <summary>playDefaultJumpscare = false：只處理擊殺流程（復活、扣電量），jumpscare 由呼叫的人自己播（例如 Commander 木偶）。</summary>
+    public static bool ServerKill(PlayerInfo killer, PlayerInfo victim, bool playDefaultJumpscare)
     {
         if (Instance == null) Bootstrap();
         GlitchBackstabSkill self = Instance;
@@ -237,7 +240,7 @@ public class GlitchBackstabSkill : MonoBehaviour
 
         self._serverVictims.Add(victim);
         victim.SetEnemyCaptured(true);
-        victim.RPC_PlayBackstab(killer);
+        if (playDefaultJumpscare) victim.RPC_PlayBackstab(killer);
         self.StartCoroutine(self.ServerFinishKill(victim));
         return true;
     }
@@ -330,7 +333,7 @@ public class GlitchBackstabSkill : MonoBehaviour
         Instance.StartCoroutine(Instance.AIJumpscare(victim.vrRig, FindHead(victim.vrRig), position, rotation, PCPlayerCharacter.Freddy));
     }
 
-    private static Transform FindHead(GameObject rig)
+    public static Transform FindHead(GameObject rig)
     {
         var anchor = rig.GetComponent<RigAnchor>();
         if (anchor != null && anchor.headAnchor != null) return anchor.headAnchor;
@@ -374,6 +377,7 @@ public class GlitchBackstabSkill : MonoBehaviour
         Vector3 modelLocalPos = model != null ? model.localPosition : Vector3.zero;
         Quaternion modelLocalRot = model != null ? model.localRotation : Quaternion.identity;
         Transform faceBone = FindFaceBone(model); // Glitch 的頭，用來讓臉對準人類的眼睛
+        FindEyes(model, out Transform eyeL, out Transform eyeR); // 有眼睛骨架時，用兩眼中間當臉的中心
         GameObject darkness = null;
         try
         {
@@ -420,18 +424,25 @@ public class GlitchBackstabSkill : MonoBehaviour
 
                 if (model != null)
                 {
-                    Vector3 face = head.forward;
+                    // 臉置中：Glitch 的臉放在人類視線正前方（包含抬頭 / 低頭），並轉向人類
+                    Vector3 look = head.forward;
+                    Vector3 face = look;
                     face.y = 0f;
                     face.Normalize();
+                    Vector3 facing = Mathf.Abs(look.y) < 0.95f ? look : face; // 幾乎垂直看時只用水平方向，避免翻轉
 
-                    // 臉朝向人類：用「Glitch 本體朝 -face」再套回模型原本相對本體的旋轉，
-                    // 這樣不管模型檔本身的朝向怎麼設，看到的都是正面
-                    model.rotation = Quaternion.LookRotation(-face, Vector3.up) * modelLocalRot;
+                    // 用「Glitch 本體朝 -facing」再套回模型原本相對本體的旋轉，不管模型檔朝向怎麼設，看到的都是正面
+                    model.rotation = Quaternion.LookRotation(-facing, Vector3.up) * modelLocalRot;
 
-                    Vector3 facePoint = head.position + face * faceDistance; // Glitch 的臉要在的位置（人類眼前）
-                    if (faceBone != null)
+                    Vector3 facePoint = head.position + look * faceDistance; // 畫面正中央、眼前 faceDistance 公尺
+                    if (eyeL != null && eyeR != null)
                     {
-                        // 把 Glitch 的頭（不是腳底）對到人類眼前，高度也對齊
+                        // 兩眼中間對準畫面中央
+                        model.position += facePoint - (eyeL.position + eyeR.position) * 0.5f;
+                    }
+                    else if (faceBone != null)
+                    {
+                        // 沒有眼睛骨架：把頭對到畫面中央
                         model.position += facePoint - faceBone.position;
                     }
                     else
@@ -468,7 +479,7 @@ public class GlitchBackstabSkill : MonoBehaviour
     private static Mesh _darkMesh;
     private static Material _darkMaterial;
 
-    private static GameObject CreateDarkness(Transform head)
+    public static GameObject CreateDarkness(Transform head)
     {
         if (head == null) return null;
 
@@ -504,6 +515,19 @@ public class GlitchBackstabSkill : MonoBehaviour
         mr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
         mr.receiveShadows = false;
         return go;
+    }
+
+    // 模型裡左右眼的骨架（Glitch 是 eye.L / eye.R）
+    private static void FindEyes(Transform model, out Transform left, out Transform right)
+    {
+        left = right = null;
+        if (model == null) return;
+        foreach (Transform t in model.GetComponentsInChildren<Transform>(true))
+        {
+            string n = t.name.ToLowerInvariant();
+            if (n == "eye.l" || n == "lefteye" || n == "mixamorig:lefteye") left = t;
+            else if (n == "eye.r" || n == "righteye" || n == "mixamorig:righteye") right = t;
+        }
     }
 
     // 模型裡的頭部骨架（Glitch 模型是 DEF-head）；找不到就回傳 null，維持原本只對水平位置

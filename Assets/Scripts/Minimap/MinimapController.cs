@@ -46,6 +46,8 @@ public class MinimapController : MonoBehaviour
 
     [Header("Monitor Markers")]
     [SerializeField] private Color monitorIdleColor = new Color(0.35f, 0.85f, 0.95f, 1f);
+    [Tooltip("大地圖上通風管出入口的顏色")]
+    [SerializeField] private Color ventColor = new Color(1f, 0.6f, 0.2f, 1f);
     [Tooltip("貼圖解析度上限（像素）")]
     [SerializeField] private int maxTextureSize = 1024;
     [SerializeField] private float maxPixelsPerMeter = 4f;
@@ -90,7 +92,13 @@ public class MinimapController : MonoBehaviour
     private RectTransform _arrowOutline;
     private Texture2D _roundTexture;
     private Sprite _roundSprite;
-    private float _mapPx;       // 地圖本身（正方形）的像素邊長
+    private float _mapPx;       // 地圖本身的像素寬度（小地圖是正方形）
+    private float _mapPxW, _mapPxH; // 地圖區的像素寬 / 高（大地圖依迷宮長寬比，不是正方形）
+    private float _layoutMapH;
+    private bool _fitBig;       // 剛打開大地圖：讓整個迷宮剛好塞滿地圖
+    private readonly List<MonitorMarker> _ventMarkers = new List<MonitorMarker>();
+    private readonly List<Asylum.Enemies.EnemyPatrolPoint> _vents = new List<Asylum.Enemies.EnemyPatrolPoint>();
+    private float _nextVentRefresh;
     private Texture2D _mapTexture;
     private Texture2D _arrowTexture;
     private Texture2D _circleTexture;
@@ -347,12 +355,8 @@ public class MinimapController : MonoBehaviour
         {
             _isBig = !_isBig;
 
-            // 開啟大地圖：縮放到整張地圖剛好完整顯示在畫面中央
-            if (_isBig && bigMapCenteredOnWorld)
-            {
-                float fit = Mathf.Max(_worldRect.width, _worldRect.height) * 1.05f;
-                bigViewSizeMeters = Mathf.Clamp(fit, minBigViewSizeMeters, maxBigViewSizeMeters);
-            }
+            // 開啟大地圖：整個迷宮剛好塞滿地圖（套完版面後在 UpdateMinimap 算）
+            if (_isBig && bigMapCenteredOnWorld) _fitBig = true;
         }
 
         float dir = 0f;
@@ -369,18 +373,31 @@ public class MinimapController : MonoBehaviour
 
     private void ApplyLayout()
     {
-        // frameSize = 地圖（正方形）邊長；外框再加上邊距、標題列、提示列
-        float frameSize;
+        // 地圖區的像素寬 / 高；外框再加上邊距、標題列、提示列
+        float mapW, mapH;
         if (_isBig)
-            frameSize = Mathf.Min(Screen.width, Screen.height) * bigScreenRatio - headerHeight - footerHeight;
+        {
+            // 大地圖：依迷宮的長寬比，盡量放大到畫面裡
+            float aspect = _worldRect.height > 0.01f ? _worldRect.width / _worldRect.height : 1f;
+            float availW = Screen.width * 0.94f - padding * 2f - 3f;
+            float availH = Screen.height * bigScreenRatio - headerHeight - footerHeight - 3f;
+            mapW = Mathf.Min(availW, availH * aspect);
+            mapH = mapW / aspect;
+        }
         else
-            frameSize = size;
+        {
+            mapW = mapH = size;
+        }
+        float frameSize = mapW;
 
-        if (_layoutBig == _isBig && Mathf.Approximately(_layoutFrameSize, frameSize)) return;
+        if (_layoutBig == _isBig && Mathf.Approximately(_layoutFrameSize, frameSize) && Mathf.Approximately(_layoutMapH, mapH)) return;
 
         _layoutBig = _isBig;
         _layoutFrameSize = frameSize;
+        _layoutMapH = mapH;
         _frameSize = frameSize;
+        _mapPxW = mapW;
+        _mapPxH = mapH;
 
         if (_isBig)
         {
@@ -393,8 +410,8 @@ public class MinimapController : MonoBehaviour
             _frame.anchoredPosition = new Vector2(-margin, -margin);
         }
 
-        _mapPx = frameSize;
-        _frame.sizeDelta = new Vector2(frameSize + padding * 2f + 3f, frameSize + headerHeight + footerHeight + 3f);
+        _mapPx = mapW;
+        _frame.sizeDelta = new Vector2(mapW + padding * 2f + 3f, mapH + headerHeight + footerHeight + 3f);
         float arrowSize = _isBig ? 26f : 18f;
         _arrowOutline.sizeDelta = new Vector2(arrowSize + 6f, arrowSize + 6f);
         _arrow.sizeDelta = new Vector2(arrowSize, arrowSize);
@@ -402,7 +419,9 @@ public class MinimapController : MonoBehaviour
         _titleLabel.fontSize = _isBig ? 16 : 13;
         _scaleLabel.fontSize = _isBig ? 14 : 12;
         _hintLabel.fontSize = _isBig ? 13 : 11;
-        _hintLabel.text = _isBig ? "[ - ] [ + ] 縮放      [ M ] 關閉" : "[ - ] [ + ] 縮放   [ M ] 大地圖";
+        _hintLabel.text = _isBig
+            ? $"<color=#{ColorUtility.ToHtmlStringRGB(monitorIdleColor)}>● 監視器</color>   <color=#{ColorUtility.ToHtmlStringRGB(ventColor)}>■ 通風管（入 / 出）</color>      [ - ] [ + ] 縮放   [ M ] 關閉"
+            : "[ - ] [ + ] 縮放   [ M ] 大地圖";
         _statusLabel.gameObject.SetActive(false); // 不顯示監視器狀態清單
     }
 
@@ -411,7 +430,17 @@ public class MinimapController : MonoBehaviour
         HandleInput();
         ApplyLayout();
 
-        float view = _isBig ? bigViewSizeMeters : viewSizeMeters;
+        if (_fitBig && _mapPxH > 1f)
+        {
+            // 整個迷宮剛好塞滿地圖（留一點邊）
+            float fit = Mathf.Max(_worldRect.width, _worldRect.height * _mapPxW / _mapPxH) * 1.04f;
+            bigViewSizeMeters = Mathf.Clamp(fit, minBigViewSizeMeters, maxBigViewSizeMeters);
+            _fitBig = false;
+        }
+
+        float view = _isBig ? bigViewSizeMeters : viewSizeMeters;     // 地圖寬度方向顯示的公尺數
+        float ppm = _mapPxW / Mathf.Max(0.01f, view);                   // 每公尺幾像素（寬高一樣）
+        float viewH = _mapPxH / ppm;                                    // 高度方向顯示的公尺數
         _scaleLabel.text = $"{view:0} m";
 
         Vector3 p = _player.position;
@@ -429,6 +458,7 @@ public class MinimapController : MonoBehaviour
             _arrowOutline.gameObject.SetActive(false);
             _statusLabel.gameObject.SetActive(false);
             foreach (var marker in _markers) marker.root.gameObject.SetActive(false);
+            foreach (var marker in _ventMarkers) marker.root.gameObject.SetActive(false);
             return;
         }
 
@@ -440,21 +470,21 @@ public class MinimapController : MonoBehaviour
         float u = (center.x - _worldRect.xMin) / _worldRect.width;
         float v = (center.z - _worldRect.yMin) / _worldRect.height;
         float halfU = view * 0.5f / _worldRect.width;
-        float halfV = view * 0.5f / _worldRect.height;
+        float halfV = viewH * 0.5f / _worldRect.height;
 
         _mapImage.uvRect = new Rect(u - halfU, v - halfV, halfU * 2f, halfV * 2f);
 
         // 箭頭位置（視圖中心 = 玩家時在正中央）與面向：輪椅車身朝向（按 W 前進的方向），不受滑鼠轉頭影響
-        float mapPx = _mapPx;
-        Vector2 arrowPos = new Vector2(p.x - center.x, p.z - center.z) * (mapPx / view);
-        float limit = mapPx * 0.5f;
+        Vector2 arrowPos = new Vector2(p.x - center.x, p.z - center.z) * ppm;
         _arrowOutline.anchoredPosition = arrowPos;
-        _arrowOutline.gameObject.SetActive(Mathf.Abs(arrowPos.x) <= limit && Mathf.Abs(arrowPos.y) <= limit);
+        _arrowOutline.gameObject.SetActive(Mathf.Abs(arrowPos.x) <= _mapPxW * 0.5f && Mathf.Abs(arrowPos.y) <= _mapPxH * 0.5f);
 
         float yaw = _player.eulerAngles.y;
         _arrowOutline.localRotation = Quaternion.Euler(0f, 0f, -yaw);
 
-        UpdateMonitorMarkers(center, view);
+        UpdateMonitorMarkers(center, ppm);
+        UpdateVentMarkers(center, ppm);
+        _arrowOutline.SetAsLastSibling();
     }
 
     private void CacheVentBounds(Scene scene)
@@ -533,7 +563,7 @@ public class MinimapController : MonoBehaviour
         return img;
     }
 
-    private void UpdateMonitorMarkers(Vector3 playerPos, float view)
+    private void UpdateMonitorMarkers(Vector3 playerPos, float pxPerMeter)
     {
         MonitorManager mm = MonitorManager.Instance;
         bool ready = mm != null && mm.Object != null && mm.Object.IsValid && mm.monitors != null;
@@ -553,9 +583,8 @@ public class MinimapController : MonoBehaviour
             _arrowOutline.SetAsLastSibling();
         }
 
-        float mapPx = _mapPx;
-        float pxPerMeter = mapPx / view;
-        float half = mapPx * 0.5f + 20f;
+        float halfW = _mapPxW * 0.5f + 20f;
+        float halfH = _mapPxH * 0.5f + 20f;
 
         for (int i = 0; i < _markers.Count; i++)
         {
@@ -574,12 +603,76 @@ public class MinimapController : MonoBehaviour
             Vector3 mp = monitor.transform.position;
             Vector2 pos = new Vector2(mp.x - playerPos.x, mp.z - playerPos.z) * pxPerMeter;
 
-            marker.root.gameObject.SetActive(Mathf.Abs(pos.x) <= half && Mathf.Abs(pos.y) <= half);
+            marker.root.gameObject.SetActive(Mathf.Abs(pos.x) <= halfW && Mathf.Abs(pos.y) <= halfH);
             marker.root.anchoredPosition = pos;
 
             marker.dot.color = color;
             marker.halo.enabled = false;
             marker.label.color = color;
+        }
+    }
+
+    // ---------------------------------------------------------- Vents（大地圖上的通風管出入口，有編號）
+
+    // 通風管編號 = 巡路點 id - 10（Point 11～15 → 通風管 1～5）；入口 = 地圖上的進入點，出口 = 出來的位置
+    private void UpdateVentMarkers(Vector3 center, float pxPerMeter)
+    {
+        if (!_isBig)
+        {
+            foreach (MonitorMarker m in _ventMarkers) m.root.gameObject.SetActive(false);
+            return;
+        }
+
+        if (Time.unscaledTime >= _nextVentRefresh)
+        {
+            _nextVentRefresh = Time.unscaledTime + 2f;
+            _vents.Clear();
+            foreach (var point in FindObjectsByType<Asylum.Enemies.EnemyPatrolPoint>(FindObjectsSortMode.None))
+            {
+                if (point == null || !point.IsVent || point.entrancePortal == null || point.exitPortal == null ||
+                    point.exitPortal.destination == null) continue;
+                _vents.Add(point);
+            }
+            _vents.Sort((a, b) => a.id.CompareTo(b.id));
+        }
+
+        while (_ventMarkers.Count < _vents.Count * 2)
+        {
+            var m = CreateMarker(_ventMarkers.Count);
+            m.root.name = $"Vent_{_ventMarkers.Count}";
+            m.dot.sprite = _roundSprite;      // 圓角方塊，和監視器的圓點區分
+            m.dot.type = Image.Type.Sliced;
+            m.dot.pixelsPerUnitMultiplier = 16f / 4f;
+            m.dot.rectTransform.sizeDelta = new Vector2(16f, 16f);
+            m.halo.enabled = false;
+            m.label.fontStyle = FontStyle.Bold;
+            m.label.gameObject.AddComponent<Outline>().effectColor = new Color(0f, 0f, 0f, 0.85f);
+            _ventMarkers.Add(m);
+        }
+
+        float halfW = _mapPxW * 0.5f + 20f;
+        float halfH = _mapPxH * 0.5f + 20f;
+        for (int i = 0; i < _ventMarkers.Count; i++)
+        {
+            MonitorMarker marker = _ventMarkers[i];
+            int v = i / 2;
+            bool exit = (i % 2) == 1;
+            if (v >= _vents.Count || _vents[v] == null)
+            {
+                marker.root.gameObject.SetActive(false);
+                continue;
+            }
+
+            var point = _vents[v];
+            int number = point.id - 10;
+            Vector3 wp = exit ? point.exitPortal.destination.position : point.entrancePortal.transform.position;
+            Vector2 pos = new Vector2(wp.x - center.x, wp.z - center.z) * pxPerMeter;
+
+            marker.root.gameObject.SetActive(Mathf.Abs(pos.x) <= halfW && Mathf.Abs(pos.y) <= halfH);
+            marker.root.anchoredPosition = pos;
+            marker.dot.color = exit ? new Color(ventColor.r, ventColor.g, ventColor.b, 0.55f) : ventColor; // 出口顏色淡一點
+            marker.label.text = exit ? $"通{number}出" : $"通{number}入";
+            marker.label.color = ventColor;
         }
     }
 
@@ -613,6 +706,8 @@ public class MinimapController : MonoBehaviour
         _arrowTexture = null;
         _circleTexture = null;
         _markers.Clear();
+        _ventMarkers.Clear();
+        _vents.Clear();
         _ventBounds.Clear();
         _player = null;
         _isBig = false;
@@ -656,8 +751,8 @@ public class MinimapController : MonoBehaviour
                 Vector2[] hull = ProjectedHull(mf.sharedMesh.bounds, mr.transform.localToWorldMatrix);
                 if (hull.Length < 3) continue;
 
-                // 只用牆壁與地板決定地圖範圍
-                if (kind != Kind.Prop)
+                // 只用牆壁與地板決定地圖範圍（細小的東西不算，例如通風口格柵，避免地圖範圍被撐大）
+                if (kind != Kind.Prop && Mathf.Max(wb.size.x, wb.size.z) >= 1.5f)
                 {
                     foreach (Vector2 h in hull)
                     {

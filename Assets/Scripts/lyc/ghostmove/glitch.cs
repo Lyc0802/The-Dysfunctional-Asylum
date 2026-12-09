@@ -12,6 +12,7 @@ public class Glitch : MonoBehaviour
 
     [Header("移動")]
     public float moveSpeed = 3f;
+    public float gravity = -20f;            // 重力（往下），跟 Freddy 一樣
 
     [Header("漂浮晃動")]
     public float bobAmplitude = 0.05f;      // 上下晃動幅度
@@ -21,6 +22,7 @@ public class Glitch : MonoBehaviour
     private float headYaw;
     private float pitch;
     private Vector3 pivotBasePos;
+    private float verticalVelocity;
 
     void Awake()
     {
@@ -76,6 +78,11 @@ public class Glitch : MonoBehaviour
     {
         Vector3 direction = transform.rotation * new Vector3(move.x, 0f, move.y);
         Vector3 velocity = Vector3.ClampMagnitude(direction, 1f) * moveSpeed * VentZones.SpeedMultiplier(transform.position); // 通風管裡減半
+
+        // 重力（保持貼地；從高處會掉下來）
+        if (controller.isGrounded && verticalVelocity < 0f) verticalVelocity = -2f;
+        verticalVelocity += gravity * dt;
+        velocity.y = verticalVelocity;
 
         controller.Move(velocity * dt);   
     }

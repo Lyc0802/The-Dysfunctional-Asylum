@@ -554,6 +554,27 @@ public class PlayerInfo : NetworkBehaviour
     // ---- Freddy 攻擊（邏輯在 FreddyAttackSkill.cs） ----
 
     // Freddy 端 → 主機：請求攻擊（主機檢查冷卻並做命中判定）
+    // ---- Commander 彈射木偶（邏輯在 CommanderPuppetLaunchSkill.cs） ----
+
+    [Rpc(RpcSources.InputAuthority, RpcTargets.StateAuthority)]
+    public void RPC_RequestPuppetLaunch(Vector3 dir)
+    {
+        CommanderPuppetLaunchSkill.ServerLaunch(this, dir);
+    }
+
+    [Rpc(RpcSources.StateAuthority, RpcTargets.All)]
+    public void RPC_PlayPuppetLaunch(Vector3 endPoint, float duration)
+    {
+        CommanderPuppetLaunchSkill.PlayLaunch(this, endPoint, duration);
+    }
+
+    // 主機 → 所有人：在「被木偶打中的人」身上呼叫，那台 VR 播放木偶 jumpscare
+    [Rpc(RpcSources.StateAuthority, RpcTargets.All)]
+    public void RPC_PlayPuppetJumpscare(PlayerInfo commander)
+    {
+        CommanderPuppetLaunchSkill.OnPuppetJumpscare(this, commander);
+    }
+
     [Rpc(RpcSources.InputAuthority, RpcTargets.StateAuthority)]
     public void RPC_RequestFreddyAttack()
     {
