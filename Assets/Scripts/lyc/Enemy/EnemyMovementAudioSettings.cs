@@ -11,6 +11,8 @@ namespace Asylum.Enemies
         public AudioClip glitchMid;
         public AudioClip glitchFar;
         [Range(0, 1)] public float volume = .8f;
+        [Tooltip("Additional gain in dB for enemy footsteps and Glitch's distance bands. 0 preserves the original level.")]
+        [Range(-20, 20)] public float gainDecibels = 5;
         [Min(.01f)] public float minDistance = 1;
         [Min(.1f)] public float ordinaryMaxDistance = 15;
         [Header("Glitch: exclusive distance bands (metres)")]

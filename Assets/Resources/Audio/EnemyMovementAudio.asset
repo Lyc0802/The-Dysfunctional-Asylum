@@ -18,6 +18,7 @@ MonoBehaviour:
   glitchMid: {fileID: 8300000, guid: 3cb3f99ed80bb96418c4c57374e6bf60, type: 3}
   glitchFar: {fileID: 8300000, guid: 3aeb92f91788c91498203e54c96536a1, type: 3}
   volume: 0.8
+  gainDecibels: 5
   minDistance: 1
   ordinaryMaxDistance: 15
   closeEnd: 3
