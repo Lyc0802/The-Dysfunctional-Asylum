@@ -28,6 +28,10 @@ public class MinimapController : MonoBehaviour
     [Tooltip("按住縮放鍵時，每秒縮放的倍率")]
     [SerializeField] private float zoomSpeed = 1.8f;
 
+    [Header("Excluded Areas")]
+    [Tooltip("不畫進地圖的場景根物件名稱（例如起始大廳 floor），地圖範圍也不會把它算進去")]
+    [SerializeField] private string[] excludedRootNames = { "floor" };
+
     [Header("Big Map (press M)")]
     [Tooltip("大地圖邊長 = 螢幕較短邊 × 此比例")]
     [SerializeField] private float bigScreenRatio = 0.8f;
@@ -490,6 +494,8 @@ public class MinimapController : MonoBehaviour
 
         foreach (GameObject root in scene.GetRootGameObjects())
         {
+            if (System.Array.IndexOf(excludedRootNames, root.name) >= 0) continue; // 起始大廳等不畫進地圖
+
             foreach (MeshRenderer mr in root.GetComponentsInChildren<MeshRenderer>(false))
             {
                 if (!mr.enabled) continue;

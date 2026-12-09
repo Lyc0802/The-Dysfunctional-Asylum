@@ -40,6 +40,10 @@ public class CommanderMapSkill : MonoBehaviour
     [Tooltip("按住縮放鍵時，每秒縮放的倍率")]
     [SerializeField] private float zoomSpeed = 1.8f;
 
+    [Header("Excluded Areas")]
+    [Tooltip("不畫進地圖的場景根物件名稱（例如起始大廳 floor），地圖範圍也不會把它算進去")]
+    [SerializeField] private string[] excludedRootNames = { "floor" };
+
     [Header("Skill (Commander only)")]
     [Tooltip("開關地圖技能的按鍵（原本小地圖用 M，所以這裡避開）")]
     [SerializeField] private Key skillKey = Key.Q;
@@ -835,6 +839,8 @@ public class CommanderMapSkill : MonoBehaviour
 
         foreach (GameObject root in scene.GetRootGameObjects())
         {
+            if (System.Array.IndexOf(excludedRootNames, root.name) >= 0) continue; // 起始大廳等不畫進地圖
+
             foreach (MeshRenderer mr in root.GetComponentsInChildren<MeshRenderer>(false))
             {
                 if (!mr.enabled) continue;
