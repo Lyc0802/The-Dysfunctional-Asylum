@@ -31062,6 +31062,14 @@ PrefabInstance:
       propertyPath: m_TextStyleHashCode
       value: -1183493901
       objectReference: {fileID: 0}
+    - target: {fileID: 4210522939753117672, guid: 29668b3b73813fd45b3c0cc58a0d9045, type: 3}
+      propertyPath: doorDrainPercentPerSecond
+      value: 0.075
+      objectReference: {fileID: 0}
+    - target: {fileID: 4210522939753117672, guid: 29668b3b73813fd45b3c0cc58a0d9045, type: 3}
+      propertyPath: ventSnareDrainPercentPerSecond
+      value: 0.075
+      objectReference: {fileID: 0}
     - target: {fileID: 4367472838835819566, guid: 29668b3b73813fd45b3c0cc58a0d9045, type: 3}
       propertyPath: rock
       value: 
