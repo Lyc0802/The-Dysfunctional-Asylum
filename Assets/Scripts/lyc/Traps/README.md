@@ -2,7 +2,7 @@
 
 `vent_snare` 是通風管內的可開關機關。開啟時顯示一片方塊並啟用 Trigger；關閉時隱藏方塊並停用 Trigger。預設關閉，開啟後持續有效，能處理多隻敵人，直到控制面板將它關閉。
 
-玩家不受傷，也不會被方塊擋住。怪物接觸時呼叫現有 `EnemyDeathRespawn.DieAndRespawn()`，發出死亡事件、清除追擊／通風狀態，立即傳送回出生點並恢復巡邏等待。`onEnemyKilled` 在該次死亡流程後提供受影響的 EnemyDeathRespawn；`onOpened`／`onClosed` 可綁定之後的提示或音效。
+VR 玩家不受傷，也不會被方塊擋住。AI 與 PC 操控的敵人接觸時呼叫共用 `EnemyDeathRespawn.DieAndRespawn()`，發出死亡事件、清除追擊／通風狀態，立即傳送回出生點並恢復巡邏等待。`onEnemyKilled` 在該次死亡流程後提供受影響的 EnemyDeathRespawn；`onOpened`／`onClosed` 可綁定之後的提示或音效。
 
 ## Prefab 與場景位置
 
@@ -23,7 +23,7 @@ MainScene 已透過總控制面板接線。其他 UnityEvent 可直接綁定對�
 
 MainScene 使用連線版，請綁定 `NetworkVentSnare` 的方法。該元件向 State Authority 請求開關，並以 Networked IsOpen 在各端呈現；尚未啟動 Runner 的獨立測試可直接本機切換。可在該元件的右上角選單執行 Open Snare／Close Snare／Toggle Snare 測試。
 
-機關開關已同步；敵人仍沿用目前的本機 AI／死亡重生流程，未在此改寫 AI 位置同步。
+機關開關使用既有同步狀態；連線 AI 與 PC 敵人的死亡僅由 State Authority 判定，客戶端保留機關呈現。
 
 ## 碰撞處理
 
@@ -47,10 +47,18 @@ Editor 選單：`Tools > Asylum > Create Vent Snare Prefabs` 建立缺少的 Pre
 
 根物件位於管道上層地面高度。`Regions` 指向子物件的 BoxCollider，定義管內範圍；這些 Collider 刻意停用，不影響通行，也不依賴 Trigger 事件。可以調整其 Transform／Size 以配合管道，粒子的發射範圍會在啟動時跟隨對應 BoxCollider；新增範圍時也要將該物件的 ParticleSystem 加入 `Flames`。根物件 Scale 會同時影響判定與火焰。選取機關可看橘色範圍線。
 
-火焰使用本專案的 URP 粒子 Shader／材質。`onStarted`、`onFinished` 可接提示與音效，onFinished 會在死亡判定後發出。連線版使用 TickTimer，遠端中途加入只呈現剩餘火焰，不重播已結束的傷害；正式玩家由 State Authority 處理死亡，目前的本機 AI 則沿用各端既有的死亡重生機制。
+火焰使用本專案的 URP 粒子 Shader／材質。`onStarted`、`onFinished` 可接提示與音效，onFinished 會在死亡判定後發出。連線版使用 TickTimer，遠端中途加入只呈現剩餘火焰，不重播已結束的傷害；正式玩家與連線 AI 由 State Authority 處理死亡；獨立測試的本機 AI 維持原有死亡重生流程。
 
 Editor 選單 `Tools > Asylum > Create Vent Fire Prefabs` 建立缺少的 Prefab；`Install Vent Fires in MainScene` 依目前管道的地板、牆與天花板補上範圍，保留已存在的機關。之後改動管道幾何時須同步調整 Regions。
 
 MainScene 的 Room 10 總控制面板已連接全部 8 扇門、6 個落石陷阱與五組擋板／火焰。門拉桿向下關門、向上開門；落石按鈕升起石頭並啟動 10 秒觸發窗口。配置與擴充方式見同目錄 `ControlPanel.md`。
 
 面板接上既有 GameManager 共用電量：每扇面板關閉的門、每片面板啟用的擋板各耗最大電量 0.15%／秒；落石與火焰每次成功面板啟動各扣 2%。設定與落石／火焰各自預設 10 秒的冷卻都集中在面板 Inspector。手動或直接 API 啟動不扣這些費用。電量不足禁止面板啟動；歸零時自動打開面板關閉的門並收起面板啟用的擋板，已付費的一次性機關繼續完成。
+
+## PC 操控角色的陷阱死亡
+
+落石、通風管擋板、門及捕獸夾都能辨識 `PlayerInfo.Device == PC`，不依選擇 Freddy、Glitch 或 Commander 而改變。玩家根物件或其子 Collider 都會找到同一個 `EnemyDeathRespawn`；首次接觸時自動補上此元件，不必重新綁定場景／Prefab。落石先快照指定房間內的 AI 與 PC，才逐一處理死亡；通風管擋板保留實際重疊檢查，門保留貼近地板才擊殺的限制，捕獸夾保留閉合 0.5 秒後擊殺及 DeathCount 防重複判斷。擋板的 `onEnemyKilled` 現在也可能收到 PC 根物件上的 EnemyDeathRespawn。
+
+PC 路徑呼叫現有 `GameManager.TryKillPlayerFromTrap`：發出 `RPC_NotifyTrapDeath`／`EnemyTarget.onCaptured`，傳送至 GameManager 的 PC Spawn Point 並恢復存活。不扣額外電量、不結束回合、不變更角色。沒有可用出生點、已被捕、不同 Runner 或沒有 State Authority 時不執行；AI 保留原本出生點／巡邏重設。
+
+落石、擋板、門與捕獸夾不因這次整合而殺死 VR 玩家。Vent Fire 仍在第 3 秒殺死管內的 PC、VR 與 AI；PC 火焰死亡也更新同一個 DeathCount，避免尚未結算的捕獸夾再次擊殺已重生的角色。

@@ -355,6 +355,8 @@ public class GlitchBackstabSkill : MonoBehaviour
             }
 
             // 2. Glitch 貼到臉前 + 畫面抖動
+            // This coroutine runs only on the victim's input-authority peer (or a local test camera).
+            Asylum.Enemies.GameEventAudio.PlayJumpscare();
             for (float t = 0f; t < holdDuration; t += Time.deltaTime)
             {
                 if (rig == null || head == null) yield break;

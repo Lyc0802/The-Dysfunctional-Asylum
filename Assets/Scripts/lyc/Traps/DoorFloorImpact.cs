@@ -1,6 +1,7 @@
 using UnityEngine;
 using Asylum.Enemies;
 using System.Collections.Generic;
+using UnityEngine.SceneManagement;
 
 // Door_slide supplies its intended displacement before moving the Transform.
 // Sweeping the box catches floor impacts even when a fast pull crosses the floor
@@ -74,6 +75,7 @@ public class DoorFloorImpact : MonoBehaviour
         touching.Clear();
         for (int i = 0; i < count; i++)
         {
+            if (contacts[i].gameObject.scene.GetPhysicsScene() != gameObject.scene.GetPhysicsScene()) continue;
             var enemy = EnemyDeathRespawn.FromCollider(contacts[i]);
             if (enemy != null) touching.Add(enemy);
         }
@@ -115,7 +117,8 @@ public class DoorFloorImpact : MonoBehaviour
         {
             if (hit.collider.transform.IsChildOf(transform)) continue;
             if (floorCollider != null && hit.collider != floorCollider) continue;
-            if (floorCollider == null && hit.collider.GetComponentInParent<EnemyPatrolBrain>() != null) continue;
+            if (floorCollider == null && (hit.collider.GetComponentInParent<EnemyPatrolBrain>() != null ||
+                hit.collider.GetComponentInParent<PlayerInfo>() != null)) continue;
             if (Vector3.Dot(hit.normal, Vector3.up) < .5f) continue;
             distance = Mathf.Min(distance, hit.distance);
         }

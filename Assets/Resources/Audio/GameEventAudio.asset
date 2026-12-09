@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ab2a6613aea9844dad11f6ba425b2f9, type: 3}
+  m_Name: GameEventAudio
+  m_EditorClassIdentifier: Assembly-CSharp::Asylum.Enemies.GameEventAudioSettings
+  jumpscare: {fileID: 8300000, guid: ca965cadb691fe64cb5a284585e85de7, type: 3}
+  jumpscareVolume: 0.8
+  powerDown: {fileID: 8300000, guid: b0362c9ab3c1ffe4eab150edec1bfe52, type: 3}
+  powerDownVolume: 0.8
