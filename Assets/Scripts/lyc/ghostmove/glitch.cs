@@ -75,7 +75,7 @@ public class Glitch : MonoBehaviour
     public void Move(Vector2 move, float dt)
     {
         Vector3 direction = transform.rotation * new Vector3(move.x, 0f, move.y);
-        Vector3 velocity = Vector3.ClampMagnitude(direction, 1f) * moveSpeed;
+        Vector3 velocity = Vector3.ClampMagnitude(direction, 1f) * moveSpeed * VentZones.SpeedMultiplier(transform.position); // 通風管裡減半
 
         controller.Move(velocity * dt);   
     }

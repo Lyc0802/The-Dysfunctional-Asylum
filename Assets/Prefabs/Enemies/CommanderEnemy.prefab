@@ -452,8 +452,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Asylum.Enemies.EnemyPatrolBrain
   points: []
   spawnPoint: {fileID: 0}
-  walkSpeed: 2.5
-  ventSpeed: 3
+  walkSpeed: 1.25
+  ventSpeed: 0.75
   ventWeight: 1
   aiLevel: 1
   minimumWait: 0.25

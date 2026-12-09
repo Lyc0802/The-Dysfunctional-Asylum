@@ -57,6 +57,7 @@
     <Compile Include="Assets\Scripts\lyc\Player\VRCameraSeatFollower.cs" />
     <Compile Include="Assets\Scripts\lyc\Enemy\GlitchBackstabAction.cs" />
     <Compile Include="Assets\Scripts\lyc\Enemy\VentTransitionAudio.cs" />
+    <Compile Include="Assets\Scripts\lyc\ghostmove\VentZones.cs" />
     <Compile Include="Assets\Scripts\lyc\Traps\bear_trap_trigger.cs" />
     <Compile Include="Assets\Scripts\lyc\ghostmove\Freddy.cs" />
     <Compile Include="Assets\Scripts\lyc\Enemy\GameEventAudio.cs" />

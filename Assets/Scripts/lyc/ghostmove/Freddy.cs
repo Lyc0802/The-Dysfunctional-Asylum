@@ -93,7 +93,7 @@ public class Freddy : MonoBehaviour
         // 參數名稱要和 Animator 視窗裡的一模一樣（大小寫也要相同）：move
         animator?.SetBool("move", move != Vector2.zero);
         Vector3 direction = transform.rotation * new Vector3(move.x, 0f, move.y);
-        Vector3 velocity = Vector3.ClampMagnitude(direction, 1f) * moveSpeed;
+        Vector3 velocity = Vector3.ClampMagnitude(direction, 1f) * moveSpeed * VentZones.SpeedMultiplier(transform.position); // 通風管裡減半
 
         // 重力（保持貼地）
         if (controller.isGrounded && verticalVelocity < 0f) verticalVelocity = -2f;

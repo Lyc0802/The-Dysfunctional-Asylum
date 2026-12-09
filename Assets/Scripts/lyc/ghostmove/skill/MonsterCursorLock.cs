@@ -99,9 +99,12 @@ public class MonsterCursorLock : MonoBehaviour
                info.character == PCPlayerCharacter.Freddy;
     }
 
+    private static PCCharacterUI _panel;
+
     private static bool IsCharacterPanelOpen()
     {
-        // 只會找到啟用中的物件；選角面板關掉時會回傳 null
-        return FindFirstObjectByType<PCCharacterUI>() != null;
+        // 只找一次（包含關閉中的），之後只看它有沒有開著；不要每幀搜尋整個場景
+        if (_panel == null) _panel = FindFirstObjectByType<PCCharacterUI>(FindObjectsInactive.Include);
+        return _panel != null && _panel.gameObject.activeInHierarchy;
     }
 }

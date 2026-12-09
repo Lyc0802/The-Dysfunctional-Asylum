@@ -44,7 +44,7 @@ public class Commander : MonoBehaviour
 
         Quaternion rotation = transform.rotation * Quaternion.Euler(0f, steer * turnSpeed * dt, 0f);
 
-        float speed = throttle >= 0f ? forwardSpeed : backwardSpeed;
+        float speed = (throttle >= 0f ? forwardSpeed : backwardSpeed) * VentZones.SpeedMultiplier(transform.position); // 通風管裡減半
         Vector3 movement = rotation * Vector3.forward * throttle * speed * dt;
 
         motor.Move(movement, rotation, dt);
