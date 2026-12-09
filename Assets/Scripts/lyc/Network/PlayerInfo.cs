@@ -399,7 +399,7 @@ public class PlayerInfo : NetworkBehaviour
         }
 
 
-        if (input.usingMotor)
+        if (UsingMotor)
         {
             if (motorcycleController == null) return;
             if (GameManager.Instance.currentBattery > 0  || GameManager.Instance.State == GameState.Lobby)
