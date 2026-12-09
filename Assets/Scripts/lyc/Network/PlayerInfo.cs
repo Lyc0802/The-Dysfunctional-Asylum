@@ -55,6 +55,7 @@ public class PlayerInfo : NetworkBehaviour
     [Networked] private float MotorcycleSpeed { get; set; }
     [Networked] public bool isUsingMonitor { get; set; }
     [Networked] public NetworkBool isUsingMapSkill { get; set; } // Commander 地圖技能開啟中（CommanderBookAnimator 翻書用）
+    [Networked] private float LookYaw { get; set; } // Glitch / Freddy 身體的水平朝向（網路同步，客戶端重算時才不會重複轉）
     [Networked] public float sightDeathPercent { get; set; } // Glitch 被監視器看到的死亡值 0～1（主機 GlitchSightDeath 寫入，GlitchDeathEyeHUD 顯示）
 
     [Networked, OnChangedRender(nameof(OnEnemyCapturedChanged))]
@@ -176,6 +177,8 @@ public class PlayerInfo : NetworkBehaviour
                 vrRig.GetComponent<Vehicle>().playerInfo = this;
             }
         }
+
+        if (HasStateAuthority) LookYaw = transform.eulerAngles.y;
 
         SpawnModel();
     }
@@ -306,6 +309,7 @@ public class PlayerInfo : NetworkBehaviour
             networkCharacterController.Teleport(position, rotation);
         else
             transform.SetPositionAndRotation(position, rotation);
+        LookYaw = rotation.eulerAngles.y;
 
         RPC_TeleportLocalRig(position, rotation);
     }
@@ -357,26 +361,42 @@ public class PlayerInfo : NetworkBehaviour
 
     private void UpdatePC(PlayerInputData input)
     {
+        // 客戶端預測時，同一個 tick 可能被重算好幾次（resimulation）。
+        // 原本 Look 是「目前角度 + 滑鼠位移」，重算時會一直疊加 → 放開滑鼠後視角還會繼續轉。
+        //  - 身體水平朝向改存在網路變數 LookYaw：重算時會回到正確的值再加，不會疊加。
+        //  - 抬頭低頭（只有本機鏡頭）只在第一次算這個 tick 時套用。
+        bool forward = Runner.IsForward;
+        Vector2 pitchOnly = forward ? new Vector2(0f, input.Look.y) : Vector2.zero;
+
         switch (character)
         {
             case PCPlayerCharacter.Commander:
                 if (commander == null) break;
-                commander.Look(input.Look, HasInputAuthority);
+                if (forward) commander.Look(input.Look, HasInputAuthority); // 指揮官只轉鏡頭（本機），身體靠輪椅
                 commander.Drive(input.Move, Runner.DeltaTime);
+                LookYaw = transform.eulerAngles.y; // 換成其他角色時從目前朝向接著轉
                 break;
             case PCPlayerCharacter.Glitch:
                 if (glitch == null) break;
-                glitch.Look(input.Look, HasInputAuthority);
+                ApplyYaw(input.Look.x * glitch.mouseSensitivity);
+                glitch.Look(pitchOnly, HasInputAuthority);
                 glitch.Move(input.Move, Runner.DeltaTime);
                 break;
             case PCPlayerCharacter.Freddy:
             case PCPlayerCharacter.Unknown:
             default:
                 if (freddy == null) break;
-                freddy.Look(input.Look, HasInputAuthority);
+                ApplyYaw(input.Look.x * freddy.mouseSensitivity);
+                freddy.Look(pitchOnly, HasInputAuthority);
                 freddy.Move(input.Move, Runner.DeltaTime);
                 break;
         }
+    }
+
+    private void ApplyYaw(float deltaDegrees)
+    {
+        LookYaw = Mathf.Repeat(LookYaw + deltaDegrees, 360f);
+        transform.rotation = Quaternion.Euler(0f, LookYaw, 0f);
     }
 
     private void UpdateVR(PlayerInputData input)

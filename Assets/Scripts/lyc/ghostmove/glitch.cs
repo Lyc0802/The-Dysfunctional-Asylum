@@ -25,7 +25,7 @@ public class Glitch : MonoBehaviour
     void Awake()
     {
         controller = GetComponent<CharacterController>();
-        pivotBasePos = cameraPivot.localPosition;
+        pivotBasePos = cameraPivot != null ? cameraPivot.localPosition : Vector3.zero; // 多人時 cameraPivot 由 PlayerInfo.Spawned 之後才指定
         headYaw = transform.eulerAngles.y;   // 從場景擺放的方向開始
     }
 
@@ -82,6 +82,7 @@ public class Glitch : MonoBehaviour
 
     void Hover()
     {
+        if (cameraPivot == null) return;
         float offset = Mathf.Sin(Time.time * bobFrequency * Mathf.PI * 2f) * bobAmplitude;
         cameraPivot.localPosition = pivotBasePos + Vector3.up * offset;
     }
