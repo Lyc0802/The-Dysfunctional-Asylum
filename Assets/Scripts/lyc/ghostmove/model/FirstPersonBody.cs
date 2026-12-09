@@ -100,7 +100,7 @@ public class FirstPersonBody : MonoBehaviour
         Vector3 eyeWorld = eyeOffsetInModelSpace || _eyeAnchor2 != null
             ? basePos + transform.TransformVector(eyeOffset)
             : _eyeAnchor.TransformPoint(eyeOffset);
-        _eyeLocal = transform.parent.InverseTransformPoint(eyeWorld);
+        _eyeLocal = ClampInsideCollider(transform.parent.InverseTransformPoint(eyeWorld));
         _hasEye = true;
 
         Shrink();
@@ -128,6 +128,7 @@ public class FirstPersonBody : MonoBehaviour
 
             // 第一次接手鏡頭：從玩家原點開始算，不繼承上一個角色模型留下的高度（換角色時才不會一直往上疊）
             if (_camera.transform.parent == transform.parent) _camera.transform.localPosition = Vector3.zero;
+            if (_camera.nearClipPlane > 0.05f) _camera.nearClipPlane = 0.05f; // 鏡頭離牆很近時不要切到牆
             _extra = Vector3.zero;
             _lastWritten = Vector3.zero;
         }
@@ -144,6 +145,23 @@ public class FirstPersonBody : MonoBehaviour
         if (cur != _lastWritten) _extra = cur;
         _lastWritten = _eyeLocal + _extra;
         cam.localPosition = _lastWritten;
+    }
+
+    // 鏡頭水平方向不能超出玩家的碰撞膠囊（CharacterController），不然貼牆時鏡頭會在牆裡面、看穿牆壁
+    private Vector3 ClampInsideCollider(Vector3 p)
+    {
+        CharacterController cc = transform.parent.GetComponent<CharacterController>();
+        if (cc == null) return p;
+
+        Vector3 c = cc.center;
+        float margin = 0.1f; // 留一點距離給鏡頭的近裁切面
+        float r = Mathf.Max(0f, cc.radius - margin);
+
+        Vector2 h = new Vector2(p.x - c.x, p.z - c.z);
+        if (h.magnitude > r) h = h.normalized * r;
+
+        // 只限制水平（前後左右）；高度照眼睛，Glitch / Freddy 的眼睛比膠囊頂端高，壓下來鏡頭會掉進身體裡
+        return new Vector3(c.x + h.x, p.y, c.z + h.y);
     }
 
     // 換角色時這個模型會被刪掉：把鏡頭放回玩家原點，交給下一個模型

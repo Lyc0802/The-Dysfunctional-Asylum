@@ -121,6 +121,10 @@ MonoBehaviour:
   hideObjectNames: []
   shrinkBoneNames:
   - DEF-head
+  - DEF-ear.L
+  - DEF-ear.R
+  - DEF-neck
+  - DEF-spine.003
   eyeAnchorName: eye.L
   eyeAnchorName2: eye.R
   eyeAnchorBlend: 0.5
