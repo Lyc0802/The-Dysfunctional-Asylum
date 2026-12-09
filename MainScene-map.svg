@@ -1,0 +1,1402 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="1500"
+   height="1320"
+   viewBox="0 0 1500 1320"
+   version="1.1"
+   id="svg198"
+   sodipodi:docname="MainScene-map.svg"
+   inkscape:version="1.4.4 (dcaf3e7, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview198"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:zoom="0.6280303"
+     inkscape:cx="750.75995"
+     inkscape:cy="660"
+     inkscape:window-width="1920"
+     inkscape:window-height="1009"
+     inkscape:window-x="-8"
+     inkscape:window-y="-8"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg198" />
+  <title
+     id="title1">MainScene 主地圖</title>
+  <desc
+     id="desc1">依場景 XZ 平面繪製，向上為正 Z。房間 01 至 10 與七類互動物件。</desc>
+  <style
+     id="style1">text{font-family:'Microsoft JhengHei','Noto Sans CJK TC',Arial,sans-serif;fill:#213b42}.mono{font-family:Consolas,monospace;letter-spacing:1px}</style>
+  <defs
+     id="defs10">
+    <g
+       id="icon-rock">
+      <circle
+         r="13"
+         fill="#ab4b29"
+         stroke="white"
+         stroke-width="2"
+         id="circle1" />
+      <g
+         fill="none"
+         stroke="white"
+         stroke-width="1.6"
+         stroke-linecap="round"
+         stroke-linejoin="round"
+         id="g2">
+        <path
+           d="m-8 5 2-7 6-3 7 4 1 6Z"
+           id="path1" />
+        <path
+           d="m-5-9 1-2m4 3 2-4"
+           id="path2" />
+      </g>
+    </g>
+    <g
+       id="icon-door">
+      <circle
+         r="13"
+         fill="#30678c"
+         stroke="white"
+         stroke-width="2"
+         id="circle2" />
+      <g
+         fill="none"
+         stroke="white"
+         stroke-width="1.6"
+         stroke-linecap="round"
+         stroke-linejoin="round"
+         id="g4">
+        <path
+           d="M-7 7V-8H6V7M-6 7l9 2V-5l-9-2"
+           id="path3" />
+        <path
+           d="M0 1h1"
+           id="path4" />
+      </g>
+    </g>
+    <g
+       id="icon-cam">
+      <circle
+         r="13"
+         fill="#7355a6"
+         stroke="white"
+         stroke-width="2"
+         id="circle4" />
+      <g
+         fill="none"
+         stroke="white"
+         stroke-width="1.6"
+         stroke-linecap="round"
+         stroke-linejoin="round"
+         id="g5">
+        <path
+           d="m-8-5 12-1 2 6-11 2Zm14 3 3-3v7L6 0M-3 3v4h-5"
+           id="path5" />
+      </g>
+    </g>
+    <g
+       id="icon-entry">
+      <circle
+         r="13"
+         fill="#197662"
+         stroke="white"
+         stroke-width="2"
+         id="circle5" />
+      <g
+         fill="none"
+         stroke="white"
+         stroke-width="1.6"
+         stroke-linecap="round"
+         stroke-linejoin="round"
+         id="g6">
+        <path
+           d="M1-7h6V7H1M-8 0H3m-4-4 4 4-4 4"
+           id="path6" />
+      </g>
+    </g>
+    <g
+       id="icon-exit">
+      <circle
+         r="13"
+         fill="#267d86"
+         stroke="white"
+         stroke-width="2"
+         id="circle6" />
+      <g
+         fill="none"
+         stroke="white"
+         stroke-width="1.6"
+         stroke-linecap="round"
+         stroke-linejoin="round"
+         id="g7">
+        <path
+           d="M-1-7h-6V7h6M-3 0H8M4-4l4 4-4 4"
+           id="path7" />
+      </g>
+    </g>
+    <g
+       id="icon-panel">
+      <circle
+         r="13"
+         fill="#a47315"
+         stroke="white"
+         stroke-width="2"
+         id="circle7" />
+      <g
+         fill="none"
+         stroke="white"
+         stroke-width="1.6"
+         stroke-linecap="round"
+         stroke-linejoin="round"
+         id="g8">
+        <rect
+           x="-8"
+           y="-7"
+           width="16"
+           height="14"
+           rx="2"
+           id="rect7" />
+        <path
+           d="M-4-3v6m4-6v6m4-6v6m-9-4h2m2-2h2m2 4h2"
+           id="path8" />
+      </g>
+    </g>
+    <g
+       id="icon-view">
+      <circle
+         r="13"
+         fill="#3b6374"
+         stroke="white"
+         stroke-width="2"
+         id="circle8" />
+      <g
+         fill="none"
+         stroke="white"
+         stroke-width="1.6"
+         stroke-linecap="round"
+         stroke-linejoin="round"
+         id="g9">
+        <path
+           d="M-9 0Q0-12 9 0 0 12-9 0Z"
+           id="path9" />
+        <circle
+           r="2.5"
+           id="circle9" />
+      </g>
+    </g>
+    <pattern
+       id="grid"
+       width="50"
+       height="50"
+       patternUnits="userSpaceOnUse">
+      <path
+         d="M50 0H0V50"
+         fill="none"
+         stroke="#dde4df"
+         stroke-width="1"
+         id="path10" />
+    </pattern>
+  </defs>
+  <rect
+     width="1500"
+     height="1320"
+     fill="#f8f9f4"
+     id="rect10" />
+  <text
+     x="121.88496"
+     y="98.31736"
+     font-size="74.3404px"
+     font-weight="700"
+     id="text11"
+     style="stroke-width:1.77001">主地圖</text>
+  <path
+     d="M44 129H1456"
+     stroke="#29464a"
+     stroke-width="2"
+     id="path11" />
+  <rect
+     x="45"
+     y="146"
+     width="1088"
+     height="1110"
+     fill="url(#grid)"
+     id="rect11" />
+  <g
+     id="room-floors"
+     fill="#dce8e2">
+    <polygon
+       points="948,263 948,163 1068,163 1068,263"
+       id="polygon11" />
+    <polygon
+       points="878,523 878,423 1098,423 1098,523"
+       id="polygon12" />
+    <polygon
+       points="90,881 90,741 230,741 230,881"
+       id="polygon13" />
+    <polygon
+       points="80,495 80,395 180,395 180,495"
+       id="polygon14" />
+    <polygon
+       points="836,889 836,749 1036,749 1036,889"
+       id="polygon15" />
+    <polygon
+       points="578,263 578,163 718,163 718,263"
+       id="polygon16" />
+    <polygon
+       points="212,263 212,163 312,163 312,263"
+       id="polygon17" />
+    <polygon
+       points="340,1211 340,811 740,811 740,1211"
+       id="polygon18" />
+    <polygon
+       points="342,495 342,395 442,395 442,495"
+       id="polygon19" />
+    <polygon
+       points="344,717 344,617 684,617 684,717"
+       id="polygon20" />
+  </g>
+  <g
+     id="walls"
+     fill="#435e62">
+    <polygon
+       points="70,505 70,385 80,385 80,505"
+       id="polygon21" />
+    <polygon
+       points="933.4,186 727.4,186 727.4,176 933.4,176"
+       id="polygon22" />
+    <polygon
+       points="821,831.1 821,739.7 831,739.7 831,831.1"
+       id="polygon23" />
+    <polygon
+       points="868,423 868,413 1108,413 1108,423"
+       id="polygon24" />
+    <polygon
+       points="863,439.2 863,416.8 873,416.8 873,439.2"
+       id="polygon25" />
+    <polygon
+       points="1098,533 1098,413 1108,413 1108,533"
+       id="polygon26" />
+    <polygon
+       points="283.26,688.8 329,688.8 329,694.8 283.26,694.8"
+       id="polygon27" />
+    <polygon
+       points="1008,538.2 1008,733.8 998,733.8 998,538.2"
+       id="polygon28" />
+    <polygon
+       points="102.55,223.21 107.35,380.61 101.36,380.8 96.55,223.4"
+       id="polygon29" />
+    <polygon
+       points="173.9,726.59 155.8,505.33 165.77,504.52 183.86,725.78"
+       id="polygon30" />
+    <polygon
+       points="318.02,267.66 385.64,390.25 380.38,393.14 312.76,270.55"
+       id="polygon31" />
+    <polygon
+       points="455,409.81 868.48,430.39 867.99,440.38 454.5,419.79"
+       id="polygon32" />
+    <polygon
+       points="149.85,265 153.33,379.21 147.33,379.39 143.85,265.19"
+       id="polygon33" />
+    <polygon
+       points="317,185.8 317,157.8 327,157.8 327,185.8"
+       id="polygon34" />
+    <polygon
+       points="194.8,431.2 194.8,390 204.8,390 204.8,431.2"
+       id="polygon35" />
+    <polygon
+       points="447,495 447,464.7 457,464.7 457,495"
+       id="polygon36" />
+    <polygon
+       points="147.5,390 147.5,380 200,380 200,390"
+       id="polygon37" />
+    <polygon
+       points="816,899 816,889 836,889 836,899"
+       id="polygon38" />
+    <polygon
+       points="329,717 329,688.8 339,688.8 339,717"
+       id="polygon39" />
+    <polygon
+       points="938,163 938,153 1078,153 1078,163"
+       id="polygon40" />
+    <polygon
+       points="745,1211 745,872.71 755,872.71 755,1211"
+       id="polygon41" />
+    <polygon
+       points="723,263 723,231 733,231 733,263"
+       id="polygon42" />
+    <polygon
+       points="684,629 684,619 704,619 704,629"
+       id="polygon43" />
+    <polygon
+       points="80,891 80,881 240,881 240,891"
+       id="polygon44" />
+    <polygon
+       points="824.7,832.03 754.22,827.91 754.8,817.93 825.28,822.05"
+       id="polygon45" />
+    <polygon
+       points="689,717 689,671 699,671 699,717"
+       id="polygon46" />
+    <polygon
+       points="380.39,394.4 380.39,384.4 457.21,384.4 457.21,394.4"
+       id="polygon47" />
+    <polygon
+       points="962,534.5 962,737.5 952,737.5 952,534.5"
+       id="polygon48" />
+    <polygon
+       points="933,263 933,231 943,231 943,263"
+       id="polygon49" />
+    <polygon
+       points="326,176 564,176 564,186 326,186"
+       id="polygon50" />
+    <polygon
+       points="334,727 334,717 694,717 694,727"
+       id="polygon51" />
+    <polygon
+       points="330,1221 330,1211 750,1211 750,1221"
+       id="polygon52" />
+    <polygon
+       points="568,273 568,263 728,263 728,273"
+       id="polygon53" />
+    <polygon
+       points="199.77,726.48 258.89,640.91 263.83,644.32 204.71,729.89"
+       id="polygon54" />
+    <polygon
+       points="195,500 195,481.2 205,481.2 205,500"
+       id="polygon55" />
+    <polygon
+       points="60,510 60,500 110.69,500 110.69,510"
+       id="polygon56" />
+    <polygon
+       points="1000,744 1000,734 1056,734 1056,744"
+       id="polygon57" />
+    <polygon
+       points="855.76,738.84 833.58,675.66 843.02,672.34 865.2,735.53"
+       id="polygon58" />
+    <polygon
+       points="563,191 563,163 573,163 573,191"
+       id="polygon59" />
+    <polygon
+       points="199.65,274.79 147.11,274.41 147.15,268.41 199.69,268.79"
+       id="polygon60" />
+    <polygon
+       points="244.69,742.38 277.97,694.21 282.91,697.62 249.63,745.79"
+       id="polygon61" />
+    <polygon
+       points="453.01,469.78 864.5,490.27 864,500.25 452.51,479.77"
+       id="polygon62" />
+    <polygon
+       points="201.26,216.83 93.73,226.86 93.17,220.89 200.71,210.86"
+       id="polygon63" />
+    <polygon
+       points="905.49,744 905.49,734 960,734 960,744"
+       id="polygon64" />
+    <polygon
+       points="197,216.85 197,163 207,163 207,216.85"
+       id="polygon65" />
+    <polygon
+       points="563,263 563,231 573,231 573,263"
+       id="polygon66" />
+    <polygon
+       points="60,390 60,380 107.5,380 107.5,390"
+       id="polygon67" />
+    <polygon
+       points="332,505 332,495 452,495 452,505"
+       id="polygon68" />
+    <polygon
+       points="150.69,510 150.69,500 200,500 200,510"
+       id="polygon69" />
+    <polygon
+       points="821.2,891.93 750.72,887.81 751.3,877.83 821.78,881.95"
+       id="polygon70" />
+    <polygon
+       points="1000,538 1000,528 1118,528 1118,538"
+       id="polygon71" />
+    <polygon
+       points="113.82,728.1 96.28,513.61 106.24,512.8 123.79,727.28"
+       id="polygon72" />
+    <polygon
+       points="202,163 202,153 322,153 322,163"
+       id="polygon73" />
+    <polygon
+       points="745,832.71 745,811 755,811 755,832.71"
+       id="polygon74" />
+    <polygon
+       points="568,163 568,153 728,153 728,163"
+       id="polygon75" />
+    <polygon
+       points="334,617 334,607 694,607 694,617"
+       id="polygon76" />
+    <polygon
+       points="933,191 933,163 943,163 943,191"
+       id="polygon77" />
+    <polygon
+       points="327,436.2 327,395 337,395 337,436.2"
+       id="polygon78" />
+    <polygon
+       points="858,538 858,528 960,528 960,538"
+       id="polygon79" />
+    <polygon
+       points="863,527.8 863,490.2 873,490.2 873,527.8"
+       id="polygon80" />
+    <polygon
+       points="327,436.2 195,436.2 195,430.2 327,430.2"
+       id="polygon81" />
+    <polygon
+       points="80,891 80,731 90,731 90,891"
+       id="polygon82" />
+    <polygon
+       points="327,482.2 195,482.2 195,476.2 327,476.2"
+       id="polygon83" />
+    <polygon
+       points="320,236 570,236 570,246 320,246"
+       id="polygon84" />
+    <polygon
+       points="330,811 330,801 750,801 750,811"
+       id="polygon85" />
+    <polygon
+       points="192,278 192,268 271.08,268 271.08,278"
+       id="polygon86" />
+    <polygon
+       points="938,273 938,263 1078,263 1078,273"
+       id="polygon87" />
+    <polygon
+       points="816,744 816,734 865.49,734 865.49,744"
+       id="polygon88" />
+    <polygon
+       points="266.62,273.46 334.24,396.05 328.98,398.94 261.36,276.35"
+       id="polygon89" />
+    <polygon
+       points="723,191 723,163 733,163 733,191"
+       id="polygon90" />
+    <polygon
+       points="330.86,837.06 242.45,831.2 243.11,821.22 331.52,827.08"
+       id="polygon91" />
+    <polygon
+       points="259.14,642.8 329,642.8 329,648.8 259.14,648.8"
+       id="polygon92" />
+    <polygon
+       points="317,270.8 317,238.8 327,238.8 327,270.8"
+       id="polygon93" />
+    <polygon
+       points="329,648.8 329,617 339,617 339,648.8"
+       id="polygon94" />
+    <polygon
+       points="70,736 70,726 129.17,726 129.17,736"
+       id="polygon95" />
+    <polygon
+       points="169.17,736 169.17,726 208.22,726 208.22,736"
+       id="polygon96" />
+    <polygon
+       points="841.6,688.4 692.4,688.4 692.4,678.4 841.6,678.4"
+       id="polygon97" />
+    <polygon
+       points="826,899 826,889 1046,889 1046,899"
+       id="polygon98" />
+    <polygon
+       points="230,883.55 230,873.55 250,873.55 250,883.55"
+       id="polygon99" />
+    <polygon
+       points="906.13,743.43 859.22,609.83 868.66,606.51 915.56,740.12"
+       id="polygon100" />
+    <polygon
+       points="327,495 327,476.2 337,476.2 337,495"
+       id="polygon101" />
+    <polygon
+       points="935.7,246 730.3,246 730.3,236 935.7,236"
+       id="polygon102" />
+    <polygon
+       points="325,1211 325,882.06 335,882.06 335,1211"
+       id="polygon103" />
+    <polygon
+       points="325,842.06 325,811 335,811 335,842.06"
+       id="polygon104" />
+    <polygon
+       points="1036,899 1036,739 1046,739 1046,899"
+       id="polygon105" />
+    <polygon
+       points="235,836.09 235,741 245,741 245,836.09"
+       id="polygon106" />
+    <polygon
+       points="870.9,629.6 704,629.6 704,619.6 870.9,619.6"
+       id="polygon107" />
+    <polygon
+       points="325.09,896.81 240.28,891.19 240.94,881.21 325.75,886.83"
+       id="polygon108" />
+    <polygon
+       points="1068,273 1068,153 1078,153 1078,273"
+       id="polygon109" />
+    <polygon
+       points="447,424.7 447,395 457,395 457,424.7"
+       id="polygon110" />
+    <polygon
+       points="335,724 335,714 435,714 435,724"
+       id="polygon111" />
+    <polygon
+       points="645,724 645,714 700,714 700,724"
+       id="polygon112" />
+    <polygon
+       points="430,811 430,801 650,801 650,811"
+       id="polygon113" />
+    <polygon
+       points="645,811 645,801 750,801 750,811"
+       id="polygon114" />
+    <polygon
+       points="330,811 330,801 435,801 435,811"
+       id="polygon115" />
+    <polygon
+       points="338.2,725.2 348.2,725.2 348.2,805.2 338.2,805.2"
+       id="polygon116" />
+    <polygon
+       points="334,724 334,714 694,714 694,724"
+       id="polygon117" />
+    <polygon
+       points="681.4,725.2 691.4,725.2 691.4,805.2 681.4,805.2"
+       id="polygon118" />
+  </g>
+  <g
+     id="room-numbers">
+    <text
+       x="108"
+       y="472"
+       font-size="24"
+       text-anchor="middle"
+       font-weight="700"
+       class="mono"
+       id="text118">04</text>
+    <text
+       x="1008"
+       y="221"
+       font-size="24"
+       text-anchor="middle"
+       font-weight="700"
+       class="mono"
+       id="text119">01</text>
+    <text
+       x="906"
+       y="827"
+       font-size="24"
+       text-anchor="middle"
+       font-weight="700"
+       class="mono"
+       id="text120">08</text>
+    <text
+       x="648"
+       y="220"
+       font-size="24"
+       text-anchor="middle"
+       font-weight="700"
+       class="mono"
+       id="text121">02</text>
+    <text
+       x="540"
+       y="1020"
+       font-size="24"
+       text-anchor="middle"
+       font-weight="700"
+       class="mono"
+       id="text122">10</text>
+    <text
+       x="469"
+       y="676"
+       font-size="24"
+       text-anchor="middle"
+       font-weight="700"
+       class="mono"
+       id="text123">09</text>
+    <text
+       x="370"
+       y="473"
+       font-size="24"
+       text-anchor="middle"
+       font-weight="700"
+       class="mono"
+       id="text124">05</text>
+    <text
+       x="963"
+       y="482"
+       font-size="24"
+       text-anchor="middle"
+       font-weight="700"
+       class="mono"
+       id="text125">07</text>
+    <text
+       x="175"
+       y="823"
+       font-size="24"
+       text-anchor="middle"
+       font-weight="700"
+       class="mono"
+       id="text126">06</text>
+    <text
+       x="238"
+       y="225"
+       font-size="24"
+       text-anchor="middle"
+       font-weight="700"
+       class="mono"
+       id="text127">03</text>
+  </g>
+  <g
+     id="markers-rock">
+    <g
+       id="g127">
+      <title
+         id="title127">落石陷阱 · Rock_trap - Network</title>
+      <use
+         x="160.4"
+         y="791.3"
+         xlink:href="#icon-rock"
+         id="use127" />
+    </g>
+    <g
+       id="g128">
+      <title
+         id="title128">落石陷阱 · Rock_trap - Network (5)</title>
+      <use
+         x="389.2"
+         y="448"
+         xlink:href="#icon-rock"
+         id="use128" />
+    </g>
+    <g
+       id="g129">
+      <title
+         id="title129">落石陷阱 · Rock_trap - Network (2)</title>
+      <use
+         x="1006.3"
+         y="482.9"
+         xlink:href="#icon-rock"
+         id="use129" />
+    </g>
+    <g
+       id="g130">
+      <title
+         id="title130">落石陷阱 · Rock_trap - Network (4)</title>
+      <use
+         x="262.4"
+         y="211.2"
+         xlink:href="#icon-rock"
+         id="use130" />
+    </g>
+    <g
+       id="g131">
+      <title
+         id="title131">落石陷阱 · Rock_trap - Network (1)</title>
+      <use
+         x="948.9"
+         y="813.1"
+         xlink:href="#icon-rock"
+         id="use131" />
+    </g>
+    <g
+       id="g132">
+      <title
+         id="title132">落石陷阱 · Rock_trap - Network (3)</title>
+      <use
+         x="137.9"
+         y="448.4"
+         xlink:href="#icon-rock"
+         id="use132" />
+    </g>
+  </g>
+  <g
+     id="markers-door">
+    <g
+       id="g133">
+      <title
+         id="title133">門 · Door - Network (6)</title>
+      <use
+         x="149.4"
+         y="733.2"
+         xlink:href="#icon-door"
+         id="use133" />
+    </g>
+    <g
+       id="g134">
+      <title
+         id="title134">門 · Door - Network (3)</title>
+      <use
+         x="980"
+         y="539"
+         xlink:href="#icon-door"
+         id="use134" />
+    </g>
+    <g
+       id="g135">
+      <title
+         id="title135">門 · Door - Network (2)</title>
+      <use
+         x="131"
+         y="505"
+         xlink:href="#icon-door"
+         id="use135" />
+    </g>
+    <g
+       id="g136">
+      <title
+         id="title136">門 · Door - Network (4)</title>
+      <use
+         x="693.6"
+         y="650.3"
+         xlink:href="#icon-door"
+         id="use136" />
+    </g>
+    <g
+       id="g137">
+      <title
+         id="title137">門 · Door - Network (5)</title>
+      <use
+         x="335.6"
+         y="669"
+         xlink:href="#icon-door"
+         id="use137" />
+    </g>
+    <g
+       id="g138">
+      <title
+         id="title138">門 · Door - Network (7)</title>
+      <use
+         x="979.9"
+         y="740.4"
+         xlink:href="#icon-door"
+         id="use138" />
+    </g>
+    <g
+       id="g139">
+      <title
+         id="title139">門 · Door - Network</title>
+      <use
+         x="331.8"
+         y="862.3"
+         xlink:href="#icon-door"
+         id="use139" />
+    </g>
+    <g
+       id="g140">
+      <title
+         id="title140">門 · Door - Network (1)</title>
+      <use
+         x="747.9"
+         y="853.1"
+         xlink:href="#icon-door"
+         id="use140" />
+    </g>
+  </g>
+  <g
+     id="markers-cam">
+    <g
+       id="g141">
+      <title
+         id="title141">監視器 · Monitor0 (2)</title>
+      <use
+         x="309.3"
+         y="169.8"
+         xlink:href="#icon-cam"
+         id="use141" />
+    </g>
+    <g
+       id="g142">
+      <title
+         id="title142">監視器 · Monitor0</title>
+      <use
+         x="97.9"
+         y="874.2"
+         xlink:href="#icon-cam"
+         id="use142" />
+    </g>
+    <g
+       id="g143">
+      <title
+         id="title143">監視器 · Monitor0 (5)</title>
+      <use
+         x="878.6"
+         y="521.3"
+         xlink:href="#icon-cam"
+         id="use143" />
+    </g>
+    <g
+       id="g144">
+      <title
+         id="title144">監視器 · Monitor0 (3)</title>
+      <use
+         x="581.1"
+         y="255"
+         xlink:href="#icon-cam"
+         id="use144" />
+    </g>
+    <g
+       id="g145">
+      <title
+         id="title145">監視器 · Monitor0 (1)</title>
+      <use
+         x="440.3"
+         y="402.5"
+         xlink:href="#icon-cam"
+         id="use145" />
+    </g>
+    <g
+       id="g146">
+      <title
+         id="title146">監視器 · Monitor0 (4)</title>
+      <use
+         x="949.3"
+         y="256.6"
+         xlink:href="#icon-cam"
+         id="use146" />
+    </g>
+  </g>
+  <g
+     id="markers-entry">
+    <g
+       id="g147">
+      <title
+         id="title147">通風管入口 · Entrance - Room 9 · V3</title>
+      <use
+         x="514"
+         y="634.7"
+         xlink:href="#icon-entry"
+         id="use147" />
+      <text
+         x="514"
+         y="615.7"
+         font-size="14"
+         text-anchor="middle"
+         font-weight="700"
+         stroke="#f8f9f4"
+         stroke-width="4"
+         paint-order="stroke"
+         id="text147">V3</text>
+    </g>
+    <g
+       id="g148">
+      <title
+         id="title148">通風管入口 · Entrance - Room 7 · V2</title>
+      <use
+         x="1078.6"
+         y="473"
+         xlink:href="#icon-entry"
+         id="use148" />
+      <text
+         x="1078.6"
+         y="454"
+         font-size="14"
+         text-anchor="middle"
+         font-weight="700"
+         stroke="#f8f9f4"
+         stroke-width="4"
+         paint-order="stroke"
+         id="text148">V2</text>
+    </g>
+    <g
+       id="g149">
+      <title
+         id="title149">通風管入口 · Entrance - Room 2 · V0</title>
+      <use
+         x="648"
+         y="181.9"
+         xlink:href="#icon-entry"
+         id="use149" />
+      <text
+         x="648"
+         y="162.9"
+         font-size="14"
+         text-anchor="middle"
+         font-weight="700"
+         stroke="#f8f9f4"
+         stroke-width="4"
+         paint-order="stroke"
+         id="text149">V0</text>
+    </g>
+    <g
+       id="g150">
+      <title
+         id="title150">通風管入口 · Entrance - Room 6 · V1</title>
+      <use
+         x="160"
+         y="863.7"
+         xlink:href="#icon-entry"
+         id="use150" />
+      <text
+         x="160"
+         y="892.7"
+         font-size="14"
+         text-anchor="middle"
+         font-weight="700"
+         stroke="#f8f9f4"
+         stroke-width="4"
+         paint-order="stroke"
+         id="text150">V1</text>
+    </g>
+    <g
+       id="g151">
+      <title
+         id="title151">通風管入口 · Entrance - Room 1 · V4</title>
+      <use
+         x="1008"
+         y="181.3"
+         xlink:href="#icon-entry"
+         id="use151" />
+      <text
+         x="1008"
+         y="162.3"
+         font-size="14"
+         text-anchor="middle"
+         font-weight="700"
+         stroke="#f8f9f4"
+         stroke-width="4"
+         paint-order="stroke"
+         id="text151">V4</text>
+    </g>
+  </g>
+  <g
+     id="markers-exit">
+    <g
+       id="g152">
+      <title
+         id="title152">通風管出口 · Vent opening (14) · V3</title>
+      <use
+         x="540"
+         y="1207.4"
+         xlink:href="#icon-exit"
+         id="use152" />
+      <text
+         x="540"
+         y="1188.4"
+         font-size="14"
+         text-anchor="middle"
+         font-weight="700"
+         stroke="#f8f9f4"
+         stroke-width="4"
+         paint-order="stroke"
+         id="text152">V3</text>
+    </g>
+    <g
+       id="g153">
+      <title
+         id="title153">通風管出口 · Vent opening (11) · V4</title>
+      <use
+         x="412.5"
+         y="398.1"
+         xlink:href="#icon-exit"
+         id="use153" />
+      <text
+         x="412.5"
+         y="379.1"
+         font-size="14"
+         text-anchor="middle"
+         font-weight="700"
+         stroke="#f8f9f4"
+         stroke-width="4"
+         paint-order="stroke"
+         id="text153">V4</text>
+    </g>
+    <g
+       id="g154">
+      <title
+         id="title154">通風管出口 · Vent opening (15) · V1</title>
+      <use
+         x="339.1"
+         y="994"
+         xlink:href="#icon-exit"
+         id="use154" />
+      <text
+         x="339.1"
+         y="975"
+         font-size="14"
+         text-anchor="middle"
+         font-weight="700"
+         stroke="#f8f9f4"
+         stroke-width="4"
+         paint-order="stroke"
+         id="text154">V1</text>
+    </g>
+    <g
+       id="g155">
+      <title
+         id="title155">通風管出口 · Vent opening (13) · V2</title>
+      <use
+         x="741"
+         y="1169"
+         xlink:href="#icon-exit"
+         id="use155" />
+      <text
+         x="741"
+         y="1150"
+         font-size="14"
+         text-anchor="middle"
+         font-weight="700"
+         stroke="#f8f9f4"
+         stroke-width="4"
+         paint-order="stroke"
+         id="text155">V2</text>
+    </g>
+    <g
+       id="g156">
+      <title
+         id="title156">通風管出口 · Vent opening (12) · V0</title>
+      <use
+         x="920.3"
+         y="426.4"
+         xlink:href="#icon-exit"
+         id="use156" />
+      <text
+         x="920.3"
+         y="407.4"
+         font-size="14"
+         text-anchor="middle"
+         font-weight="700"
+         stroke="#f8f9f4"
+         stroke-width="4"
+         paint-order="stroke"
+         id="text156">V0</text>
+    </g>
+  </g>
+  <g
+     id="markers-panel">
+    <g
+       id="g157">
+      <title
+         id="title157">機關控制面板 · Room 10 Master Control Panel</title>
+      <use
+         x="470"
+         y="1210.3"
+         xlink:href="#icon-panel"
+         id="use157" />
+    </g>
+  </g>
+  <g
+     id="markers-view">
+    <g
+       id="g158">
+      <title
+         id="title158">監視器觀看位置 · PokeButton</title>
+      <use
+         x="528.6"
+         y="1125.1"
+         xlink:href="#icon-view"
+         id="use158" />
+    </g>
+  </g>
+  <path
+     d="M1154 149V1256"
+     stroke="#bbc9c4"
+     id="path158" />
+  <text
+     x="1185"
+     y="185"
+     font-size="27"
+     font-weight="700"
+     id="text158">圖例</text>
+  <use
+     x="1200"
+     y="237"
+     xlink:href="#icon-rock"
+     id="use159" />
+  <text
+     x="1231"
+     y="243"
+     font-size="18"
+     id="text159">落石陷阱</text>
+  <text
+     x="1450"
+     y="243"
+     font-size="17"
+     text-anchor="end"
+     class="mono"
+     id="text160">6</text>
+  <use
+     x="1200"
+     y="291"
+     xlink:href="#icon-door"
+     id="use160" />
+  <text
+     x="1231"
+     y="297"
+     font-size="18"
+     id="text161">門</text>
+  <text
+     x="1450"
+     y="297"
+     font-size="17"
+     text-anchor="end"
+     class="mono"
+     id="text162">8</text>
+  <use
+     x="1200"
+     y="345"
+     xlink:href="#icon-cam"
+     id="use162" />
+  <text
+     x="1231"
+     y="351"
+     font-size="18"
+     id="text163">監視器</text>
+  <text
+     x="1450"
+     y="351"
+     font-size="17"
+     text-anchor="end"
+     class="mono"
+     id="text164">6</text>
+  <use
+     x="1200"
+     y="399"
+     xlink:href="#icon-entry"
+     id="use164" />
+  <text
+     x="1231"
+     y="405"
+     font-size="18"
+     id="text165">通風管入口</text>
+  <text
+     x="1450"
+     y="405"
+     font-size="17"
+     text-anchor="end"
+     class="mono"
+     id="text166">5</text>
+  <use
+     x="1200"
+     y="453"
+     xlink:href="#icon-exit"
+     id="use166" />
+  <text
+     x="1231"
+     y="459"
+     font-size="18"
+     id="text167">通風管出口</text>
+  <text
+     x="1450"
+     y="459"
+     font-size="17"
+     text-anchor="end"
+     class="mono"
+     id="text168">5</text>
+  <use
+     x="1200"
+     y="507"
+     xlink:href="#icon-panel"
+     id="use168" />
+  <text
+     x="1231"
+     y="513"
+     font-size="18"
+     id="text169">機關控制面板</text>
+  <text
+     x="1450"
+     y="513"
+     font-size="17"
+     text-anchor="end"
+     class="mono"
+     id="text170">1</text>
+  <use
+     x="1200"
+     y="561"
+     xlink:href="#icon-view"
+     id="use170" />
+  <text
+     x="1231"
+     y="567"
+     font-size="18"
+     id="text171">監視器觀看位置</text>
+  <text
+     x="1450"
+     y="567"
+     font-size="17"
+     text-anchor="end"
+     class="mono"
+     id="text172">1</text>
+  <path
+     d="M1185 624h270"
+     stroke="#bbc9c4"
+     id="path172" />
+  <text
+     x="1185"
+     y="676"
+     font-size="25"
+     font-weight="700"
+     id="text173">通風管對照</text>
+  <text
+     x="1185"
+     y="719"
+     font-size="15"
+     id="text174">管線</text>
+  <text
+     x="1270"
+     y="719"
+     font-size="15"
+     id="text175">入口房間</text>
+  <text
+     x="1380"
+     y="719"
+     font-size="15"
+     id="text176">出口房間</text>
+  <text
+     x="1185"
+     y="762"
+     font-size="18"
+     class="mono"
+     id="text177">V0</text>
+  <text
+     x="1304"
+     y="762"
+     font-size="18"
+     text-anchor="middle"
+     class="mono"
+     id="text178">02</text>
+  <text
+     x="1414"
+     y="762"
+     font-size="18"
+     text-anchor="middle"
+     class="mono"
+     id="text179">07</text>
+  <text
+     x="1185"
+     y="805"
+     font-size="18"
+     class="mono"
+     id="text180">V1</text>
+  <text
+     x="1304"
+     y="805"
+     font-size="18"
+     text-anchor="middle"
+     class="mono"
+     id="text181">06</text>
+  <text
+     x="1414"
+     y="805"
+     font-size="18"
+     text-anchor="middle"
+     class="mono"
+     id="text182">10</text>
+  <text
+     x="1185"
+     y="848"
+     font-size="18"
+     class="mono"
+     id="text183">V2</text>
+  <text
+     x="1304"
+     y="848"
+     font-size="18"
+     text-anchor="middle"
+     class="mono"
+     id="text184">07</text>
+  <text
+     x="1414"
+     y="848"
+     font-size="18"
+     text-anchor="middle"
+     class="mono"
+     id="text185">10</text>
+  <text
+     x="1185"
+     y="891"
+     font-size="18"
+     class="mono"
+     id="text186">V3</text>
+  <text
+     x="1304"
+     y="891"
+     font-size="18"
+     text-anchor="middle"
+     class="mono"
+     id="text187">09</text>
+  <text
+     x="1414"
+     y="891"
+     font-size="18"
+     text-anchor="middle"
+     class="mono"
+     id="text188">10</text>
+  <text
+     x="1185"
+     y="934"
+     font-size="18"
+     class="mono"
+     id="text189">V4</text>
+  <text
+     x="1304"
+     y="934"
+     font-size="18"
+     text-anchor="middle"
+     class="mono"
+     id="text190">01</text>
+  <text
+     x="1414"
+     y="934"
+     font-size="18"
+     text-anchor="middle"
+     class="mono"
+     id="text191">05</text>
+  <path
+     d="M1185 972h270"
+     stroke="#bbc9c4"
+     id="path191" />
+  <text
+     x="1185"
+     y="1018"
+     font-size="20"
+     font-weight="700"
+     id="text192">讀圖方式</text>
+  <text
+     x="1185"
+     y="1059"
+     font-size="16"
+     id="text193">01–10 為場景房間編號。</text>
+  <text
+     x="1185"
+     y="1094"
+     font-size="16"
+     id="text194">圖示中心對應物件位置。</text>
+  <text
+     x="1185"
+     y="1129"
+     font-size="16"
+     id="text195">V3 出口位於房間 10 上層。</text>
+  <path
+     d="M1196 1240v-54m-6 9 6-9 6 9"
+     stroke="#29464a"
+     stroke-width="2"
+     fill="none"
+     id="path195" />
+  <text
+     x="1210"
+     y="1203"
+     font-size="17"
+     class="mono"
+     id="text196">+Z</text>
+  <path
+     d="M1300 1233h100m-100-6v12m100-12v12"
+     stroke="#29464a"
+     stroke-width="2"
+     id="path196" />
+  <text
+     x="1350"
+     y="1219"
+     font-size="16"
+     text-anchor="middle"
+     class="mono"
+     id="text197">10 m</text>
+  <path
+     d="M44 1276H1456"
+     stroke="#bbc9c4"
+     id="path197" />
+  <text
+     x="45"
+     y="1302"
+     font-size="15"
+     id="text198">MainScene   /   XZ 平面俯視圖</text>
+</svg>

@@ -309,6 +309,19 @@ public class PlayerInfo : NetworkBehaviour
         RPC_TeleportLocalRig(position, rotation);
     }
 
+    public void PlayVentTransitionAudio(Vector3 exteriorPosition)
+    {
+        if (Object == null || !Object.IsValid || !HasStateAuthority) return;
+        int clip = Asylum.Enemies.VentTransitionAudio.ChooseClipIndex();
+        if (clip >= 0) RPC_PlayVentTransitionAudio(clip, exteriorPosition);
+    }
+
+    [Rpc(RpcSources.StateAuthority, RpcTargets.All)]
+    private void RPC_PlayVentTransitionAudio(int clip, Vector3 exteriorPosition)
+    {
+        Asylum.Enemies.VentTransitionAudio.Play(clip, exteriorPosition, HasInputAuthority);
+    }
+
     [Rpc(RpcSources.StateAuthority, RpcTargets.InputAuthority)]
     private void RPC_TeleportLocalRig(Vector3 position, Quaternion rotation)
     {
@@ -529,6 +542,15 @@ public class PlayerInfo : NetworkBehaviour
     public void RPC_PlayAIGlitchBackstab(Vector3 position, Quaternion rotation)
     {
         GlitchBackstabSkill.OnAIBackstab(this, position, rotation);
+    }
+
+    [Rpc(RpcSources.StateAuthority, RpcTargets.All)]
+    public void RPC_NotifyTrapDeath()
+    {
+        if (perceptionTarget == null) return;
+        perceptionTarget.alive = false;
+        try { perceptionTarget.onCaptured.Invoke(); }
+        finally { if (perceptionTarget != null) perceptionTarget.alive = !EnemyCaptured; }
     }
 
     [Rpc(RpcSources.InputAuthority, RpcTargets.StateAuthority)]

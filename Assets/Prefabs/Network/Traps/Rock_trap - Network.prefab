@@ -1974,7 +1974,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 4294967295
   fallSpeed: 12
-  cooldownSeconds: 2
+  cooldownSeconds: 10
   _IsArmed:
     RawValue: 0
   _IsFalling:

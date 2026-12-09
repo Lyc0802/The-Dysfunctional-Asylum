@@ -1,0 +1,56 @@
+# Vent Snare
+
+`vent_snare` 是通風管內的可開關機關。開啟時顯示一片方塊並啟用 Trigger；關閉時隱藏方塊並停用 Trigger。預設關閉，開啟後持續有效，能處理多隻敵人，直到控制面板將它關閉。
+
+玩家不受傷，也不會被方塊擋住。怪物接觸時呼叫現有 `EnemyDeathRespawn.DieAndRespawn()`，發出死亡事件、清除追擊／通風狀態，立即傳送回出生點並恢復巡邏等待。`onEnemyKilled` 在該次死亡流程後提供受影響的 EnemyDeathRespawn；`onOpened`／`onClosed` 可綁定之後的提示或音效。
+
+## Prefab 與場景位置
+
+- 本機：`Assets/Prefabs/Traps/vent_snare.prefab`，使用 `VentSnare`。
+- 連線：`Assets/Prefabs/Network/Traps/vent_snare - Network.prefab`，開關綁定 `NetworkVentSnare`。
+- MainScene 的五個通風管各已放置一個連線版 `vent_snare`，全部預設關閉；位於入口傳送後至第一個管內轉折／出口前的直線中段。Vent3 放在上層直線段。
+
+根物件以方塊底部為定位點。方塊／Trigger 預設寬 1.8m、高 2.8m、厚 0.12m，使用既有金屬材質。可調整根物件 Scale，一起縮放外觀與判定範圍；選取根物件可看到機關範圍 Gizmo。`Start Open` 決定進入 Play 時是否已開啟。
+
+## 未來控制面板的接口
+
+MainScene 已透過總控制面板接線。其他 UnityEvent 可直接綁定對應元件的方法：
+
+- `Open()`：開啟。
+- `Close()`：關閉。
+- `Toggle()`：切換。
+- `SetOpen(bool)`：套用 Toggle／開關的布林值。
+
+MainScene 使用連線版，請綁定 `NetworkVentSnare` 的方法。該元件向 State Authority 請求開關，並以 Networked IsOpen 在各端呈現；尚未啟動 Runner 的獨立測試可直接本機切換。可在該元件的右上角選單執行 Open Snare／Close Snare／Toggle Snare 測試。
+
+機關開關已同步；敵人仍沿用目前的本機 AI／死亡重生流程，未在此改寫 AI 位置同步。
+
+## 碰撞處理
+
+一般碰撞使用 OnTriggerEnter／Stay，並確認目前仍重疊，避免重生後的舊物理事件重複擊殺。現有 AI 在 Vent 狀態直接移動 Transform，所以 `EnemyPatrolBrain.UpdateVent` 另在每次管內移動前掃過 CapsuleCollider 的完整路段，處理高速穿過薄板及開啟時已站在機關內的情況；傳送點的瞬移不會被當成連續移動掃過。沒有啟用機關時不執行物理掃描。
+
+Editor 選單：`Tools > Asylum > Create Vent Snare Prefabs` 建立缺少的 Prefab；`Install Vent Snares in MainScene` 補回各通風管的機關，保留已存在的實例與 Prefab 設定。
+
+實作參照 Unity 6000.3 的 [PhysicsScene.CapsuleCast](https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/physicsscene/capsulecast)、[Physics.ComputePenetration](https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/physics/computepenetration) 與 [OnTrigger events](https://docs.unity.com/en-us/engine/6000.3/manual/physics-section/physics-overview/collision-section/collider-interactions/ontrigger)。
+
+# Vent Fire
+
+`vent_fire` 每次啟動在整條管道播放一輪火焰，持續 3 秒。第 3 秒只對當時仍在該管內的所有怪物與玩家執行死亡／重生；提前離開可避開，期間進入並留到判定時也會中招。噴火期間重複啟動不會重設時間，結束後預設冷卻 10 秒。玩家回到其 PC／VR 出生點，發出 EnemyTarget.onCaptured 死亡事件並恢復存活，不額外扣電。
+
+在 `Room 10 Master Control Panel` 根物件的 `TrapControlPanel > Vent Fire Cooldown Seconds` 可調整冷卻，0 代表不加額外冷卻。各管道獨立計時；修改於下一輪啟動時採用，冷卻中的重複按壓不會延長或縮短既有計時。面板顯示 `COOLDOWN Ns` 倒數，冷卻結束後才可再啟動。獨立未綁面板的 vent_fire 仍預設冷卻 10 秒；連線版以 Networked TickTimer 同步，直接呼叫本機 VentFire.Fire 也會轉交連線版處理。
+
+- 本機 Prefab：`Assets/Prefabs/Traps/vent_fire.prefab`，使用 `VentFire`。
+- 連線 Prefab：`Assets/Prefabs/Network/Traps/vent_fire - Network.prefab`，使用 `NetworkVentFire`。
+- MainScene 五條管道各已安裝一個連線版，預設未啟動。Vent3 的下層落差直井也包含在內。各管分開判定，不依所有管道共用的房間 0 判定。
+
+其他 UnityEvent 可綁定 **NetworkVentFire.Fire()**（或 `Open()`、`SetOpen(true)`）。布林開關的 false 不會中止已開始的一輪。沒有 Runner 時可用同一接口在 Play Mode 本機測試；元件右上角也有 `Fire Burst (Play Mode)`。連線時請綁 NetworkVentFire，而非底下的 VentFire，以確保請求與計時經 State Authority 同步。需要計入面板耗電時，應經過 TrapControlPanel.Press，而非直接呼叫機關。
+
+根物件位於管道上層地面高度。`Regions` 指向子物件的 BoxCollider，定義管內範圍；這些 Collider 刻意停用，不影響通行，也不依賴 Trigger 事件。可以調整其 Transform／Size 以配合管道，粒子的發射範圍會在啟動時跟隨對應 BoxCollider；新增範圍時也要將該物件的 ParticleSystem 加入 `Flames`。根物件 Scale 會同時影響判定與火焰。選取機關可看橘色範圍線。
+
+火焰使用本專案的 URP 粒子 Shader／材質。`onStarted`、`onFinished` 可接提示與音效，onFinished 會在死亡判定後發出。連線版使用 TickTimer，遠端中途加入只呈現剩餘火焰，不重播已結束的傷害；正式玩家由 State Authority 處理死亡，目前的本機 AI 則沿用各端既有的死亡重生機制。
+
+Editor 選單 `Tools > Asylum > Create Vent Fire Prefabs` 建立缺少的 Prefab；`Install Vent Fires in MainScene` 依目前管道的地板、牆與天花板補上範圍，保留已存在的機關。之後改動管道幾何時須同步調整 Regions。
+
+MainScene 的 Room 10 總控制面板已連接全部 8 扇門、6 個落石陷阱與五組擋板／火焰。門拉桿向下關門、向上開門；落石按鈕升起石頭並啟動 10 秒觸發窗口。配置與擴充方式見同目錄 `ControlPanel.md`。
+
+面板接上既有 GameManager 共用電量：每扇面板關閉的門、每片面板啟用的擋板各耗最大電量 0.15%／秒；落石與火焰每次成功面板啟動各扣 2%。設定與落石／火焰各自預設 10 秒的冷卻都集中在面板 Inspector。手動或直接 API 啟動不扣這些費用。電量不足禁止面板啟動；歸零時自動打開面板關閉的門並收起面板啟用的擋板，已付費的一次性機關繼續完成。

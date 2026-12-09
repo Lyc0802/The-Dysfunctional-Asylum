@@ -27,6 +27,12 @@ public class NetworkRockGrab : NetworkBehaviour
     [Networked] private float LastTravel { get; set; }
     public bool IsPulling => Ready && Puller != PlayerRef.None;
     public bool Ready { get; private set; }
+    public float MaximumLiftHeight => maximumHeight;
+    public float CurrentLiftedHeight => Ready ? LiftedHeight : localHeight;
+    public bool IsHandleOccupied => grabSync != null && grabSync.IsOccupied ||
+        grabbable != null && grabbable.GrabPoints != null && grabbable.GrabPoints.Count > 0;
+    private bool geometryReady;
+    private float localHeight;
 
     private Vector3 initialRockPosition;
     private Vector3 initialRopePosition;
@@ -63,6 +69,15 @@ public class NetworkRockGrab : NetworkBehaviour
             return;
         }
 
+        InitializeGeometry();
+        Ready = true;
+        ApplyRockPose();
+    }
+
+    private void InitializeGeometry()
+    {
+        if (geometryReady) return;
+        geometryReady = true;
         initialRockPosition = Rock.transform.position;
         initialRopePosition = rock_rope.transform.position;
         initialRopeScale = rock_rope.transform.localScale;
@@ -74,8 +89,6 @@ public class NetworkRockGrab : NetworkBehaviour
         maximumHeight = Mathf.Min(Mathf.Max(0f, maxLiftHeight),
             Mathf.Max(0f, initialRopeScale.y * 2f * unitsPerScale - 0.01f));
 
-        Ready = true;
-        ApplyRockPose();
     }
 
     private float ReadOffset() => Mathf.Clamp(
@@ -205,12 +218,35 @@ public class NetworkRockGrab : NetworkBehaviour
         ApplyRockPose();
     }
 
-    private void ApplyRockPose()
+    public bool SetPanelHeight(float height)
     {
-        Rock.transform.position = initialRockPosition + Vector3.up * LiftedHeight;
-        rock_rope.transform.position = initialRopePosition + Vector3.up * (LiftedHeight / 2f);
+        if (!isActiveAndEnabled || !Finite(height) || height <= 0 || IsPulling || IsHandleOccupied) return false;
+        if (Object == null || !Object.IsValid)
+        {
+            InitializeGeometry(); localHeight = Mathf.Clamp(height, 0, maximumHeight);
+            ApplyRockPose(localHeight); return localHeight > 0;
+        }
+        if (!Ready || !HasStateAuthority) return false;
+        float target = Mathf.Clamp(height, 0, maximumHeight);
+        if (target <= 0) return false;
+        PullOffset = 0; LastTravel = 0;
+        MoveRock(target - LiftedHeight);
+        return LiftedHeight > 0;
+    }
+
+    public void MoveLocalRock(float delta)
+    {
+        if (Object != null && Object.IsValid) return;
+        InitializeGeometry(); localHeight = Mathf.Clamp(localHeight + delta, 0, maximumHeight); ApplyRockPose(localHeight);
+    }
+
+    private void ApplyRockPose() => ApplyRockPose(LiftedHeight);
+    private void ApplyRockPose(float height)
+    {
+        Rock.transform.position = initialRockPosition + Vector3.up * height;
+        rock_rope.transform.position = initialRopePosition + Vector3.up * (height / 2f);
         Vector3 scale = initialRopeScale;
-        scale.y -= LiftedHeight / (2f * unitsPerScale);
+        scale.y -= height / (2f * unitsPerScale);
         rock_rope.transform.localScale = scale;
     }
 
@@ -230,5 +266,6 @@ public class NetworkRockGrab : NetworkBehaviour
         Ready = false;
         localPulling = false;
         blockedUntilRelease = false;
+        geometryReady = false; localHeight = 0;
     }
 }
