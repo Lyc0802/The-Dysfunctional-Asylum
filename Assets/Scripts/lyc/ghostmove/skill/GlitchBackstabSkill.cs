@@ -59,9 +59,12 @@ public class GlitchBackstabSkill : MonoBehaviour
     [SerializeField] private string iconResourcePath = "Skill/GlitchBackstabClaw";
 
     public static GlitchBackstabSkill Instance { get; private set; }
+    public static bool AIJumpscareActive { get; private set; }
+    public float CaptureDuration => Mathf.Max(0, turnDuration) + Mathf.Max(0, holdDuration) + .2f;
 
     private float _cooldownEnd;
-    private bool _serverKillInProgress;
+    private readonly HashSet<PlayerInfo> _serverVictims = new HashSet<PlayerInfo>();
+    private readonly HashSet<Asylum.Enemies.EnemyTarget> _localVictims = new HashSet<Asylum.Enemies.EnemyTarget>();
     private float _nextScan;
     private PlayerInfo _target;
 
@@ -146,7 +149,7 @@ public class GlitchBackstabSkill : MonoBehaviour
         foreach (PlayerInfo pi in FindObjectsByType<PlayerInfo>(FindObjectsSortMode.None))
         {
             if (pi == null || pi == glitch || pi.Object == null || !pi.Object.IsValid) continue;
-            if (pi.Device != DeviceType.VR || pi.isUsingMonitor) continue;
+            if (pi.Device != DeviceType.VR || pi.isUsingMonitor || pi.EnemyCaptured) continue;
             if (!IsBehind(glitch.transform.position, pi, distance, angle, out float d)) continue;
 
             if (d < bestDist)
@@ -186,7 +189,7 @@ public class GlitchBackstabSkill : MonoBehaviour
     {
         GlitchBackstabSkill self = Instance;
         if (self == null || killer == null || victim == null) return;
-        if (!killer.HasStateAuthority || self._serverKillInProgress) return;
+        if (!killer.HasStateAuthority || self._serverVictims.Contains(victim) || victim.EnemyCaptured) return;
 
         if (killer.Device != DeviceType.PC || killer.character != PCPlayerCharacter.Glitch) return;
         if (victim.Device != DeviceType.VR || victim.isUsingMonitor) return;
@@ -196,26 +199,67 @@ public class GlitchBackstabSkill : MonoBehaviour
                 self.backAngle + self.serverAngleTolerance * 2f, out _))
             return;
 
-        self._serverKillInProgress = true;
+        self._serverVictims.Add(victim);
+        victim.SetEnemyCaptured(true);
         victim.RPC_PlayBackstab(killer);
         self.StartCoroutine(self.ServerFinishKill(victim));
+    }
+
+    public static float BeginAICapture(Asylum.Enemies.EnemyTarget target, Transform killer)
+    {
+        if (Instance == null) Bootstrap();
+        var self = Instance;
+        float duration = self.CaptureDuration;
+        if (target == null || killer == null) return duration;
+        var player = target.GetComponentInParent<PlayerInfo>();
+        if (player != null && player.Object != null && player.Object.IsValid)
+        {
+            if (!player.HasStateAuthority || player.Device != DeviceType.VR || player.isUsingMonitor ||
+                player.EnemyCaptured || !self._serverVictims.Add(player)) return duration;
+            player.SetEnemyCaptured(true);
+            player.RPC_PlayAIGlitchBackstab(killer.position, killer.rotation);
+            self.StartCoroutine(self.ServerFinishKill(player));
+        }
+        else if (self._localVictims.Add(target))
+        {
+            var camera = target.GetComponentInChildren<Camera>();
+            if (camera != null)
+                self.StartCoroutine(self.AIJumpscare(target.gameObject, camera.transform, killer.position, killer.rotation));
+            self.StartCoroutine(self.FinishLocalCapture(target, duration));
+        }
+        return duration;
+    }
+
+    private IEnumerator FinishLocalCapture(Asylum.Enemies.EnemyTarget target, float duration)
+    {
+        try { yield return new WaitForSeconds(duration); }
+        finally
+        {
+            _localVictims.Remove(target);
+            if (target != null) target.RespawnLocal();
+        }
     }
 
     // jumpscare 播完後：扣電量 + 在出生點復活（不結束遊戲）
     private IEnumerator ServerFinishKill(PlayerInfo victim)
     {
-        yield return new WaitForSeconds(turnDuration + holdDuration + 0.2f);
-
-        GameManager gm = GameManager.Instance;
-        if (gm != null)
+        try
         {
-            gm.AddBattery(-gm.MaxBattery * batteryPenaltyPercent / 100f);
+            yield return new WaitForSeconds(CaptureDuration);
+            GameManager gm = GameManager.Instance;
+            if (gm != null && gm.Object != null && gm.Object.IsValid && gm.HasStateAuthority)
+            {
+                gm.AddBattery(-gm.MaxBattery * batteryPenaltyPercent / 100f);
 
-            if (respawnOnKill && victim != null && victim.Object != null && victim.Object.IsValid)
-                gm.RespawnVR(victim);
+                if (respawnOnKill && victim != null && victim.Object != null && victim.Object.IsValid)
+                    gm.RespawnVR(victim);
+            }
         }
-
-        _serverKillInProgress = false;
+        finally
+        {
+            _serverVictims.Remove(victim);
+            if (victim != null && victim.Object != null && victim.Object.IsValid) victim.SetEnemyCaptured(false);
+        }
     }
 
     // ================================================================ 所有人（播放）
@@ -235,77 +279,116 @@ public class GlitchBackstabSkill : MonoBehaviour
         self.StartCoroutine(self.Jumpscare(victim, killer));
     }
 
-    private IEnumerator Jumpscare(PlayerInfo victim, PlayerInfo killer)
+    public static void OnAIBackstab(PlayerInfo victim, Vector3 position, Quaternion rotation)
     {
-        GameObject rig = victim.vrRig;
-        RigAnchor anchor = rig.GetComponent<RigAnchor>();
-        Transform head = anchor != null && anchor.headAnchor != null ? anchor.headAnchor : Camera.main.transform;
+        if (Instance == null || victim == null || !victim.HasInputAuthority || victim.vrRig == null) return;
+        Instance.StartCoroutine(Instance.AIJumpscare(victim.vrRig, FindHead(victim.vrRig), position, rotation));
+    }
+
+    private static Transform FindHead(GameObject rig)
+    {
+        var anchor = rig.GetComponent<RigAnchor>();
+        if (anchor != null && anchor.headAnchor != null) return anchor.headAnchor;
+        var camera = rig.GetComponentInChildren<Camera>();
+        return camera != null ? camera.transform : null;
+    }
+
+    private IEnumerator AIJumpscare(GameObject rig, Transform head, Vector3 position, Quaternion rotation)
+    {
+        if (rig == null || head == null) yield break;
+        var proxy = new GameObject("AI Glitch Jumpscare");
+        proxy.layer = 2;
+        proxy.transform.SetPositionAndRotation(position, rotation);
+        try
+        {
+            var model = Asylum.Enemies.GlitchModelUtility.Create(proxy.transform);
+            AIJumpscareActive = true;
+            yield return Jumpscare(rig, head, proxy.transform, model.transform, false);
+        }
+        finally
+        {
+            AIJumpscareActive = false;
+            if (proxy != null) Destroy(proxy);
+        }
+    }
+
+    private IEnumerator Jumpscare(PlayerInfo victim, PlayerInfo killer) =>
+        Jumpscare(victim.vrRig, FindHead(victim.vrRig), killer.transform, FindModelRoot(killer), true);
+
+    private IEnumerator Jumpscare(GameObject rig, Transform head, Transform killer, Transform model, bool revealGlitches)
+    {
+        if (rig == null || head == null || killer == null) yield break;
 
         VRCameraSeatFollower follower = rig.GetComponent<VRCameraSeatFollower>();
         bool followerWasEnabled = follower != null && follower.enabled;
         if (follower != null) follower.enabled = false; // 不讓座位跟隨把視角拉回去
 
-        GlitchMonitorVisibility.ForceVisible = true;    // 平常只有監視器看得到，現在強制現形
-
-        // 1. 慢慢把頭轉到背後（ease-in：一開始很慢，最後猛地轉過去）
-        Vector3 fwd = head.forward;
-        fwd.y = 0f;
-        Vector3 toKiller = killer.transform.position - head.position;
-        toKiller.y = 0f;
-        float total = Vector3.SignedAngle(fwd, toKiller, Vector3.up);
-        float applied = 0f;
-
-        for (float t = 0f; t < turnDuration; t += Time.deltaTime)
-        {
-            if (rig == null || killer == null) break;
-
-            float p = Mathf.Clamp01(t / turnDuration);
-            float target = total * p * p * p;
-            rig.transform.RotateAround(head.position, Vector3.up, target - applied);
-            applied = target;
-            yield return null;
-        }
-
-        if (rig != null)
-        {
-            rig.transform.RotateAround(head.position, Vector3.up, total - applied);
-        }
-
-        // 2. Glitch 貼到臉前 + 畫面抖動
-        Transform model = FindModelRoot(killer);
+        bool wasForceVisible = GlitchMonitorVisibility.ForceVisible;
+        if (revealGlitches) GlitchMonitorVisibility.ForceVisible = true;
         Vector3 modelLocalPos = model != null ? model.localPosition : Vector3.zero;
         Quaternion modelLocalRot = model != null ? model.localRotation : Quaternion.identity;
-
-        for (float t = 0f; t < holdDuration; t += Time.deltaTime)
+        try
         {
-            if (rig == null) break;
 
-            if (model != null)
+            // 1. 慢慢把頭轉到背後（ease-in：一開始很慢，最後猛地轉過去）
+            Vector3 fwd = head.forward;
+            fwd.y = 0f;
+            Vector3 toKiller = killer.position - head.position;
+            toKiller.y = 0f;
+            float total = Vector3.SignedAngle(fwd, toKiller, Vector3.up);
+            float applied = 0f;
+
+            for (float t = 0f; t < turnDuration; t += Time.deltaTime)
             {
-                Vector3 face = head.forward;
-                face.y = 0f;
-                face.Normalize();
-                Vector3 pos = head.position + face * faceDistance;
-                pos.y = model.position.y;
-                model.position = pos;
-                model.rotation = Quaternion.LookRotation(-face, Vector3.up);
+                if (rig == null || head == null || killer == null) yield break;
+
+                float p = Mathf.Clamp01(t / turnDuration);
+                float target = total * p * p * p;
+                rig.transform.RotateAround(head.position, Vector3.up, target - applied);
+                applied = target;
+                yield return null;
             }
 
-            float shake = Random.Range(-shakeDegrees, shakeDegrees);
-            rig.transform.RotateAround(head.position, Vector3.up, shake);
-            yield return null;
-            if (rig != null) rig.transform.RotateAround(head.position, Vector3.up, -shake);
-        }
+            if (rig != null)
+            {
+                rig.transform.RotateAround(head.position, Vector3.up, total - applied);
+            }
 
-        // 3. 還原
-        if (model != null)
+            // 2. Glitch 貼到臉前 + 畫面抖動
+            for (float t = 0f; t < holdDuration; t += Time.deltaTime)
+            {
+                if (rig == null || head == null) yield break;
+
+                if (model != null)
+                {
+                    Vector3 face = head.forward;
+                    face.y = 0f;
+                    face.Normalize();
+                    Vector3 pos = head.position + face * faceDistance;
+                    pos.y = model.position.y;
+                    model.position = pos;
+                    model.rotation = Quaternion.LookRotation(-face, Vector3.up);
+                }
+
+                float shake = Random.Range(-shakeDegrees, shakeDegrees);
+                rig.transform.RotateAround(head.position, Vector3.up, shake);
+                yield return null;
+                if (rig != null) rig.transform.RotateAround(head.position, Vector3.up, -shake);
+            }
+
+        }
+        finally
         {
-            model.localPosition = modelLocalPos;
-            model.localRotation = modelLocalRot;
-        }
+            // Also restore camera following if the rig disappears or playback is interrupted.
+            if (model != null)
+            {
+                model.localPosition = modelLocalPos;
+                model.localRotation = modelLocalRot;
+            }
 
-        GlitchMonitorVisibility.ForceVisible = false;
-        if (follower != null) follower.enabled = followerWasEnabled;
+            if (revealGlitches) GlitchMonitorVisibility.ForceVisible = wasForceVisible;
+            if (follower != null) follower.enabled = followerWasEnabled;
+        }
     }
 
     // Glitch 玩家底下的模型（PlayerInfo.SpawnModel 生成的那個子物件）

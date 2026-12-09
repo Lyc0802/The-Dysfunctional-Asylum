@@ -1,6 +1,7 @@
 using Fusion;
 using UnityEngine;
 using Bombanana.Interaction;
+using UnityEngine.InputSystem;
 
 public enum PCPlayerCharacter : byte
 {
@@ -20,6 +21,8 @@ public class PlayerInfo : NetworkBehaviour
     private bool _modelSpawned;
     private Asylum.Enemies.PlayerMovementNoise movementNoise;
     private Asylum.Enemies.EnemyTarget perceptionTarget;
+    private bool hasEnemyRosterSelection, enemyRosterSubmitted;
+    private Asylum.Enemies.EnemyRosterData pendingEnemyRoster;
 
     [Header("Movement")]
     [SerializeField] private NetworkCharacterController networkCharacterController;
@@ -31,6 +34,9 @@ public class PlayerInfo : NetworkBehaviour
     public Commander commander;
     public Glitch glitch;
     public Freddy freddy;
+    [Header("PC Character UI")]
+    [SerializeField] private Key characterUIKey = Key.Tab;
+    private PCCharacterUI characterUI;
 
     [Header("VR Setting")]
     public GameObject prefabVR;
@@ -49,6 +55,21 @@ public class PlayerInfo : NetworkBehaviour
     [Networked] private float MotorcycleSpeed { get; set; }
     [Networked] public bool isUsingMonitor { get; set; }
     [Networked] public NetworkBool isUsingMapSkill { get; set; } // Commander 地圖技能開啟中（CommanderBookAnimator 翻書用）
+
+    [Networked, OnChangedRender(nameof(OnEnemyCapturedChanged))]
+    public NetworkBool EnemyCaptured { get; set; }
+
+    public void SetEnemyCaptured(bool captured)
+    {
+        if (Object == null || !Object.IsValid || !HasStateAuthority) return;
+        EnemyCaptured = captured;
+        OnEnemyCapturedChanged();
+    }
+
+    private void OnEnemyCapturedChanged()
+    {
+        if (perceptionTarget != null) perceptionTarget.alive = !EnemyCaptured;
+    }
 
     [Networked] private Vector2 WheelAngles { get; set; }
     [Networked] private Quaternion HandlebarRotation { get; set; }
@@ -112,6 +133,11 @@ public class PlayerInfo : NetworkBehaviour
 
     public override void Spawned()
     {
+        if (HasInputAuthority && Asylum.Enemies.EnemySpawnSession.HasSelection)
+        {
+            hasEnemyRosterSelection = true;
+            pendingEnemyRoster = Asylum.Enemies.EnemySpawnSession.ToNetworkData();
+        }
         if (HasInputAuthority)
         {
             rps = Runner.GetComponent<RunnerPeerSettings>();
@@ -153,6 +179,26 @@ public class PlayerInfo : NetworkBehaviour
         SpawnModel();
     }
 
+    private void Update()
+    {
+        DetectKeyOfCharacterUI();
+    }
+
+    void DetectKeyOfCharacterUI()
+    {
+        if (Object == null || !Object.IsValid || !HasInputAuthority || Device != DeviceType.PC) return;
+        if (GameManager.Instance.State != GameState.Lobby) return;
+        if (Keyboard.current == null || !Keyboard.current[characterUIKey].wasPressedThisFrame) return;
+
+        if (characterUI == null)
+            characterUI = FindFirstObjectByType<PCCharacterUI>(FindObjectsInactive.Include);
+
+        if (characterUI == null) return;
+
+        characterUI.playerInfo = this;
+        characterUI.gameObject.SetActive(!characterUI.gameObject.activeSelf);
+    }
+
     private void OnDeviceChanged()
     {
         SpawnModel();
@@ -183,6 +229,7 @@ public class PlayerInfo : NetworkBehaviour
             {
                 GameObject modelVR = Instantiate(prefabVR, transform);
                 vrModel = modelVR.GetComponent<VRModel>();
+                vrModel.headAnchor = headAnchor;
 
                 foreach (CustomHandVisual hand in modelVR.GetComponentsInChildren<CustomHandVisual>(true))
                 {
@@ -329,6 +376,7 @@ public class PlayerInfo : NetworkBehaviour
         {
             HeadPosition = input.headPosition;
             HeadRotation = input.headRotation;
+            Debug.Log(HeadPosition);
 
             LeftHandPosition = input.leftHandPosition;
             LeftHandRotation = input.leftHandRotation;
@@ -344,7 +392,7 @@ public class PlayerInfo : NetworkBehaviour
         if (input.usingMotor)
         {
             if (motorcycleController == null) return;
-            if (GameManager.Instance.currentBattery > 0)
+            if (GameManager.Instance.currentBattery > 0  || GameManager.Instance.State == GameState.Lobby)
             {
                  MotorcycleSpeed = motorcycleController.MoveMotorcycle(
                     Runner.DeltaTime,
@@ -354,7 +402,7 @@ public class PlayerInfo : NetworkBehaviour
 
                 float motorPowerComsumptionCoef = -.05f;
 
-                if (HasStateAuthority && Mathf.Abs(MotorcycleSpeed) > 0.01f)
+                if (HasStateAuthority && Mathf.Abs(MotorcycleSpeed) > 0.01f && GameManager.Instance.State != GameState.Lobby)
                 {
                     GameManager.Instance.AddBattery(Mathf.Abs(MotorcycleSpeed) * Runner.DeltaTime * motorPowerComsumptionCoef);
                 }
@@ -403,12 +451,24 @@ public class PlayerInfo : NetworkBehaviour
 
     public override void Render()
     {
+        if (HasInputAuthority && Device == DeviceType.VR && !hasEnemyRosterSelection && Asylum.Enemies.EnemySpawnSession.HasSelection)
+            QueueEnemyRosterSelection();
+        var game = GameManager.Instance;
+        if (HasInputAuthority && Device == DeviceType.VR && hasEnemyRosterSelection && !enemyRosterSubmitted &&
+            game != null && game.Object != null && game.Object.IsValid && game.Runner == Runner)
+        {
+            enemyRosterSubmitted = true;
+            RPC_SubmitEnemyRoster(pendingEnemyRoster);
+        }
         // The replicated vehicle mode is also available on observer instances.
         movementNoise.transport=UsingMotor ? Asylum.Enemies.PlayerTransport.ElectricScooter : Asylum.Enemies.PlayerTransport.Wheelchair;
         movementNoise.enabled=Device==DeviceType.VR && !isUsingMonitor;
         perceptionTarget.enabled=Device==DeviceType.VR;
+        if (EnemyCaptured) perceptionTarget.alive=false;
         if(perceptionTarget.sightPoint==null && headAnchor!=null) perceptionTarget.sightPoint=headAnchor;
         if (HasInputAuthority || Device != DeviceType.VR) return;
+
+        if (isUsingMonitor) return;
 
         if (headAnchor != null)
             headAnchor.SetPositionAndRotation(HeadPosition, HeadRotation);
@@ -418,8 +478,6 @@ public class PlayerInfo : NetworkBehaviour
 
         if (rightHandAnchor != null)
             rightHandAnchor.SetPositionAndRotation(RightHandPosition, RightHandRotation);
-
-        if (isUsingMonitor) return;
 
         if (vrModel != null)
         {
@@ -464,5 +522,28 @@ public class PlayerInfo : NetworkBehaviour
     public void RPC_SetMapSkill(NetworkBool on)
     {
         isUsingMapSkill = on;
+    }
+
+    // AI actors are local objects; transmit the attack pose instead of an invalid NetworkObject reference.
+    [Rpc(RpcSources.StateAuthority, RpcTargets.All)]
+    public void RPC_PlayAIGlitchBackstab(Vector3 position, Quaternion rotation)
+    {
+        GlitchBackstabSkill.OnAIBackstab(this, position, rotation);
+    }
+
+    [Rpc(RpcSources.InputAuthority, RpcTargets.StateAuthority)]
+    public void RPC_SubmitEnemyRoster(Asylum.Enemies.EnemyRosterData data)
+    {
+        var game = GameManager.Instance;
+        if (Device == DeviceType.VR && game != null && game.Object != null && game.Object.IsValid && game.Runner == Runner)
+            game.ConfigureEnemyRoster(data, Object.InputAuthority);
+    }
+
+    public void QueueEnemyRosterSelection()
+    {
+        if (Object == null || !Object.IsValid || !HasInputAuthority || Device != DeviceType.VR) return;
+        pendingEnemyRoster = Asylum.Enemies.EnemySpawnSession.ToNetworkData();
+        hasEnemyRosterSelection = true;
+        enemyRosterSubmitted = false;
     }
 }

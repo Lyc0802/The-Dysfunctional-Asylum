@@ -43,7 +43,7 @@
     <UnityVersion>6000.3.24f1</UnityVersion>
   </PropertyGroup>
   <ItemGroup>
-    <Analyzer Include="C:\Program Files\Microsoft Visual Studio\18\Community\Common7\IDE\Extensions\Microsoft\Visual Studio Tools for Unity\Analyzers\Microsoft.Unity.Analyzers.dll" />
+    <Analyzer Include="C:\Users\user\.vscode\extensions\visualstudiotoolsforunity.vstuc-1.3.2\Analyzers\Microsoft.Unity.Analyzers.dll" />
     <Analyzer Include="C:\Program Files\Unity\Hub\Editor\6000.3.24f1\Editor\Data\Tools\BuildPipeline\Unity.SourceGenerators\Unity.SourceGenerators.dll" />
     <Analyzer Include="C:\Program Files\Unity\Hub\Editor\6000.3.24f1\Editor\Data\Tools\BuildPipeline\Unity.SourceGenerators\Unity.Properties.SourceGenerator.dll" />
     <Analyzer Include="C:\Program Files\Unity\Hub\Editor\6000.3.24f1\Editor\Data\Tools\BuildPipeline\Unity.SourceGenerators\Unity.UIToolkit.SourceGenerator.dll" />
@@ -54,6 +54,7 @@
     <Compile Include="Assets\Scripts\lyc\Network\Traps\NetworkRockGrab.cs" />
     <Compile Include="Assets\Scripts\lyc\Player\MonitorEffectController.cs" />
     <Compile Include="Assets\Scripts\lyc\Player\VRCameraSeatFollower.cs" />
+    <Compile Include="Assets\Scripts\lyc\Enemy\GlitchBackstabAction.cs" />
     <Compile Include="Assets\Scripts\lyc\Traps\bear_trap_trigger.cs" />
     <Compile Include="Assets\Scripts\lyc\ghostmove\Freddy.cs" />
     <Compile Include="Assets\Scripts\lyc\Enemy\EnemyTimedAction.cs" />
@@ -62,6 +63,7 @@
     <Compile Include="Assets\Scripts\lyc\Network\NetworkManager.cs" />
     <Compile Include="Assets\Scripts\UI\PCCharacterUI.cs" />
     <Compile Include="Assets\Scripts\lyc\Player\GetIntoMonitorButton.cs" />
+    <Compile Include="Assets\Scripts\lyc\Enemy\EnemyAILevelBoost.cs" />
     <Compile Include="Assets\Scripts\lyc\Player\MonitorManager.cs" />
     <Compile Include="Assets\MRTK-Keyboard-main\MRTK\SDK\Experimental\NonNativeKeyboard\Scripts\SymbolDisableHighlight.cs" />
     <Compile Include="Assets\Scripts\lyc\Player\MotorcycleModel.cs" />
@@ -93,6 +95,8 @@
     <Compile Include="Assets\Scripts\Map\WallGenerator.cs" />
     <Compile Include="Assets\Scripts\lyc\Player\VRModel.cs" />
     <Compile Include="Assets\Scripts\lyc\Network\PlayerVoiceAudio.cs" />
+    <Compile Include="Assets\Scripts\lyc\Enemy\GlitchEnemyVisibility.cs" />
+    <Compile Include="Assets\Scripts\lyc\Enemy\CommanderRallyAction.cs" />
     <Compile Include="Assets\Scripts\lyc\Enemy\EnemyPatrolDemo.cs" />
     <Compile Include="Assets\Scripts\lyc\Network\Traps\NetworkGenerator.cs" />
     <Compile Include="Assets\Scripts\lyc\Player\MultiAxisRotateTransformer.cs" />
@@ -118,13 +122,16 @@
     <Compile Include="Assets\Scripts\lyc\Enemy\EnemyDemoPlayer.cs" />
     <Compile Include="Assets\Scripts\lyc\Traps\DoorFloorImpact.cs" />
     <Compile Include="Assets\Scripts\lyc\Menu\MainMenuPC.cs" />
+    <Compile Include="Assets\Scripts\lyc\Menu\EnemySetupMenu.cs" />
     <Compile Include="Assets\Scripts\lyc\ghostmove\skill\GlitchBackstabSkill.cs" />
     <Compile Include="Assets\Scripts\lyc\Network\Traps\NetworkBearTrapTrigger.cs" />
+    <Compile Include="Assets\Scripts\lyc\Enemy\GlitchModelUtility.cs" />
     <Compile Include="Assets\Scripts\lyc\Network\VoiceChatManager.cs" />
     <Compile Include="Assets\Scripts\lyc\Enemy\EnemyDeathRespawn.cs" />
     <Compile Include="Assets\MRTK-Keyboard-main\MRTK\SDK\Experimental\NonNativeKeyboard\Scripts\KeyboardKeyFunc.cs" />
     <Compile Include="Assets\Scripts\lyc\Traps\generator.cs" />
     <Compile Include="Assets\MRTK-Keyboard-main\MRTK\SDK\Experimental\NonNativeKeyboard\Scripts\UICollection.cs" />
+    <Compile Include="Assets\Scripts\lyc\Enemy\EnemyTestSpawner.cs" />
     <Compile Include="Assets\Scripts\lyc\Player\InputModuleDeviceChecker.cs" />
     <Compile Include="Assets\Scripts\lyc\ghostmove\glitch.cs" />
     <Compile Include="Assets\Scripts\lyc\Network\RunnerPeerSettings.cs" />
@@ -134,6 +141,7 @@
     <Compile Include="Assets\Scripts\lyc\Network\Traps\NetworkDoorSlide.cs" />
     <Compile Include="Assets\Scripts\lyc\ghostmove\skill\MonsterCursorLock.cs" />
     <Compile Include="Assets\MRTK-Keyboard-main\MRTK\SDK\Experimental\NonNativeKeyboard\Scripts\KeyboardValueKey.cs" />
+    <Compile Include="Assets\Scripts\lyc\Enemy\EnemySpawnSession.cs" />
     <Compile Include="Assets\Scripts\lyc\Network\FirstPersonLocomotorNetwork.cs" />
     <Compile Include="Assets\Scripts\lyc\ghostmove\Commander.cs" />
     <Compile Include="Assets\MRTK-Keyboard-main\MRTK\SDK\Experimental\NonNativeKeyboard\Scripts\NonNativeKeyboard.cs" />
@@ -141,6 +149,7 @@
     <Compile Include="Assets\Scripts\lyc\Traps\Rope_pulling.cs" />
     <Compile Include="Assets\Scripts\lyc\ghostmove\model\GlitchAnimator.cs" />
     <Compile Include="Assets\Scripts\lyc\Player\PokeButton.cs" />
+    <Compile Include="Assets\Scripts\lyc\Enemy\GlitchCaptureAction.cs" />
     <Compile Include="Assets\Scripts\lyc\Network\PlayerInputData.cs" />
     <Compile Include="Assets\Scripts\lyc\Enemy\EnemyActionState.cs" />
     <Compile Include="Assets\Scripts\lyc\Traps\Flash_light_recharge.cs" />
