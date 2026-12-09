@@ -69,6 +69,7 @@ public class GlitchBackstabSkill : MonoBehaviour
 
     private float _cooldownEnd;
     private readonly HashSet<PlayerInfo> _serverVictims = new HashSet<PlayerInfo>();
+    private readonly Dictionary<PlayerInfo, float> _penaltyOverride = new Dictionary<PlayerInfo, float>(); // 個別擊殺的扣電量
     private readonly HashSet<Asylum.Enemies.EnemyTarget> _localVictims = new HashSet<Asylum.Enemies.EnemyTarget>();
     private float _nextScan;
     private PlayerInfo _target;
@@ -229,7 +230,11 @@ public class GlitchBackstabSkill : MonoBehaviour
     public static bool ServerKill(PlayerInfo killer, PlayerInfo victim) => ServerKill(killer, victim, true);
 
     /// <summary>playDefaultJumpscare = false：只處理擊殺流程（復活、扣電量），jumpscare 由呼叫的人自己播（例如 Commander 木偶）。</summary>
-    public static bool ServerKill(PlayerInfo killer, PlayerInfo victim, bool playDefaultJumpscare)
+    public static bool ServerKill(PlayerInfo killer, PlayerInfo victim, bool playDefaultJumpscare) =>
+        ServerKill(killer, victim, playDefaultJumpscare, -1f);
+
+    /// <summary>batteryPercent ≥ 0：這次擊殺改扣這麼多電量（最大電量的百分比），例如 Commander 木偶扣 50%。</summary>
+    public static bool ServerKill(PlayerInfo killer, PlayerInfo victim, bool playDefaultJumpscare, float batteryPercent)
     {
         if (Instance == null) Bootstrap();
         GlitchBackstabSkill self = Instance;
@@ -240,6 +245,7 @@ public class GlitchBackstabSkill : MonoBehaviour
 
         self._serverVictims.Add(victim);
         victim.SetEnemyCaptured(true);
+        if (batteryPercent >= 0f) self._penaltyOverride[victim] = batteryPercent;
         if (playDefaultJumpscare) victim.RPC_PlayBackstab(killer);
         self.StartCoroutine(self.ServerFinishKill(victim));
         return true;
@@ -291,7 +297,9 @@ public class GlitchBackstabSkill : MonoBehaviour
             GameManager gm = GameManager.Instance;
             if (gm != null && gm.Object != null && gm.Object.IsValid && gm.HasStateAuthority)
             {
-                gm.AddBattery(-gm.MaxBattery * batteryPenaltyPercent / 100f);
+                float percent = batteryPenaltyPercent;
+                if (victim != null && _penaltyOverride.TryGetValue(victim, out float custom)) percent = custom;
+                gm.AddBattery(-gm.MaxBattery * percent / 100f);
 
                 if (respawnOnKill && victim != null && victim.Object != null && victim.Object.IsValid)
                     gm.RespawnVR(victim);
@@ -300,6 +308,7 @@ public class GlitchBackstabSkill : MonoBehaviour
         finally
         {
             _serverVictims.Remove(victim);
+            if (victim != null) _penaltyOverride.Remove(victim);
             if (victim != null && victim.Object != null && victim.Object.IsValid) victim.SetEnemyCaptured(false);
         }
     }

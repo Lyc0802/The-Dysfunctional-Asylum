@@ -11,6 +11,9 @@ using UnityEngine.SceneManagement;
 ///  - 直線飛行，不限距離，直到撞到牆（或其他擋住的東西）為止；路上碰到 VR 人類就直接擊殺
 ///    （和 Glitch / Freddy 擊殺同一套流程：jumpscare → 在 VR 出生點復活、扣電量）。
 ///    其他怪物（PC 玩家、AI 敵人）不會擋住木偶。
+///  - 打中監視器：正在用這台監視器的人類也會被打死（強制離開監視器後擊殺）。
+///  - 這個技能殺死人類時，電力扣最大電量的 50%（一般擊殺是 10%）。
+///  - 左上角技能圖示放在地圖技能（Q）右邊。
 ///  - 使用後 Commander 死亡（木偶飛到終點時），回到 PC 出生點。
 ///  - 被打中的人類看到木偶專屬 jumpscare：木偶大字撲到臉上 → 四周變暗只剩木偶、頭被線扯動 → 線斷掉手腳垂下 → 全黑，手把震動。
 ///  - 流程：本機按 E → PlayerInfo.RPC_RequestPuppetLaunch（送給主機）→ 主機算出終點 / 打到誰
@@ -31,6 +34,19 @@ public class CommanderPuppetLaunchSkill : MonoBehaviour
     [SerializeField] private float hitRadius = 0.9f;
     [Tooltip("撞牆後木偶停留多久才消失（秒）")]
     [SerializeField] private float lingerSeconds = 0.6f;
+    [Tooltip("監視器離飛行直線這麼近就算打中（公尺）")]
+    [SerializeField] private float monitorHitRadius = 1.0f;
+    [Tooltip("這個技能殺死人類時扣的電量（最大電量的百分比）")]
+    [SerializeField] private float killBatteryPercent = 50f;
+
+    [Header("技能圖示（左上角，在地圖技能 Q 右邊）")]
+    [SerializeField] private float iconSize = 96f;
+    [SerializeField] private float iconMargin = 20f;
+    [SerializeField] private float iconGap = 16f;
+    [SerializeField] private string iconResourcePath = "Skill/CommanderPuppetLaunch";
+    private GameObject _iconCanvas;
+    private RectTransform _iconRoot;
+    private UnityEngine.UI.RawImage _iconImage;
     [Header("Jumpscare（被打中的人類）")]
     [Tooltip("木偶的頭貼在眼前多遠（公尺）")]
     [SerializeField] private float scareDistance = 0.4f;
@@ -79,6 +95,7 @@ public class CommanderPuppetLaunchSkill : MonoBehaviour
     private void Update()
     {
         PlayerInfo commander = FindLocalCommander();
+        UpdateIcon(commander);
         if (commander == null) return;
 
         Keyboard kb = Keyboard.current;
@@ -128,7 +145,11 @@ public class CommanderPuppetLaunchSkill : MonoBehaviour
 
         Vector3 origin = commander.transform.position + Vector3.up * 1.2f;
         float end = self.maxDistance;
+        float wall = self.maxDistance; // 撞牆的實際距離（監視器常常貼在牆上，判定時要用這個）
         PlayerInfo victim = null;
+        MonitorManager mm = MonitorManager.Instance;
+        bool mmReady = mm != null && mm.Object != null && mm.Object.IsValid && mm.monitors != null;
+        int monitorHit = -1;
 
         // 1) 直線上第一個擋住的東西（略過 Commander 自己、其他怪物、觸發器）
         int n = Physics.RaycastNonAlloc(origin, dir, self._hits, self.maxDistance, ~0, QueryTriggerInteraction.Ignore);
@@ -138,6 +159,20 @@ public class CommanderPuppetLaunchSkill : MonoBehaviour
         {
             Transform t = self._hits[i].transform;
             if (t == null || t.IsChildOf(commander.transform)) continue;
+
+            // 打到監視器本體
+            if (mmReady)
+            {
+                int mi = MonitorIndexOf(mm, t);
+                if (mi >= 0)
+                {
+                    monitorHit = mi;
+                    end = self._hits[i].distance;
+                    wall = end;
+                    victim = null;
+                    break;
+                }
+            }
 
             PlayerInfo owner = t.GetComponentInParent<PlayerInfo>();
             if (owner == null)
@@ -156,8 +191,25 @@ public class CommanderPuppetLaunchSkill : MonoBehaviour
             }
             if (t.GetComponentInParent<Asylum.Enemies.EnemyPatrolBrain>() != null) continue; // AI 怪物不擋
 
-            end = Mathf.Max(0f, self._hits[i].distance - 0.3f); // 撞牆
+            wall = self._hits[i].distance;
+            end = Mathf.Max(0f, wall - 0.3f); // 撞牆
             break;
+        }
+
+        // 1.5) 監視器沒有碰撞器 / 貼在牆上：看監視器離飛行直線多近（牆後 1 公尺內也算，因為監視器通常嵌在牆上）
+        if (mmReady && monitorHit < 0)
+        {
+            for (int i = 0; i < mm.monitors.Length; i++)
+            {
+                if (mm.monitors[i] == null) continue;
+                Vector3 mp = mm.monitors[i].transform.position;
+                float along = Vector3.Dot(mp - origin, dir);
+                if (along <= 0f || along >= Mathf.Min(end, wall + 1f) + 0.31f) continue;
+                if (Vector3.Distance(origin + dir * along, mp) > self.monitorHitRadius) continue;
+                monitorHit = i;
+                end = Mathf.Min(along, end);
+                victim = null;
+            }
         }
 
         // 2) 沒有碰撞器的人類：看身體離飛行直線多近（在撞牆之前）
@@ -173,25 +225,49 @@ public class CommanderPuppetLaunchSkill : MonoBehaviour
             end = along;
         }
 
+        // 打中監視器：正在用這台監視器的人類就是目標
+        PlayerInfo monitorUser = null;
+        if (monitorHit >= 0 && mmReady && mm.isUsed() && mm.currentMonitor == monitorHit)
+        {
+            PlayerInfo u = mm.currentUser;
+            if (u != null && u.Object != null && u.Object.IsValid && u.Device == DeviceType.VR && !u.EnemyCaptured) monitorUser = u;
+        }
+
         float duration = Mathf.Max(0.15f, end / Mathf.Max(1f, self.flySpeed));
         Vector3 endPoint = origin + dir * end;
 
         self._serverBusy.Add(commander);
         commander.RPC_PlayPuppetLaunch(endPoint, duration);
-        self.StartCoroutine(self.ServerFinish(commander, victim, duration));
+        self.StartCoroutine(self.ServerFinish(commander, victim, monitorUser, duration));
     }
 
-    private IEnumerator ServerFinish(PlayerInfo commander, PlayerInfo victim, float duration)
+    // Transform 屬於第幾台監視器（-1 = 不是）
+    private static int MonitorIndexOf(MonitorManager mm, Transform t)
+    {
+        for (int i = 0; i < mm.monitors.Length; i++)
+            if (mm.monitors[i] != null && t.IsChildOf(mm.monitors[i].transform)) return i;
+        return -1;
+    }
+
+    private IEnumerator ServerFinish(PlayerInfo commander, PlayerInfo victim, PlayerInfo monitorUser, float duration)
     {
         yield return new WaitForSeconds(duration);
         try
         {
             if (commander != null && commander.Object != null && commander.Object.IsValid)
             {
+                // 打中監視器：先讓正在用監視器的人類離開，再當成被打中的人
+                if (victim == null && monitorUser != null && monitorUser.Object != null && monitorUser.Object.IsValid)
+                {
+                    MonitorManager mm = MonitorManager.Instance;
+                    if (mm != null && mm.currentUser == monitorUser) mm.ForceReleaseMonitor();
+                    if (!monitorUser.isUsingMonitor) victim = monitorUser;
+                }
+
+                // 擊殺流程（復活、扣電量 50%）沿用 Glitch 的，jumpscare 改播木偶專屬的
                 if (victim != null && victim.Object != null && victim.Object.IsValid)
                 {
-                    // 擊殺流程（復活、扣電量）沿用 Glitch 的，jumpscare 改播木偶專屬的
-                    if (GlitchBackstabSkill.ServerKill(commander, victim, false))
+                    if (GlitchBackstabSkill.ServerKill(commander, victim, false, killBatteryPercent))
                     {
                         victim.RPC_PlayPuppetJumpscare(commander);
                         Debug.Log($"Commander 木偶擊殺 {victim.playerName}");
@@ -481,6 +557,65 @@ public class CommanderPuppetLaunchSkill : MonoBehaviour
     {
         var anim = commander.GetComponentInChildren<CommanderPuppetAnimator>(true);
         return FindChild(anim != null ? anim.transform : commander.transform, name);
+    }
+
+    // ================================================================ 技能圖示（左上角，Q 地圖技能的右邊）
+
+    private void UpdateIcon(PlayerInfo commander)
+    {
+        if (commander == null)
+        {
+            if (_iconCanvas != null) _iconCanvas.SetActive(false);
+            return;
+        }
+        if (_iconCanvas == null) BuildIcon();
+        _iconCanvas.SetActive(true);
+
+        // 可以用（遊戲開始後、沒在開地圖）= 原色並輕微脈動；不能用 = 變暗
+        bool ready = IsGameStarted() && !commander.EnemyCaptured && !CommanderMapSkill.BlocksMovement;
+        _iconImage.color = ready ? Color.white : new Color(0.32f, 0.32f, 0.32f, 1f);
+        _iconRoot.localScale = Vector3.one * (ready ? 1f + 0.04f * Mathf.Sin(Time.unscaledTime * 6f) : 1f);
+    }
+
+    private void BuildIcon()
+    {
+        _iconCanvas = new GameObject("CommanderPuppetLaunchCanvas", typeof(Canvas));
+        _iconCanvas.transform.SetParent(transform, false);
+        var canvas = _iconCanvas.GetComponent<Canvas>();
+        canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+        canvas.sortingOrder = 200; // 和地圖技能圖示同層
+
+        var rootGo = new GameObject("SkillIcon", typeof(RectTransform));
+        rootGo.transform.SetParent(_iconCanvas.transform, false);
+        _iconRoot = (RectTransform)rootGo.transform;
+        _iconRoot.anchorMin = _iconRoot.anchorMax = _iconRoot.pivot = new Vector2(0f, 1f);
+        _iconRoot.anchoredPosition = new Vector2(iconMargin + iconSize + iconGap, -iconMargin); // Q 圖示的右邊
+        _iconRoot.sizeDelta = new Vector2(iconSize, iconSize);
+
+        var imgGo = new GameObject("Puppet", typeof(RectTransform), typeof(UnityEngine.UI.RawImage));
+        imgGo.transform.SetParent(_iconRoot, false);
+        var irt = (RectTransform)imgGo.transform;
+        irt.anchorMin = Vector2.zero; irt.anchorMax = Vector2.one; irt.offsetMin = irt.offsetMax = Vector2.zero;
+        _iconImage = imgGo.GetComponent<UnityEngine.UI.RawImage>();
+        _iconImage.raycastTarget = false;
+        Texture2D icon = Resources.Load<Texture2D>(iconResourcePath);
+        if (icon != null) _iconImage.texture = icon;
+        else Debug.LogWarning($"CommanderPuppetLaunchSkill：找不到技能圖示 Resources/{iconResourcePath}.png");
+
+        var keyGo = new GameObject("Key", typeof(RectTransform), typeof(UnityEngine.UI.Text));
+        keyGo.transform.SetParent(_iconRoot, false);
+        var krt = (RectTransform)keyGo.transform;
+        krt.anchorMin = Vector2.zero; krt.anchorMax = Vector2.one;
+        krt.offsetMin = new Vector2(0f, -4f); krt.offsetMax = new Vector2(2f, 0f);
+        var key = keyGo.GetComponent<UnityEngine.UI.Text>();
+        key.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+        key.fontSize = 22;
+        key.fontStyle = FontStyle.Bold;
+        key.alignment = TextAnchor.LowerRight;
+        key.color = new Color(1f, 1f, 1f, 0.9f);
+        key.raycastTarget = false;
+        key.text = launchKey.ToString();
+        keyGo.AddComponent<UnityEngine.UI.Outline>().effectColor = new Color(0f, 0f, 0f, 0.9f);
     }
 
     // Commander 模型裡的木偶身體（Puppet，底下有頭和手）

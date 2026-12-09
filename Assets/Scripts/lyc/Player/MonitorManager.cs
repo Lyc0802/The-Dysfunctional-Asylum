@@ -83,7 +83,7 @@ public class MonitorManager : NetworkBehaviour
         return IsValidPlayer(player, source) && currentUser == player;
     }
 
-    private void ForceReleaseMonitor()
+    public void ForceReleaseMonitor() // public：Commander 木偶打中監視器時，主機強制讓使用中的人類離開
     {
         if (!HasStateAuthority || currentUser == null) return;
 
