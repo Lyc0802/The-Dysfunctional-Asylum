@@ -56,7 +56,7 @@ UI 沿用現有 world-space uGUI／TextMesh Pro 與 MainScene 的 EventSystem，
 - aggression 保留數值，目前不影響任何行為。
 - Commander 的暫時技能加成獨立於上述起始 AI level，規則見下方「其他敵人與點位技能」。
 - 捕獲流程結束後直接 Warp 傳送到出生點，重設房間與朝向，開始出生點等待後恢復巡邏；不沿路走回。
-- 本版為獨立、本機功能測試，尚未接 Photon Fusion 的權威端 AI、位置同步或玩家死亡 RPC。正式多人遊戲應僅讓權威端驅動，其他端同步結果。
+- 無連線時可直接本機測試；連線時使用 Fusion 的主機權威 AI、NetworkTransform 位置同步及 NetworkMecanimAnimator 同步已有的動畫控制器。客戶端不執行巡路、追擊或技能邏輯。詳見 `NETWORKING.md`。
 
 ## 驗證
 
@@ -191,7 +191,13 @@ EnemyPatrolBrain 的可調參數：
 - 加成影響移動／通風速度、F／V／B 選路權重、等待倍率及抵達技能機率；等待中的剩餘時間按倍率調整。到期回到各自開始時取樣的基礎設定，不改動 aiLevel 或 Prefab。
 - 這是 AI 版技能；玩家操作版 Commander 的戰術地圖保留。
 
-AI 尋路與生成仍是本機流程，尚未加入 Fusion 的 AI 位置／動畫同步；Glitch 的死亡狀態、驚嚇廣播與扣電／重生已接上網路權威流程。測試控制物件已列出三種 AI；將 Glitch／Commander 組的 Count 從 0 改成所需數量即可生成。
+三種 AI Prefab 均已加入 Fusion 網路元件。連線時，Temporary Enemy Test Spawner 只在主機的 GameManager.State 為 InGame 時生成，回到 Lobby 時清除；客戶端的 SpawnedEnemies 清單由收到的網路物件更新，不會自行 Instantiate。直接開 MainScene、沒有網路會話時仍按原設定本機生成。Glitch 的驚嚇／扣電／重生保持既有權威流程。
+
+主機同步房間、動作、目前／目標點位、基礎／有效 AI Level、移動及死亡次數。Proxy 的 Brain 和 NavMeshAgent 停用，保留狀態供模型顯示及管道音效使用；新增 EnemyActionState 仍由主機執行，ActionId 會傳給其他端。重生與進出管道使用 NetworkTransform.Teleport，不沿兩地之間補間移動。AI 進出管道的單次音效也會廣播給各端。
+
+AI 進入原 OfficeTrigger，或抵達終點 10，都會呼叫既有 `GameManager.EndGame(WinningTeam.PC)`；只接受同一 Runner 的權威 AI。OfficeTrigger 執行時會納入 Enemy／Ignore Raycast 層，保留原本 PC 玩家勝利路徑。未連線測試沒有有效 GameManager 時仍沿用終點離場。
+
+若重建 AI Prefab，執行 `Tools > Asylum > Upgrade Enemy Network Prefabs` 補上／保留網路元件與模型 Animator 引用。工具透過 Unity Prefab API 處理，不需要重接 MainScene 的 Prefab 引用。
 
 ## Rock_trap 房間擊殺與重生
 

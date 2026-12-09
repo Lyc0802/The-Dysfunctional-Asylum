@@ -24,7 +24,7 @@ namespace Asylum.Enemies
         private void LateUpdate()
         {
             if(animator==null || !hasMove) return;
-            bool moving=brain.Action==EnemyAction.Vent ||
+            bool moving=brain.NetworkView != null && brain.NetworkView.IsRemoteProxy ? (bool)brain.NetworkView.Moving : brain.Action==EnemyAction.Vent ||
                 (brain.Action!=EnemyAction.Custom && agent.enabled && agent.isOnNavMesh && agent.velocity.sqrMagnitude>.01f);
             animator.SetBool("move",moving);
         }

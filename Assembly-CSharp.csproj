@@ -87,6 +87,7 @@
     <Compile Include="Assets\Scripts\lyc\Enemy\EnemyTarget.cs" />
     <Compile Include="Assets\Scripts\lyc\ghostmove\model\CharacterModelSwitcher.cs" />
     <Compile Include="Assets\Scripts\lyc\Enemy\EnemyRoomVolume.cs" />
+    <Compile Include="Assets\Scripts\lyc\Enemy\NetworkEnemy.cs" />
     <Compile Include="Assets\Scripts\lyc\ghostmove\model\CommanderWheelAnimator.cs" />
     <Compile Include="Assets\Scripts\lyc\Vehicle\Wheelchair.cs" />
     <Compile Include="Assets\Scripts\lyc\Network\HandTrackingSync.cs" />

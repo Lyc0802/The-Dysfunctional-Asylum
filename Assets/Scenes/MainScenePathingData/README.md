@@ -1,6 +1,8 @@
 # MainScene 敵人路網
 
 MainScene 的 `Enemy Pathing` 根物件保存 `EnemyPatrolNetwork`，其 `Points` 已按 ID 1～15 排列。
+
+Temporary Enemy Test Spawner 已支援 Fusion：連線時由主機在 InGame 生成，客戶端只接收位置／動作／動畫與狀態，返回 Lobby 時清除。直接從 MainScene Play 仍可本機測試。AI 進入辦公室的既有勝利 Trigger 或抵達終點 10 時，沿用 PC 隊伍的 EndGame 流程。
 `Patrol Points` 保存各點位、權重、等待秒數；`Room Volumes` 保存實際房間範圍；`Main Map Vent Portals` 保存主地圖入口、出口落點及回入口落點。
 
 點位 1～10 的房間 ID 等於點位 ID；通道之間是房間 0。模型原本的 Room 名稱保留，對照如下。
