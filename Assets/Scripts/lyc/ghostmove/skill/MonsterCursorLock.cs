@@ -4,9 +4,10 @@ using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
 /// <summary>
-/// 怪物（PC 玩家的 Glitch / Freddy）操控時鎖定滑鼠：
-///  - 本機是 PC、角色為 Glitch 或 Freddy、在 MainScene 時，滑鼠鎖在畫面中央並隱藏，轉視角不會跑出視窗。
-///  - 按 Esc 暫時解除鎖定；在畫面上按滑鼠左鍵重新鎖定。
+/// 怪物（PC 玩家的 Commander / Glitch / Freddy）操控時鎖定滑鼠：
+///  - 本機是 PC、角色為 Commander、Glitch 或 Freddy、在 MainScene 時，滑鼠鎖在畫面中央並隱藏，轉視角不會跑出視窗。
+///    （Commander 的地圖技能只用鍵盤 Q / + / -，鎖滑鼠不影響）
+///  - 按 Esc 暫時解除鎖定；在畫面上按滑鼠右鍵重新鎖定。
 ///  - 選角面板（PCCharacterUI）開著時自動解除，才能點按鈕。
 ///  - 換成其他角色或離開遊戲時自動解除。
 /// 執行期自動建立，不需要放進場景。
@@ -93,7 +94,9 @@ public class MonsterCursorLock : MonoBehaviour
         if (!runner.TryGetPlayerObject(runner.LocalPlayer, out NetworkObject obj) || obj == null) return false;
         if (!obj.TryGetComponent(out PlayerInfo info)) return false;
 
-        return info.character == PCPlayerCharacter.Glitch || info.character == PCPlayerCharacter.Freddy;
+        return info.character == PCPlayerCharacter.Commander ||
+               info.character == PCPlayerCharacter.Glitch ||
+               info.character == PCPlayerCharacter.Freddy;
     }
 
     private static bool IsCharacterPanelOpen()
