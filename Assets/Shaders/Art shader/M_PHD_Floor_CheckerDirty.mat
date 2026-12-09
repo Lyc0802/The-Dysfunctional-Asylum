@@ -25,20 +25,20 @@ Material:
     m_TexEnvs: []
     m_Ints: []
     m_Floats:
-    - _CellSize: 1.875
-    - _GroutWidth: 0.025
+    - _BrokenTiles: 0.06
+    - _CellSize: 0.78
     - _DirtAmount: 0.55
     - _DirtScale: 4
+    - _GroutWidth: 0.025
     - _PuddleAmount: 0.3
     - _PuddleScale: 9
-    - _BrokenTiles: 0.06
     - _Smoothness: 0.35
     m_Colors:
-    - _ColorA: {r: 0.7674, g: 0.7484, b: 0.6652, a: 1.0000}
-    - _ColorB: {r: 0.3656, g: 0.4614, b: 0.4492, a: 1.0000}
+    - _ColorA: {r: 0.7674, g: 0.7484, b: 0.6652, a: 1}
+    - _ColorB: {r: 0.3656, g: 0.4614, b: 0.4492, a: 1}
+    - _ConcreteColor: {r: 0.3959, g: 0.3886, b: 0.3656, a: 1}
+    - _DirtColor: {r: 0.2348, g: 0.1997, b: 0.1428, a: 1}
+    - _GroutColor: {r: 0.1121, g: 0.0999, b: 0.0785, a: 1}
     - _Offset: {r: 0, g: 0, b: 0, a: 0}
-    - _GroutColor: {r: 0.1121, g: 0.0999, b: 0.0785, a: 1.0000}
-    - _DirtColor: {r: 0.2348, g: 0.1997, b: 0.1428, a: 1.0000}
-    - _ConcreteColor: {r: 0.3959, g: 0.3886, b: 0.3656, a: 1.0000}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
