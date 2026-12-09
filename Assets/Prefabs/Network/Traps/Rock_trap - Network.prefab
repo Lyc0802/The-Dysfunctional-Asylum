@@ -2024,7 +2024,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NetworkRockFall
   ropeGrab: {fileID: 6596735634070902527}
-  secondsPerLiftedMeter: 5
+  secondsPerLiftedMeter: 10
   triggerLayers:
     serializedVersion: 2
     m_Bits: 4294967295
