@@ -29,7 +29,7 @@ public class GlitchAnimator : MonoBehaviour
     private AnimationClipPlayable _idle, _move, _attack;
     private bool _ok;
 
-    private Vector3 _lastPos;
+    private readonly MotionSampler _motion = new MotionSampler();
     private float _moveWeight;
     private float _attackWeight;
     private float _attackTimer = -1f;
@@ -75,7 +75,6 @@ public class GlitchAnimator : MonoBehaviour
         _mixer.SetInputWeight(2, 0f);
 
         _graph.Play();
-        _lastPos = transform.position;
         _ok = true;
     }
 
@@ -86,11 +85,9 @@ public class GlitchAnimator : MonoBehaviour
         float dt = Time.deltaTime;
         if (dt <= 0f) return;
 
-        // 水平移動速度（瞬移不算）
-        Vector3 delta = transform.position - _lastPos;
-        _lastPos = transform.position;
-        delta.y = 0f;
-        float speed = delta.magnitude > 2f ? 0f : delta.magnitude / dt;
+        // 水平移動速度（取 0.15 秒平均，避免網路 tick 造成抽動；瞬移不算）
+        _motion.Update(transform, dt);
+        float speed = _motion.Speed;
 
         float k = 1f - Mathf.Exp(-blendSharpness * dt);
         _moveWeight = Mathf.Lerp(_moveWeight, Mathf.Clamp01(speed / Mathf.Max(0.01f, fullMoveSpeed)), k);
