@@ -217,7 +217,7 @@ EnemyDeathRespawn 提供 onDeath／onRespawn 事件。現在的實際流程為�
 
 在 `Assets/Resources/Audio/EnemyMovementAudio.asset` 調整音量、`Gain Decibels` 增益、一般敵人的可聽距離及 Glitch 的三段距離。增益預設 +5 dB（振幅乘以約 1.778），設為 0 可還原原音量；由同一音源上的音訊濾波器套用，不修改原始音檔，AI 與玩家操控版本共用。預設 Freddy、Commander 最遠 15m；Glitch 為 close `[0,3)`、mid `[3,8)`、far `[8,18)`，18m 起停止。距離以敵人音源到本機有效 AudioListener 計算，採用單一循環 3D AudioSource，換段先停止舊片段，無交叉淡化或三個並行音源。三段共用衰減曲線，邊界不會因各段獨立衰減而歸零；Inspector 會維持三個界線遞增。
 
-五個音檔由提供的 enemy_footsteps 資料夾原樣複製，對應 freddy_walk、better_wheel_chair、close／mid／far。重新建立敵人 prefab 後，可執行 `Tools > Asylum > Set Up Enemy Movement Audio` 補綁；已有音效設定資產時保留自訂值。
+五個音檔由提供的 enemy_footsteps 資料夾原樣複製，對應 freddy_walk、better_wheel_chair、close／mid／far。重新建立敵人 prefab 後，可執行 `Tools > Asylum > Set Up Enemy Movement Audio` 補綁；已有音效設定資產時保留自訂值，並依目前音檔路徑修復遺失的音檔引用。也可單獨執行 `Tools > Asylum > Repair Enemy Movement Audio Clips`，只補回遺失音檔，保留有效的自訂音檔、+5 dB 增益及距離設定。
 
 ### 遊戲事件 2D 音效
 

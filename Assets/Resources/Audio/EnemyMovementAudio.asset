@@ -12,11 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5462e3b767d2ac24ba1ca9abb6464182, type: 3}
   m_Name: EnemyMovementAudio
   m_EditorClassIdentifier: Assembly-CSharp::Asylum.Enemies.EnemyMovementAudioSettings
-  freddy: {fileID: 8300000, guid: e169bc7afda5d5b4b83190f1d7848961, type: 3}
-  commander: {fileID: 8300000, guid: de25ad2d662e59e47bf6686d3805e804, type: 3}
-  glitchClose: {fileID: 8300000, guid: f953292812f17ae4eb912bab2f529543, type: 3}
-  glitchMid: {fileID: 8300000, guid: 3cb3f99ed80bb96418c4c57374e6bf60, type: 3}
-  glitchFar: {fileID: 8300000, guid: 3aeb92f91788c91498203e54c96536a1, type: 3}
+  freddy: {fileID: 8300000, guid: e87ea66c74ccf8d42a96f8abc917421f, type: 3}
+  commander: {fileID: 8300000, guid: 196927a31ccea464b88fcf0e206ffcf1, type: 3}
+  glitchClose: {fileID: 8300000, guid: 559bce6a33dbc574faead510bb97ed4e, type: 3}
+  glitchMid: {fileID: 8300000, guid: 120ca31e67b3117478924e9847eadbcf, type: 3}
+  glitchFar: {fileID: 8300000, guid: cc2d10054c7f60944810ea7a9de73d87, type: 3}
   volume: 0.8
   gainDecibels: 5
   minDistance: 1

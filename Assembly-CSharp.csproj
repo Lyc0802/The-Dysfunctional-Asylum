@@ -102,6 +102,7 @@
     <Compile Include="Assets\Scripts\Minimap\MinimapController.cs" />
     <Compile Include="Assets\Scripts\lyc\ghostmove\DeathEye.cs" />
     <Compile Include="Assets\Scripts\lyc\Vehicle\Vehicle.cs" />
+    <Compile Include="Assets\Scripts\lyc\Player\VRButtonController.cs" />
     <Compile Include="Assets\Scripts\lyc\Network\Traps\NetworkVentFire.cs" />
     <Compile Include="Assets\Scripts\lyc\Vehicle\MotorcycleController.cs" />
     <Compile Include="Assets\Scripts\lyc\Enemy\VentTeleportPoint.cs" />
