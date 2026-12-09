@@ -192,12 +192,24 @@ public class PlayerInfo : NetworkBehaviour
     {
         if (Object == null || !Object.IsValid || !HasInputAuthority || Device != DeviceType.PC) return;
         var game = GameManager.Instance;
-        if (game == null || game.Object == null || !game.Object.IsValid ||
-            (game.State != GameState.Lobby && game.State != GameState.Preparation)) return;
-        if (Keyboard.current == null || !Keyboard.current[characterUIKey].wasPressedThisFrame) return;
+        if (game == null || game.Object == null || !game.Object.IsValid) return;
+
+        // 大廳 / 準備中可以換角色；遊戲中只有在 Room 01（roomId 1）裡面可以換
+        bool inChangeRoom = game.State == GameState.InGame && Asylum.Enemies.EnemyRoomVolume.FindRoom(transform.position) == 1;
+        bool canChange = game.State == GameState.Lobby || game.State == GameState.Preparation || inChangeRoom;
 
         if (characterUI == null)
             characterUI = FindFirstObjectByType<PCCharacterUI>(FindObjectsInactive.Include);
+
+        // 遊戲中走出 Room 01：自動關掉換角色介面
+        if (!canChange)
+        {
+            if (game.State == GameState.InGame && characterUI != null && characterUI.gameObject.activeSelf &&
+                characterUI.playerInfo == this)
+                characterUI.gameObject.SetActive(false);
+            return;
+        }
+        if (Keyboard.current == null || !Keyboard.current[characterUIKey].wasPressedThisFrame) return;
 
         if (characterUI == null) return;
 

@@ -189,6 +189,7 @@
     <Compile Include="Assets\Scripts\lyc\Enemy\EnemyActionState.cs" />
     <Compile Include="Assets\Scripts\lyc\Traps\Flash_light_recharge.cs" />
     <Compile Include="Assets\Scripts\lyc\Enemy\NewMonoBehaviourScript.cs" />
+    <Compile Include="Assets\Scripts\lyc\Menu\IngameTimer.cs" />
     <Compile Include="Assets\Scripts\lyc\Network\Traps\NetworkBearTrapGrab.cs" />
   </ItemGroup>
   <ItemGroup>
