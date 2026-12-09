@@ -16,6 +16,7 @@ namespace Asylum.Enemies
         private NavMeshAgent agent;
         private PlayerInfo player;
         private AudioListener listener;
+        private EnemyMovementAudioGain gain;
         private Vector3 previousPosition;
         private float nextListenerCheck;
 
@@ -29,6 +30,7 @@ namespace Asylum.Enemies
             Source.transform.localPosition = Vector3.up * .5f;
             Source.playOnAwake = false; Source.loop = true; Source.spatialBlend = 1;
             Source.dopplerLevel = 0; Source.rolloffMode = AudioRolloffMode.Linear;
+            gain = Source.gameObject.AddComponent<EnemyMovementAudioGain>();
         }
 
         private void OnEnable() { previousPosition = transform.position; nextListenerCheck = 0; }
@@ -79,6 +81,7 @@ namespace Asylum.Enemies
             var clip = settings.ClipFor(selectedCharacter, distance);
             if (clip == null) { StopSound(); return; }
             Source.volume = settings.volume;
+            gain.SetDecibels(settings.gainDecibels);
             Source.maxDistance = selectedCharacter == PCPlayerCharacter.Glitch ? settings.FarEnd : settings.ordinaryMaxDistance;
             Source.minDistance = Mathf.Clamp(settings.minDistance, .01f, Source.maxDistance - .01f);
             // Stop the old band before replacing it: no crossfade or parallel source overlap.

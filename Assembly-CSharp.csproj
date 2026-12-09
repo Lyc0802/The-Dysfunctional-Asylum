@@ -173,6 +173,7 @@
     <Compile Include="Assets\MRTK-Keyboard-main\MRTK\SDK\Experimental\NonNativeKeyboard\Scripts\NonNativeKeyboard.cs" />
     <Compile Include="Assets\Scripts\lyc\Enemy\EnemyPatrolBrain.cs" />
     <Compile Include="Assets\Scripts\lyc\Traps\Rope_pulling.cs" />
+    <Compile Include="Assets\Scripts\lyc\Enemy\EnemyMovementAudioGain.cs" />
     <Compile Include="Assets\Scripts\lyc\ghostmove\model\GlitchAnimator.cs" />
     <Compile Include="Assets\Scripts\lyc\ghostmove\model\CommanderPuppetAnimator.cs" />
     <Compile Include="Assets\Scripts\lyc\Player\PokeButton.cs" />
