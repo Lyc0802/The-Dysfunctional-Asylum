@@ -16,7 +16,7 @@ public class NetworkRockGrab : NetworkBehaviour
     public GrabSync grabSync;
     public Grabbable grabbable;
     public NetworkRockFall fallTrigger;
-    [Min(0f)] public float maxLiftHeight = 2f;
+    [Min(0f)] public float maxLiftHeight = 4f;
     [Min(0.01f)] public float maxPullTravel = 1f;
     [Range(5f, 60f)] public float updatesPerSecond = 20f;
 

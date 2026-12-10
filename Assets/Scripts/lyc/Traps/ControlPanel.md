@@ -25,7 +25,7 @@ MainScene 根物件 `Room 10 Master Control Panel` 位於 Room 10 南側內牆�
 
 門由 NetworkDoorSlide 的 `SetPanelClosed(bool)` 接收命令，使用 `Panel Slide Speed` 移動（預設 2m/s）。面板關門優先於原有自動回升，直到拉桿上推開門。開到頂後解除面板移動模式，原有雙把手手動操作與 AutoReturn 設定仍可使用。每扇門的 DoorFloorImpact 已指定實際地板，避免門框被誤認為地板而擋住下降；原有觸地音效與接觸敵人死亡處理仍保留。
 
-落石時間在面板根元件 `Rock Trigger Seconds` 設定，預設 10 秒。按鈕會以「秒數 ÷ Seconds Per Lifted Meter」求出相對原點高度（預設 10 ÷ 5 = 2m），再受 Max Lift Height 與繩長限制；比例為 0 時使用最大拉起高度。即使高度受限，面板觸發窗口仍是設定的 10 秒，不會永久更改陷阱本身的比例或高度上限。
+落石時間在面板根元件 `Rock Trigger Seconds` 設定，Prefab 預設 10 秒，目前 MainScene 覆寫為 5 秒。按鈕會以「秒數 ÷ Seconds Per Lifted Meter × Panel Lift Height Multiplier」求出相對原點高度，再受 Max Lift Height 與繩長限制；比例為 0 時使用最大拉起高度。連線版落石 Prefab 的高度上限已由 2m 提高至 4m，面板高度倍率預設為 2；主場景的 Seconds Per Lifted Meter 為 10，因此 5 秒按鈕抬升高度由 0.5m 提高至 1m，設為 10 秒則由 1m 提高至 2m。即使高度受限，面板觸發窗口仍使用設定的秒數，不會永久更改陷阱本身的時間／高度比例或高度上限。手動拉繩的高度上限同為 4m，每次拉繩的位移比例維持原設定。
 
 觸發窗口中，有外部 Collider 進入原有 Trigger 就提早落下；到期沒有碰撞也會自動落下。沿用原有房間內敵人死亡／重生與落地後冷卻。倒數、落下、冷卻或有人抓繩時，重複按壓不會重設時間或強搶繩子。之後正常手拉繩子仍依原本的高度／時間比例計算。
 

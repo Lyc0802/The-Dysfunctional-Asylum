@@ -2025,6 +2025,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NetworkRockFall
   ropeGrab: {fileID: 6596735634070902527}
   secondsPerLiftedMeter: 10
+  panelLiftHeightMultiplier: 2
   triggerLayers:
     serializedVersion: 2
     m_Bits: 4294967295
@@ -2578,7 +2579,7 @@ MonoBehaviour:
   grabSync: {fileID: 3889246722401317510}
   grabbable: {fileID: 1063832058102063145}
   fallTrigger: {fileID: 5141424811131128927}
-  maxLiftHeight: 2
+  maxLiftHeight: 4
   maxPullTravel: 1
   updatesPerSecond: 20
   _LiftedHeight: 0
@@ -2598,6 +2599,8 @@ MonoBehaviour:
   grabbable: {fileID: 1063832058102063145}
   controllerGrabs: []
   handGrabs: []
+  distanceControllerGrabs: []
+  distanceHandGrabs: []
 --- !u!1 &9094922038003438817
 GameObject:
   m_ObjectHideFlags: 0

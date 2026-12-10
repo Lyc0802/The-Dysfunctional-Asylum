@@ -10,7 +10,7 @@ public class Rope_Grab : MonoBehaviour
 
     [Header("Lift limit")]
     [Min(0f), Tooltip("Maximum rock height above its starting position, in world units.")]
-    public float maxLiftHeight = 2f;
+    public float maxLiftHeight = 4f;
 
     private bool isPulling;
     private Vector3 lastPosition;

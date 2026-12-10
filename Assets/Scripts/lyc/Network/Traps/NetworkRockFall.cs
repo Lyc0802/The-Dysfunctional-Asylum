@@ -10,6 +10,8 @@ public class NetworkRockFall : NetworkBehaviour
 {
     public NetworkRockGrab ropeGrab;
     [Min(0f)] public float secondsPerLiftedMeter = 5f;
+    [Min(0f), Tooltip("Control-panel lift multiplier; the trigger window remains the requested number of seconds.")]
+    public float panelLiftHeightMultiplier = 2f;
     public LayerMask triggerLayers = ~0;
     [Min(0.01f)] public float fallSpeed = 12f;
     [Min(0f), Tooltip("未綁定總控面板時使用的冷卻秒數。")]
@@ -44,6 +46,7 @@ public class NetworkRockFall : NetworkBehaviour
         bool networked = Object != null && Object.IsValid;
         if (networked && (!ready || !HasStateAuthority)) return false;
         float height = secondsPerLiftedMeter > 0 ? seconds / secondsPerLiftedMeter : ropeGrab.maxLiftHeight;
+        height *= Mathf.Max(0f, panelLiftHeightMultiplier);
         if (!ropeGrab.SetPanelHeight(height)) return false;
         triggerPending = false;
         if (networked) { RecoverySeconds = CooldownSeconds; IsArmed = true; TriggerTimer = TickTimer.CreateFromSeconds(Runner, seconds); }
