@@ -56,8 +56,14 @@ public static class TrapGrabSetup
         var previousSync = root.GetComponent<NetworkTransform>();
         if (previousSync != null) UnityEngine.Object.DestroyImmediate(previousSync);
         var body = Ensure<Rigidbody>(root);
-        body.isKinematic = true;
-        body.useGravity = false;
+        body.isKinematic = false;
+        body.useGravity = true;
+        body.collisionDetectionMode = CollisionDetectionMode.ContinuousDynamic;
+        // The decorative base/jaws and GrabArea are triggers; this thin solid base lands on floors.
+        var physical = Ensure<BoxCollider>(Child(root.transform, "PhysicsBody").gameObject);
+        physical.isTrigger = false;
+        physical.center = new Vector3(0, .023f, 0);
+        physical.size = new Vector3(.5f, .04f, .5f);
         var area = Ensure<BoxCollider>(Child(root.transform, "GrabArea").gameObject);
         area.isTrigger = true;
         area.center = new Vector3(0, .08f, 0);
@@ -65,11 +71,12 @@ public static class TrapGrabSetup
         var grabbable = Ensure<Grabbable>(root);
         grabbable.InjectOptionalRigidbody(body);
         grabbable.InjectOptionalTargetTransform(root.transform);
-        grabbable.InjectOptionalThrowWhenUnselected(false);
+        grabbable.InjectOptionalThrowWhenUnselected(true);
+        grabbable.ForceKinematicDisabled = false; // Remote proxies must remain kinematic.
         var free = Ensure<GrabFreeTransformer>(root);
         var sync = Ensure<GrabSync>(root);
         var mover = Ensure<NetworkBearTrapGrab>(root);
-        mover.grabbable = grabbable; mover.grabSync = sync; mover.freeTransformer = free;
+        mover.grabbable = grabbable; mover.grabSync = sync; mover.freeTransformer = free; mover.body = body;
         grabbable.InjectOptionalOneGrabTransformer(mover);
         grabbable.InjectOptionalTwoGrabTransformer(mover);
         SetInt(grabbable, "_maxGrabPoints", 1);
