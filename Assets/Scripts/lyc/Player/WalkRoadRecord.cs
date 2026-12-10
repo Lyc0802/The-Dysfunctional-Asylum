@@ -15,6 +15,9 @@ public class WalkRoadRecord : NetworkBehaviour
     [Networked, Capacity(WalkRoadCapacity)] public NetworkArray<WalkRoadResult> WalkRoadResults => default;
     [Networked] public int WalkRoadResultCount { get; set; }
     [Networked] public int WalkRoadRevision { get; set; }
+    [Networked] public WalkRoadResult LatestResult { get; set; }
+    [Networked] public NetworkBool HasLatestResult { get; set; }
+    [Networked] public int LatestResultRevision { get; set; }
 
     private readonly Dictionary<PlayerInfo, double> walkRoadStarts = new Dictionary<PlayerInfo, double>();
 
@@ -44,6 +47,14 @@ public class WalkRoadRecord : NetworkBehaviour
     {
         var results = new List<WalkRoadResult>(WalkRoadResultCount + 1);
         PlayerRef id = player.Object.InputAuthority;
+        string name = string.IsNullOrWhiteSpace(player.playerName) ? "Player " + id : player.playerName;
+        name = name.Replace('\n', ' ').Replace('\r', ' ');
+        if (name.Length > 32) name = name.Substring(0, 32);
+        var latest = new WalkRoadResult { Player = id, Name = name, Seconds = seconds };
+        // Every valid finish updates this slot, even when it is slower than the personal best.
+        LatestResult = latest;
+        HasLatestResult = true;
+        LatestResultRevision++;
         for (int i = 0; i < WalkRoadResultCount; i++)
         {
             var old = WalkRoadResults[i];
@@ -54,11 +65,7 @@ public class WalkRoadRecord : NetworkBehaviour
             }
             results.Add(old);
         }
-        string name = string.IsNullOrWhiteSpace(player.playerName) ? "Player " + id : player.playerName;
-        // Keep a single row per player and prevent rich-text/name line injection on the board.
-        name = name.Replace('\n', ' ').Replace('\r', ' ');
-        if (name.Length > 32) name = name.Substring(0, 32);
-        results.Add(new WalkRoadResult { Player = id, Name = name, Seconds = seconds });
+        results.Add(latest);
         results.Sort((a, b) =>
         {
             int order = a.Seconds.CompareTo(b.Seconds);
