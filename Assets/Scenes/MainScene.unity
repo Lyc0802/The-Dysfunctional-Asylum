@@ -29405,10 +29405,10 @@ MonoBehaviour:
     spawnPoint: {fileID: 1086196554}
     overrideSettings: 1
     settings:
-      walkSpeed: 3
-      ventSpeed: 3
+      walkSpeed: 6
+      ventSpeed: 6
       ventWeight: 1
-      aiLevel: 1
+      aiLevel: 5
       aggression: 0
       minimumWait: 0.25
       maximumSpeedMultiplier: 2
@@ -29430,14 +29430,14 @@ MonoBehaviour:
   - character: 2
     enabled: 1
     enemyPrefab: {fileID: 4311381458320951339, guid: d8e8d64316d9ab445a57a7ce4c9f298a, type: 3}
-    count: 0
+    count: 1
     spawnPoint: {fileID: 1086196554}
     overrideSettings: 1
     settings:
-      walkSpeed: 3
-      ventSpeed: 3
+      walkSpeed: 6
+      ventSpeed: 6
       ventWeight: 1
-      aiLevel: 1
+      aiLevel: 5
       aggression: 0
       minimumWait: 0.25
       maximumSpeedMultiplier: 2
@@ -29459,14 +29459,14 @@ MonoBehaviour:
   - character: 1
     enabled: 1
     enemyPrefab: {fileID: 7983777987570983303, guid: 28183f50bc3391c47b0309cfb3046280, type: 3}
-    count: 0
+    count: 1
     spawnPoint: {fileID: 1086196554}
     overrideSettings: 1
     settings:
-      walkSpeed: 2.5
-      ventSpeed: 3
-      ventWeight: 1
-      aiLevel: 1
+      walkSpeed: 5
+      ventSpeed: 6
+      ventWeight: 1.5
+      aiLevel: 5
       aggression: 0
       minimumWait: 0.25
       maximumSpeedMultiplier: 2
@@ -43682,7 +43682,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3758342816447323769, guid: ec9576029db01ed46b887af7065ab7b4, type: 3}
       propertyPath: EmissionModule.m_Bursts.Array.data[0].repeatInterval
-      value: 0.0001
+      value: 0.01
       objectReference: {fileID: 0}
     - target: {fileID: 3758342816447323769, guid: ec9576029db01ed46b887af7065ab7b4, type: 3}
       propertyPath: EmissionModule.m_Bursts.Array.data[0].countCurve.scalar
@@ -57683,7 +57683,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3758342816447323769, guid: ec9576029db01ed46b887af7065ab7b4, type: 3}
       propertyPath: EmissionModule.m_Bursts.Array.data[0].repeatInterval
-      value: 0.0001
+      value: 0.01
       objectReference: {fileID: 0}
     - target: {fileID: 3758342816447323769, guid: ec9576029db01ed46b887af7065ab7b4, type: 3}
       propertyPath: EmissionModule.m_Bursts.Array.data[0].countCurve.scalar
@@ -65756,7 +65756,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3758342816447323769, guid: ec9576029db01ed46b887af7065ab7b4, type: 3}
       propertyPath: EmissionModule.m_Bursts.Array.data[0].repeatInterval
-      value: 0.0001
+      value: 0.01
       objectReference: {fileID: 0}
     - target: {fileID: 3758342816447323769, guid: ec9576029db01ed46b887af7065ab7b4, type: 3}
       propertyPath: EmissionModule.m_Bursts.Array.data[0].countCurve.scalar
@@ -66871,7 +66871,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3758342816447323769, guid: ec9576029db01ed46b887af7065ab7b4, type: 3}
       propertyPath: EmissionModule.m_Bursts.Array.data[0].repeatInterval
-      value: 0.0001
+      value: 0.01
       objectReference: {fileID: 0}
     - target: {fileID: 3758342816447323769, guid: ec9576029db01ed46b887af7065ab7b4, type: 3}
       propertyPath: EmissionModule.m_Bursts.Array.data[0].countCurve.scalar
@@ -69658,7 +69658,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3758342816447323769, guid: ec9576029db01ed46b887af7065ab7b4, type: 3}
       propertyPath: EmissionModule.m_Bursts.Array.data[0].repeatInterval
-      value: 0.0001
+      value: 0.01
       objectReference: {fileID: 0}
     - target: {fileID: 3758342816447323769, guid: ec9576029db01ed46b887af7065ab7b4, type: 3}
       propertyPath: EmissionModule.m_Bursts.Array.data[0].countCurve.scalar
