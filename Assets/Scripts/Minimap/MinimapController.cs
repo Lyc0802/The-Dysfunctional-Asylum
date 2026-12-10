@@ -106,7 +106,6 @@ public class MinimapController : MonoBehaviour
     private Sprite _circleSprite;
 
     private readonly List<MonitorMarker> _markers = new List<MonitorMarker>();
-    private readonly List<Bounds> _ventBounds = new List<Bounds>();
     private bool _isBig;
     private bool _layoutBig;
     private float _layoutFrameSize;
@@ -168,7 +167,6 @@ public class MinimapController : MonoBehaviour
     {
         Scene scene = SceneManager.GetSceneByName(GameSceneName);
         BuildMapTexture(scene);
-        CacheVentBounds(scene);
 
         var canvasGo = new GameObject("MinimapCanvas");
         canvasGo.transform.SetParent(transform, false);
@@ -458,9 +456,7 @@ public class MinimapController : MonoBehaviour
         UpdateClock();
 
         Vector3 p = _player.position;
-        bool inVent = false;
-        foreach (var bounds in _ventBounds)
-            if (bounds.Contains(p)) { inVent = true; break; }
+        bool inVent = VentZones.IsInVent(p);
         _mapImage.texture = inVent ? null : _mapTexture;
         _mapImage.color = inVent ? voidColor : Color.white;
         _scaleLabel.enabled = !inVent;
@@ -515,28 +511,6 @@ public class MinimapController : MonoBehaviour
         int hour = Mathf.Clamp(Mathf.FloorToInt(gm.InGameTime / 60f), 0, 6);
         _clockLabel.text = $"{(hour == 0 ? 12 : hour)} AM";
         _clockLabel.color = hour >= 5 ? new Color(1f, 0.85f, 0.4f, 1f) : textColor;
-    }
-
-    private void CacheVentBounds(Scene scene)
-    {
-        _ventBounds.Clear();
-        foreach (var root in scene.GetRootGameObjects())
-        {
-            if (root.name != "Vent") continue;
-            foreach (Transform pipe in root.transform)
-            {
-                Bounds bounds = default;
-                bool found = false;
-                foreach (var box in pipe.GetComponentsInChildren<BoxCollider>())
-                {
-                    // Static pipe walls/floors include the lower shaft; omit portal and trap shapes.
-                    if (!box.enabled || box.isTrigger || box.GetComponentInParent<NetworkObject>() != null) continue;
-                    if (found) bounds.Encapsulate(box.bounds);
-                    else { bounds = box.bounds; found = true; }
-                }
-                if (found) _ventBounds.Add(bounds);
-            }
-        }
     }
 
     // ---------------------------------------------------------- Monitors
@@ -739,7 +713,6 @@ public class MinimapController : MonoBehaviour
         _markers.Clear();
         _ventMarkers.Clear();
         _vents.Clear();
-        _ventBounds.Clear();
         _player = null;
         _isBig = false;
     }
@@ -767,6 +740,7 @@ public class MinimapController : MonoBehaviour
             foreach (MeshRenderer mr in root.GetComponentsInChildren<MeshRenderer>(false))
             {
                 if (!mr.enabled) continue;
+                if (VentZones.IsPipeGeometry(mr.transform)) continue;
                 // 略過玩家 / 網路生成的動態物件
                 if (mr.GetComponentInParent<NetworkObject>() != null) continue;
 
