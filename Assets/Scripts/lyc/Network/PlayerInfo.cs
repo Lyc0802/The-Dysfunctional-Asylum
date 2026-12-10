@@ -142,6 +142,8 @@ public class PlayerInfo : NetworkBehaviour
         }
         if (HasInputAuthority)
         {
+            if (GetComponent<Asylum.Audio.PlayerBackgroundMusic>() == null)
+                gameObject.AddComponent<Asylum.Audio.PlayerBackgroundMusic>();
             rps = Runner.GetComponent<RunnerPeerSettings>();
             RPC_SetInitial(rps.Device, rps.PlayerName);
 

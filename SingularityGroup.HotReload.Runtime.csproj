@@ -43,7 +43,7 @@
     <UnityVersion>6000.3.24f1</UnityVersion>
   </PropertyGroup>
   <ItemGroup>
-    <Analyzer Include="C:\Program Files\Microsoft Visual Studio\18\Community\Common7\IDE\Extensions\Microsoft\Visual Studio Tools for Unity\Analyzers\Microsoft.Unity.Analyzers.dll" />
+    <Analyzer Include="C:\Users\user\.vscode\extensions\visualstudiotoolsforunity.vstuc-1.3.2\Analyzers\Microsoft.Unity.Analyzers.dll" />
     <Analyzer Include="C:\Program Files\Unity\Hub\Editor\6000.3.24f1\Editor\Data\Tools\BuildPipeline\Unity.SourceGenerators\Unity.SourceGenerators.dll" />
     <Analyzer Include="C:\Program Files\Unity\Hub\Editor\6000.3.24f1\Editor\Data\Tools\BuildPipeline\Unity.SourceGenerators\Unity.Properties.SourceGenerator.dll" />
     <Analyzer Include="C:\Program Files\Unity\Hub\Editor\6000.3.24f1\Editor\Data\Tools\BuildPipeline\Unity.SourceGenerators\Unity.UIToolkit.SourceGenerator.dll" />
@@ -51,47 +51,47 @@
   <ItemGroup>
     <Compile Include="Packages\com.singularitygroup.hotreload\Runtime\Localization\LoggingTranslations.cs" />
     <Compile Include="Packages\com.singularitygroup.hotreload\Runtime\Localization\SettingTranslations.cs" />
+    <Compile Include="Packages\com.singularitygroup.hotreload\Runtime\Localization\MenuItemTranslations.cs" />
+    <Compile Include="Packages\com.singularitygroup.hotreload\Runtime\IServerHealthCheck.cs" />
     <Compile Include="Packages\com.singularitygroup.hotreload\Runtime\MethodUtils.cs" />
     <Compile Include="Packages\com.singularitygroup.hotreload\Runtime\ServerHealthCheck.cs" />
+    <Compile Include="Packages\com.singularitygroup.hotreload\Runtime\Demo\Scripts\IDemo.cs" />
     <Compile Include="Packages\com.singularitygroup.hotreload\Runtime\MonoBehaviours\Prompts.cs" />
+    <Compile Include="Packages\com.singularitygroup.hotreload\Runtime\Localization\Translations.cs" />
     <Compile Include="Packages\com.singularitygroup.hotreload\Runtime\MethodPatchResponsesConverter.cs" />
     <Compile Include="Packages\com.singularitygroup.hotreload\Runtime\Burst\JobHotReloadUtility.cs" />
     <Compile Include="Packages\com.singularitygroup.hotreload\Runtime\MethodCompatiblity.cs" />
+    <Compile Include="Packages\com.singularitygroup.hotreload\Runtime\RequestHelper.cs" />
+    <Compile Include="Packages\com.singularitygroup.hotreload\Runtime\MonoBehaviours\ConnectionDialog.cs" />
+    <Compile Include="Packages\com.singularitygroup.hotreload\Runtime\Localization\DialogTranslations.cs" />
+    <Compile Include="Packages\com.singularitygroup.hotreload\Runtime\Localization\UtilityTranslations.cs" />
     <Compile Include="Packages\com.singularitygroup.hotreload\Runtime\PlayerEntrypoint.cs" />
     <Compile Include="Packages\com.singularitygroup.hotreload\Runtime\PackageConst.cs" />
     <Compile Include="Packages\com.singularitygroup.hotreload\Runtime\HotReloadSettingsObject.cs" />
+    <Compile Include="Packages\com.singularitygroup.hotreload\Runtime\PatchServerInfo.cs" />
     <Compile Include="Packages\com.singularitygroup.hotreload\Runtime\UnityHelper.cs" />
+    <Compile Include="Packages\com.singularitygroup.hotreload\Runtime\HotReloadSettingsHelper.cs" />
+    <Compile Include="Packages\com.singularitygroup.hotreload\Runtime\InstallQRDialog.cs" />
     <Compile Include="Packages\com.singularitygroup.hotreload\Runtime\HttpClientUtils.cs" />
+    <Compile Include="Packages\com.singularitygroup.hotreload\Runtime\PersistencePaths.cs" />
     <Compile Include="Packages\com.singularitygroup.hotreload\Runtime\MonoBehaviours\RetryDialog.cs" />
     <Compile Include="Packages\com.singularitygroup.hotreload\Runtime\PlayerCodePatcher.cs" />
     <Compile Include="Packages\com.singularitygroup.hotreload\Runtime\TaskExtensions.cs" />
+    <Compile Include="Packages\com.singularitygroup.hotreload\Runtime\SymbolResolver.cs" />
+    <Compile Include="Packages\com.singularitygroup.hotreload\Runtime\Localization\ErrorTranslations.cs" />
     <Compile Include="Packages\com.singularitygroup.hotreload\Runtime\CodePatcher.cs" />
     <Compile Include="Packages\com.singularitygroup.hotreload\Runtime\Demo\Scripts\HotReloadBurstJobsDemo.cs" />
     <Compile Include="Packages\com.singularitygroup.hotreload\Runtime\ThreadUtility.cs" />
     <Compile Include="Packages\com.singularitygroup.hotreload\Runtime\IpHelper.cs" />
     <Compile Include="Packages\com.singularitygroup.hotreload\Runtime\MultiplayerPlaymodeHelper.cs" />
+    <Compile Include="Packages\com.singularitygroup.hotreload\Runtime\MonoBehaviours\QuestionDialog.cs" />
+    <Compile Include="Packages\com.singularitygroup.hotreload\Runtime\OnHotReloadDispatch.cs" />
     <Compile Include="Packages\com.singularitygroup.hotreload\Runtime\MonoMethod.cs" />
     <Compile Include="Packages\com.singularitygroup.hotreload\Runtime\ServerHandshake.cs" />
     <Compile Include="Packages\com.singularitygroup.hotreload\Runtime\BuildInfo.cs" />
+    <Compile Include="Packages\com.singularitygroup.hotreload\Runtime\Localization\CommonTranslations.cs" />
     <Compile Include="Packages\com.singularitygroup.hotreload\Runtime\BurstChecker.cs" />
     <Compile Include="Packages\com.singularitygroup.hotreload\Runtime\Demo\Scripts\HotReloadBasicDemo.cs" />
-    <Compile Include="Packages\com.singularitygroup.hotreload\Runtime\Localization\MenuItemTranslations.cs" />
-    <Compile Include="Packages\com.singularitygroup.hotreload\Runtime\IServerHealthCheck.cs" />
-    <Compile Include="Packages\com.singularitygroup.hotreload\Runtime\Demo\Scripts\IDemo.cs" />
-    <Compile Include="Packages\com.singularitygroup.hotreload\Runtime\Localization\Translations.cs" />
-    <Compile Include="Packages\com.singularitygroup.hotreload\Runtime\RequestHelper.cs" />
-    <Compile Include="Packages\com.singularitygroup.hotreload\Runtime\MonoBehaviours\ConnectionDialog.cs" />
-    <Compile Include="Packages\com.singularitygroup.hotreload\Runtime\Localization\DialogTranslations.cs" />
-    <Compile Include="Packages\com.singularitygroup.hotreload\Runtime\Localization\UtilityTranslations.cs" />
-    <Compile Include="Packages\com.singularitygroup.hotreload\Runtime\PatchServerInfo.cs" />
-    <Compile Include="Packages\com.singularitygroup.hotreload\Runtime\HotReloadSettingsHelper.cs" />
-    <Compile Include="Packages\com.singularitygroup.hotreload\Runtime\InstallQRDialog.cs" />
-    <Compile Include="Packages\com.singularitygroup.hotreload\Runtime\PersistencePaths.cs" />
-    <Compile Include="Packages\com.singularitygroup.hotreload\Runtime\SymbolResolver.cs" />
-    <Compile Include="Packages\com.singularitygroup.hotreload\Runtime\Localization\ErrorTranslations.cs" />
-    <Compile Include="Packages\com.singularitygroup.hotreload\Runtime\MonoBehaviours\QuestionDialog.cs" />
-    <Compile Include="Packages\com.singularitygroup.hotreload\Runtime\OnHotReloadDispatch.cs" />
-    <Compile Include="Packages\com.singularitygroup.hotreload\Runtime\Localization\CommonTranslations.cs" />
     <Compile Include="Packages\com.singularitygroup.hotreload\Runtime\SymbolResolvingFailedException.cs" />
   </ItemGroup>
   <ItemGroup>

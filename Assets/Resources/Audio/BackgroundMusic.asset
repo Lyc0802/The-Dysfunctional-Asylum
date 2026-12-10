@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2f4abe3001408a4f9361033fc868caa, type: 3}
+  m_Name: BackgroundMusic
+  m_EditorClassIdentifier: Assembly-CSharp::Asylum.Audio.BackgroundMusicSettings
+  sceneName: MainScene
+  lobby: {fileID: 8300000, guid: 909546bc00e548a4b8109ba5542e508a, type: 3}
+  lobbyWaiting: {fileID: 8300000, guid: 7f331182edaa8d242bc5d9477b7f219f, type: 3}
+  mainGame: {fileID: 8300000, guid: 12caf492949313344a20fd78f1317a3e, type: 3}
+  lobbyVolume: 0.5
+  lobbyWaitingVolume: 0.5
+  mainGameVolume: 0.5
+  lobbyBounds:
+    m_Center: {x: 0, y: 4, z: -25}
+    m_Extent: {x: 13, y: 9, z: 38}
