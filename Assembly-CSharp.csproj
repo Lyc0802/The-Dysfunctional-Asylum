@@ -43,36 +43,26 @@
     <UnityVersion>6000.3.24f1</UnityVersion>
   </PropertyGroup>
   <ItemGroup>
-    <Analyzer Include="C:\Users\user\.vscode\extensions\visualstudiotoolsforunity.vstuc-1.3.2\Analyzers\Microsoft.Unity.Analyzers.dll" />
+    <Analyzer Include="C:\Program Files\Microsoft Visual Studio\18\Community\Common7\IDE\Extensions\Microsoft\Visual Studio Tools for Unity\Analyzers\Microsoft.Unity.Analyzers.dll" />
     <Analyzer Include="C:\Program Files\Unity\Hub\Editor\6000.3.24f1\Editor\Data\Tools\BuildPipeline\Unity.SourceGenerators\Unity.SourceGenerators.dll" />
     <Analyzer Include="C:\Program Files\Unity\Hub\Editor\6000.3.24f1\Editor\Data\Tools\BuildPipeline\Unity.SourceGenerators\Unity.Properties.SourceGenerator.dll" />
     <Analyzer Include="C:\Program Files\Unity\Hub\Editor\6000.3.24f1\Editor\Data\Tools\BuildPipeline\Unity.SourceGenerators\Unity.UIToolkit.SourceGenerator.dll" />
+    <Analyzer Include="C:\Users\user\Documents\GitHub\The-Dysfunctional-Asylum\Library\PackageCache\com.unity.pipeline@c0af79690db1\Runtime\Analyzers\IlInterpreterAnalyzer.dll" />
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Assets\Scripts\lyc\Enemy\VentTransitionAudioSettings.cs" />
     <Compile Include="Assets\Scripts\lyc\Network\Traps\NetworkRockFall.cs" />
     <Compile Include="Assets\Scripts\lyc\ghostmove\model\CharacterModelSet.cs" />
-    <Compile Include="Assets\Scripts\lyc\Network\Traps\NetworkRockGrab.cs" />
     <Compile Include="Assets\Scripts\lyc\Player\MonitorEffectController.cs" />
-    <Compile Include="Assets\Scripts\lyc\Player\VRCameraSeatFollower.cs" />
-    <Compile Include="Assets\Scripts\lyc\Enemy\GlitchBackstabAction.cs" />
     <Compile Include="Assets\Scripts\lyc\Enemy\VentTransitionAudio.cs" />
-    <Compile Include="Assets\Scripts\lyc\Player\WalkRoadRanking.cs" />
-    <Compile Include="Assets\Scripts\lyc\Player\WalkRoadTrigger.cs" />
-    <Compile Include="Assets\Scripts\lyc\ghostmove\VentZones.cs" />
-    <Compile Include="Assets\Scripts\lyc\Traps\bear_trap_trigger.cs" />
-    <Compile Include="Assets\Scripts\lyc\ghostmove\skill\CommanderPuppetLaunchSkill.cs" />
     <Compile Include="Assets\Scripts\lyc\ghostmove\Freddy.cs" />
     <Compile Include="Assets\Scripts\lyc\Enemy\GameEventAudio.cs" />
     <Compile Include="Assets\Scripts\lyc\Enemy\EnemyTimedAction.cs" />
     <Compile Include="Assets\Scripts\lyc\Network\GrabSync.cs" />
     <Compile Include="Assets\Scripts\lyc\Vehicle\WheelchairWheel.cs" />
     <Compile Include="Assets\Scripts\lyc\Network\NetworkManager.cs" />
-    <Compile Include="Assets\Scripts\lyc\Player\WinningTextEffect.cs" />
     <Compile Include="Assets\Scripts\UI\PCCharacterUI.cs" />
-    <Compile Include="Assets\Scripts\lyc\Player\GetIntoMonitorButton.cs" />
     <Compile Include="Assets\Scripts\lyc\Network\Traps\NetworkVentSnare.cs" />
-    <Compile Include="Assets\Scripts\lyc\Enemy\EnemyAILevelBoost.cs" />
     <Compile Include="Assets\Scripts\lyc\Player\MonitorManager.cs" />
     <Compile Include="Assets\Scripts\lyc\Traps\TrapPanelLever.cs" />
     <Compile Include="Assets\MRTK-Keyboard-main\MRTK\SDK\Experimental\NonNativeKeyboard\Scripts\SymbolDisableHighlight.cs" />
@@ -83,109 +73,120 @@
     <Compile Include="Assets\Scripts\lyc\Enemy\EnemyMovementAudioSettings.cs" />
     <Compile Include="Assets\Scripts\HideRender.cs" />
     <Compile Include="Assets\Scripts\lyc\Network\PlayerSpawner.cs" />
+    <Compile Include="Assets\Scripts\lyc\Player\VRPlayerColliderHeight.cs" />
+    <Compile Include="Assets\Scripts\lyc\ghostmove\model\CommanderBookAnimator.cs" />
+    <Compile Include="Assets\Scripts\lyc\Network\GameManager.cs" />
+    <Compile Include="Assets\Scripts\lyc\Enemy\EnemyRoomVolume.cs" />
+    <Compile Include="Assets\Scripts\lyc\Vehicle\Wheelchair.cs" />
+    <Compile Include="Assets\Scripts\lyc\ghostmove\model\MotionSampler.cs" />
+    <Compile Include="Assets\Scripts\lyc\Network\HandTrackingSync.cs" />
+    <Compile Include="Assets\Scripts\lyc\Vehicle\MotorcycleController.cs" />
+    <Compile Include="Assets\Scripts\lyc\Enemy\VentTeleportPoint.cs" />
+    <Compile Include="Assets\Scripts\lyc\Enemy\EnemyPatrolDefaults.cs" />
+    <Compile Include="Assets\Scripts\Map\WallGenerator.cs" />
+    <Compile Include="Assets\Scripts\lyc\Traps\TrapControlPanel.cs" />
+    <Compile Include="Assets\Scripts\lyc\Enemy\CommanderRallyAction.cs" />
+    <Compile Include="Assets\Scripts\lyc\ghostmove\model\FreddyModelAnimator.cs" />
+    <Compile Include="Assets\Scripts\lyc\Player\MultiAxisRotateTransformer.cs" />
+    <Compile Include="Assets\Scripts\lyc\Player\TransformTunneling.cs" />
+    <Compile Include="Assets\Scripts\lyc\ghostmove\skill\GlitchMonitorVisibility.cs" />
+    <Compile Include="Assets\Scripts\Map\DoorCutter.cs" />
+    <Compile Include="Assets\Scripts\lyc\Player\BatteryDiplayer.cs" />
+    <Compile Include="Assets\Scripts\Map\WallFloorFitTool.cs" />
+    <Compile Include="Assets\Scripts\lyc\Vehicle\VehicleCharacterMotor.cs" />
+    <Compile Include="Assets\Scripts\lyc\Player\OfficeTrigger.cs" />
+    <Compile Include="Assets\Scripts\lyc\Enemy\FreddyCaptureAction.cs" />
+    <Compile Include="Assets\Scripts\lyc\Enemy\PatrolWeights.cs" />
+    <Compile Include="Assets\Scripts\lyc\Traps\FlashlightGrabAlignment.cs" />
+    <Compile Include="Assets\Scripts\lyc\Player\WalkRoadRecord.cs" />
+    <Compile Include="Assets\Scripts\Map\WallThicknessTool.cs" />
+    <Compile Include="Assets\Scripts\lyc\Enemy\VentFootstepLoop.cs" />
+    <Compile Include="Assets\Scripts\lyc\Enemy\EnemyDemoPlayer.cs" />
+    <Compile Include="Assets\Scripts\lyc\Menu\EnemySetupMenu.cs" />
+    <Compile Include="Assets\Scripts\lyc\ghostmove\skill\GlitchDeathEyeHUD.cs" />
+    <Compile Include="Assets\Scripts\lyc\ghostmove\skill\GlitchBackstabSkill.cs" />
+    <Compile Include="Assets\Scripts\lyc\Network\Traps\NetworkBearTrapTrigger.cs" />
+    <Compile Include="Assets\Scripts\lyc\Traps\generator.cs" />
+    <Compile Include="Assets\Scripts\lyc\Player\InputModuleDeviceChecker.cs" />
+    <Compile Include="Assets\Scripts\lyc\ghostmove\glitch.cs" />
+    <Compile Include="Assets\Scripts\lyc\ghostmove\GhostVisibility.cs" />
+    <Compile Include="Assets\MRTK-Keyboard-main\MRTK\SDK\Experimental\NonNativeKeyboard\Scripts\KeyboardValueKey.cs" />
+    <Compile Include="Assets\Scripts\lyc\ghostmove\Commander.cs" />
+    <Compile Include="Assets\MRTK-Keyboard-main\MRTK\SDK\Experimental\NonNativeKeyboard\Scripts\NonNativeKeyboard.cs" />
+    <Compile Include="Assets\Scripts\lyc\Enemy\EnemyMovementAudioGain.cs" />
+    <Compile Include="Assets\Scripts\lyc\ghostmove\model\GlitchAnimator.cs" />
+    <Compile Include="Assets\Scripts\lyc\ghostmove\model\CommanderPuppetAnimator.cs" />
+    <Compile Include="Assets\Scripts\lyc\Network\PlayerInputData.cs" />
+    <Compile Include="Assets\Scripts\lyc\Network\Traps\NetworkRockGrab.cs" />
+    <Compile Include="Assets\Scripts\lyc\Player\VRCameraSeatFollower.cs" />
+    <Compile Include="Assets\Scripts\lyc\Enemy\GlitchBackstabAction.cs" />
+    <Compile Include="Assets\Scripts\lyc\Player\WalkRoadRanking.cs" />
+    <Compile Include="Assets\Scripts\lyc\Player\WalkRoadTrigger.cs" />
+    <Compile Include="Assets\Scripts\lyc\ghostmove\VentZones.cs" />
+    <Compile Include="Assets\Scripts\lyc\Traps\bear_trap_trigger.cs" />
+    <Compile Include="Assets\Scripts\lyc\ghostmove\skill\CommanderPuppetLaunchSkill.cs" />
+    <Compile Include="Assets\Scripts\lyc\Player\WinningTextEffect.cs" />
+    <Compile Include="Assets\Scripts\lyc\Player\GetIntoMonitorButton.cs" />
+    <Compile Include="Assets\Scripts\lyc\Enemy\EnemyAILevelBoost.cs" />
     <Compile Include="Assets\Scripts\lyc\Player\Monitor.cs" />
     <Compile Include="Assets\Scripts\lyc\Traps\TrapPanelControl.cs" />
     <Compile Include="Assets\Scripts\lyc\Enemy\PlayerMovementNoise.cs" />
-    <Compile Include="Assets\Scripts\lyc\Player\VRPlayerColliderHeight.cs" />
     <Compile Include="Assets\Scripts\lyc\Enemy\EnemyPatrolNetwork.cs" />
-    <Compile Include="Assets\Scripts\lyc\ghostmove\model\CommanderBookAnimator.cs" />
     <Compile Include="Assets\Scripts\lyc\ghostmove\skill\FreddyAttackSkill.cs" />
     <Compile Include="Assets\Scripts\lyc\Enemy\FreddyEnemy.cs" />
     <Compile Include="Assets\Scripts\lyc\Traps\GeneratorLocalSlide.cs" />
     <Compile Include="Assets\Scripts\lyc\Network\RigAnchor.cs" />
-    <Compile Include="Assets\Scripts\lyc\Network\GameManager.cs" />
     <Compile Include="Assets\Scripts\lyc\Enemy\EnemyTarget.cs" />
     <Compile Include="Assets\Scripts\lyc\ghostmove\model\CharacterModelSwitcher.cs" />
-    <Compile Include="Assets\Scripts\lyc\Enemy\EnemyRoomVolume.cs" />
     <Compile Include="Assets\Scripts\lyc\Enemy\NetworkEnemy.cs" />
     <Compile Include="Assets\Scripts\lyc\ghostmove\model\CommanderWheelAnimator.cs" />
-    <Compile Include="Assets\Scripts\lyc\Vehicle\Wheelchair.cs" />
-    <Compile Include="Assets\Scripts\lyc\ghostmove\model\MotionSampler.cs" />
-    <Compile Include="Assets\Scripts\lyc\Network\HandTrackingSync.cs" />
     <Compile Include="Assets\Scripts\lyc\ghostmove\skill\CommanderMapSkill.cs" />
     <Compile Include="Assets\Scripts\Minimap\MinimapController.cs" />
     <Compile Include="Assets\Scripts\lyc\ghostmove\DeathEye.cs" />
     <Compile Include="Assets\Scripts\lyc\Vehicle\Vehicle.cs" />
     <Compile Include="Assets\Scripts\lyc\Player\VRButtonController.cs" />
     <Compile Include="Assets\Scripts\lyc\Network\Traps\NetworkVentFire.cs" />
-    <Compile Include="Assets\Scripts\lyc\Vehicle\MotorcycleController.cs" />
-    <Compile Include="Assets\Scripts\lyc\Enemy\VentTeleportPoint.cs" />
-    <Compile Include="Assets\Scripts\lyc\Enemy\EnemyPatrolDefaults.cs" />
-    <Compile Include="Assets\Scripts\Map\WallGenerator.cs" />
     <Compile Include="Assets\Scripts\lyc\Player\VRModel.cs" />
     <Compile Include="Assets\Scripts\lyc\Network\PlayerVoiceAudio.cs" />
     <Compile Include="Assets\Scripts\lyc\Enemy\GlitchEnemyVisibility.cs" />
-    <Compile Include="Assets\Scripts\lyc\Traps\TrapControlPanel.cs" />
-    <Compile Include="Assets\Scripts\lyc\Enemy\CommanderRallyAction.cs" />
-    <Compile Include="Assets\Scripts\lyc\ghostmove\model\FreddyModelAnimator.cs" />
     <Compile Include="Assets\Scripts\lyc\Enemy\EnemyPatrolDemo.cs" />
     <Compile Include="Assets\Scripts\lyc\Traps\VentSnare.cs" />
     <Compile Include="Assets\Scripts\lyc\Network\Traps\NetworkGenerator.cs" />
-    <Compile Include="Assets\Scripts\lyc\Player\MultiAxisRotateTransformer.cs" />
     <Compile Include="Assets\Scripts\lyc\Enemy\GameEventAudioSettings.cs" />
-    <Compile Include="Assets\Scripts\lyc\Player\TransformTunneling.cs" />
-    <Compile Include="Assets\Scripts\lyc\ghostmove\skill\GlitchMonitorVisibility.cs" />
     <Compile Include="Assets\Scripts\lyc\ghostmove\skill\GlitchSightDeath.cs" />
-    <Compile Include="Assets\Scripts\Map\DoorCutter.cs" />
-    <Compile Include="Assets\Scripts\lyc\Player\BatteryDiplayer.cs" />
     <Compile Include="Assets\Scripts\lyc\Traps\RockTrapRoom.cs" />
-    <Compile Include="Assets\Scripts\Map\WallFloorFitTool.cs" />
     <Compile Include="Assets\Scripts\lyc\Traps\VentFire.cs" />
-    <Compile Include="Assets\Scripts\lyc\Vehicle\VehicleCharacterMotor.cs" />
     <Compile Include="Assets\Scripts\lyc\Traps\rock_fall.cs" />
     <Compile Include="Assets\Scripts\lyc\Network\PlayerInfo.cs" />
     <Compile Include="Assets\MRTK-Keyboard-main\MRTK\SDK\Experimental\NonNativeKeyboard\Scripts\SymbolKeyboard.cs" />
-    <Compile Include="Assets\Scripts\lyc\Player\OfficeTrigger.cs" />
-    <Compile Include="Assets\Scripts\lyc\Enemy\FreddyCaptureAction.cs" />
-    <Compile Include="Assets\Scripts\lyc\Enemy\PatrolWeights.cs" />
     <Compile Include="Assets\Scripts\lyc\ghostmove\DeathMeter.cs" />
-    <Compile Include="Assets\Scripts\lyc\Traps\FlashlightGrabAlignment.cs" />
     <Compile Include="Assets\TutorialInfo\Scripts\Readme.cs" />
-    <Compile Include="Assets\Scripts\lyc\Player\WalkRoadRecord.cs" />
     <Compile Include="Assets\Scripts\lyc\ghostmove\Runner.cs" />
     <Compile Include="Assets\Scripts\lyc\Enemy\EnemyPatrolPoint.cs" />
-    <Compile Include="Assets\Scripts\Map\WallThicknessTool.cs" />
-    <Compile Include="Assets\Scripts\lyc\Enemy\VentFootstepLoop.cs" />
     <Compile Include="Assets\MRTK-Keyboard-main\MRTK\SDK\Experimental\NonNativeKeyboard\Scripts\AxisSlider.cs" />
     <Compile Include="Assets\MRTK-Keyboard-main\MRTK\SDK\Experimental\NonNativeKeyboard\Scripts\CapsLockHighlight.cs" />
-    <Compile Include="Assets\Scripts\lyc\Enemy\EnemyDemoPlayer.cs" />
     <Compile Include="Assets\Scripts\lyc\Traps\DoorFloorImpact.cs" />
     <Compile Include="Assets\Scripts\lyc\Menu\MainMenuPC.cs" />
-    <Compile Include="Assets\Scripts\lyc\Menu\EnemySetupMenu.cs" />
-    <Compile Include="Assets\Scripts\lyc\ghostmove\skill\GlitchDeathEyeHUD.cs" />
     <Compile Include="Assets\Scripts\lyc\Menu\PreparationUI.cs" />
-    <Compile Include="Assets\Scripts\lyc\ghostmove\skill\GlitchBackstabSkill.cs" />
-    <Compile Include="Assets\Scripts\lyc\Network\Traps\NetworkBearTrapTrigger.cs" />
     <Compile Include="Assets\Scripts\lyc\Enemy\GlitchModelUtility.cs" />
     <Compile Include="Assets\Scripts\lyc\Network\VoiceChatManager.cs" />
     <Compile Include="Assets\Scripts\lyc\Enemy\EnemyDeathRespawn.cs" />
     <Compile Include="Assets\MRTK-Keyboard-main\MRTK\SDK\Experimental\NonNativeKeyboard\Scripts\KeyboardKeyFunc.cs" />
-    <Compile Include="Assets\Scripts\lyc\Traps\generator.cs" />
     <Compile Include="Assets\MRTK-Keyboard-main\MRTK\SDK\Experimental\NonNativeKeyboard\Scripts\UICollection.cs" />
     <Compile Include="Assets\Scripts\lyc\Enemy\EnemyTestSpawner.cs" />
-    <Compile Include="Assets\Scripts\lyc\Player\InputModuleDeviceChecker.cs" />
     <Compile Include="Assets\Scripts\lyc\ghostmove\model\FirstPersonBody.cs" />
-    <Compile Include="Assets\Scripts\lyc\ghostmove\glitch.cs" />
     <Compile Include="Assets\Scripts\lyc\Network\RunnerPeerSettings.cs" />
     <Compile Include="Assets\Scripts\lyc\Traps\Door_slide.cs" />
-    <Compile Include="Assets\Scripts\lyc\ghostmove\GhostVisibility.cs" />
     <Compile Include="Assets\Scripts\lyc\Traps\Rope_Grab.cs" />
     <Compile Include="Assets\Scripts\lyc\Network\Traps\NetworkDoorSlide.cs" />
     <Compile Include="Assets\Scripts\lyc\ghostmove\skill\MonsterCursorLock.cs" />
     <Compile Include="Assets\Scripts\lyc\Enemy\VentFootstepAudioSettings.cs" />
-    <Compile Include="Assets\MRTK-Keyboard-main\MRTK\SDK\Experimental\NonNativeKeyboard\Scripts\KeyboardValueKey.cs" />
     <Compile Include="Assets\Scripts\lyc\Enemy\EnemySpawnSession.cs" />
     <Compile Include="Assets\Scripts\lyc\Network\FirstPersonLocomotorNetwork.cs" />
-    <Compile Include="Assets\Scripts\lyc\ghostmove\Commander.cs" />
-    <Compile Include="Assets\MRTK-Keyboard-main\MRTK\SDK\Experimental\NonNativeKeyboard\Scripts\NonNativeKeyboard.cs" />
     <Compile Include="Assets\Scripts\lyc\Enemy\EnemyPatrolBrain.cs" />
     <Compile Include="Assets\Scripts\lyc\Traps\Rope_pulling.cs" />
-    <Compile Include="Assets\Scripts\lyc\Enemy\EnemyMovementAudioGain.cs" />
-    <Compile Include="Assets\Scripts\lyc\ghostmove\model\GlitchAnimator.cs" />
-    <Compile Include="Assets\Scripts\lyc\ghostmove\model\CommanderPuppetAnimator.cs" />
     <Compile Include="Assets\Scripts\lyc\Player\PokeButton.cs" />
     <Compile Include="Assets\Scripts\lyc\Enemy\GlitchCaptureAction.cs" />
-    <Compile Include="Assets\Scripts\lyc\Network\PlayerInputData.cs" />
     <Compile Include="Assets\Scripts\lyc\Enemy\EnemyActionState.cs" />
     <Compile Include="Assets\Scripts\lyc\Traps\Flash_light_recharge.cs" />
     <Compile Include="Assets\Scripts\lyc\Enemy\NewMonoBehaviourScript.cs" />
@@ -825,12 +826,24 @@
       <HintPath>Assets\Photon\Fusion\Assemblies\Fusion.Sockets.dll</HintPath>
       <Private>False</Private>
     </Reference>
+    <Reference Include="UnityPipeline.Microsoft.CodeAnalysis.CSharp">
+      <HintPath>Library\PackageCache\com.unity.pipeline@c0af79690db1\Runtime\Plugins\CodeAnalysis\UnityPipeline.Microsoft.CodeAnalysis.CSharp.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
     <Reference Include="Fusion.Runtime">
       <HintPath>Assets\Photon\Fusion\Assemblies\Fusion.Runtime.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="Unity.VisualScripting.Antlr3.Runtime">
       <HintPath>Library\PackageCache\com.unity.visualscripting@4edfcc09512f\Runtime\VisualScripting.Flow\Dependencies\NCalc\Unity.VisualScripting.Antlr3.Runtime.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityPipeline.System.Runtime.CompilerServices.Unsafe">
+      <HintPath>Library\PackageCache\com.unity.pipeline@c0af79690db1\Runtime\Plugins\CodeAnalysis\UnityPipeline.System.Runtime.CompilerServices.Unsafe.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityPipeline.System.Collections.Immutable">
+      <HintPath>Library\PackageCache\com.unity.pipeline@c0af79690db1\Runtime\Plugins\CodeAnalysis\UnityPipeline.System.Collections.Immutable.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="Newtonsoft.Json">
@@ -843,6 +856,14 @@
     </Reference>
     <Reference Include="Fusion.Realtime">
       <HintPath>Assets\Photon\Fusion\Assemblies\Fusion.Realtime.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityPipeline.System.Reflection.Metadata">
+      <HintPath>Library\PackageCache\com.unity.pipeline@c0af79690db1\Runtime\Plugins\CodeAnalysis\UnityPipeline.System.Reflection.Metadata.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityPipeline.Microsoft.CodeAnalysis">
+      <HintPath>Library\PackageCache\com.unity.pipeline@c0af79690db1\Runtime\Plugins\CodeAnalysis\UnityPipeline.Microsoft.CodeAnalysis.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="Unity.Android.Types">
@@ -1425,12 +1446,16 @@
       <HintPath>Library\ScriptAssemblies\Oculus.Interaction.OVR.Editor.dll</HintPath>
       <Private>False</Private>
     </Reference>
-    <Reference Include="Unity.AI.Navigation.Editor">
-      <HintPath>Library\ScriptAssemblies\Unity.AI.Navigation.Editor.dll</HintPath>
+    <Reference Include="Unity.Pipeline.IlInterpreter">
+      <HintPath>Library\ScriptAssemblies\Unity.Pipeline.IlInterpreter.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="Meta.XR.MultiplayerBlocks.Shared">
       <HintPath>Library\ScriptAssemblies\Meta.XR.MultiplayerBlocks.Shared.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Unity.AI.Navigation.Editor">
+      <HintPath>Library\ScriptAssemblies\Unity.AI.Navigation.Editor.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="VoiceSDK.Editor">
@@ -1505,8 +1530,8 @@
       <HintPath>Library\ScriptAssemblies\Unity.XR.OpenXR.dll</HintPath>
       <Private>False</Private>
     </Reference>
-    <Reference Include="PhotonVoice.Editor">
-      <HintPath>Library\ScriptAssemblies\PhotonVoice.Editor.dll</HintPath>
+    <Reference Include="Unity.Pipeline.Editor">
+      <HintPath>Library\ScriptAssemblies\Unity.Pipeline.Editor.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="Unity.Rider.Editor">
@@ -1525,6 +1550,10 @@
       <HintPath>Library\ScriptAssemblies\Unity.AI.Navigation.Editor.ConversionSystem.dll</HintPath>
       <Private>False</Private>
     </Reference>
+    <Reference Include="PhotonVoice.Editor">
+      <HintPath>Library\ScriptAssemblies\PhotonVoice.Editor.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
     <Reference Include="Meta.XR.ImmersiveDebugger">
       <HintPath>Library\ScriptAssemblies\Meta.XR.ImmersiveDebugger.dll</HintPath>
       <Private>False</Private>
@@ -1539,6 +1568,10 @@
     </Reference>
     <Reference Include="Meta.XR.Editor.Notifications">
       <HintPath>Library\ScriptAssemblies\Meta.XR.Editor.Notifications.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Unity.Pipeline">
+      <HintPath>Library\ScriptAssemblies\Unity.Pipeline.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="Unity.VisualScripting.Flow">
@@ -1583,6 +1616,10 @@
     </Reference>
     <Reference Include="Unity.RenderPipelines.GPUDriven.Runtime">
       <HintPath>Library\ScriptAssemblies\Unity.RenderPipelines.GPUDriven.Runtime.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Unity.Pipeline.ScenePreview">
+      <HintPath>Library\ScriptAssemblies\Unity.Pipeline.ScenePreview.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="Meta.XR.Editor.Settings">
@@ -1827,6 +1864,10 @@
     </Reference>
     <Reference Include="Unity.XR.OpenXR.Features.RuntimeDebugger.Editor">
       <HintPath>Library\ScriptAssemblies\Unity.XR.OpenXR.Features.RuntimeDebugger.Editor.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Unity.Pipeline.Attributes">
+      <HintPath>Library\ScriptAssemblies\Unity.Pipeline.Attributes.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="Meta.XR.Guides.Editor">

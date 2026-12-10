@@ -8,32 +8,32 @@ ModelImporter:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: FBodyparts
-    second: {fileID: 1314346897045914902, guid: 96f4b799369bd574b93ae1b15eaac9ae, type: 3}
+    second: {fileID: 2100000, guid: 7e6f63616eb31924da6456ab52ec30c3, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: FHead
-    second: {fileID: 3533361308445688723, guid: 96f4b799369bd574b93ae1b15eaac9ae, type: 3}
+    second: {fileID: 2100000, guid: 7f3e90b5c1ec7da4c9ab76837bdbcfd2, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: FLightup
-    second: {fileID: 3987023120681155180, guid: 96f4b799369bd574b93ae1b15eaac9ae, type: 3}
+    second: {fileID: 2100000, guid: 0ffe6dd7b077ddc48b50977bc5ba588b, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: FOther
-    second: {fileID: 1321536086165176728, guid: 96f4b799369bd574b93ae1b15eaac9ae, type: 3}
+    second: {fileID: 2100000, guid: 5fbd9940f29a80b40af7093d12082d9d, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: FSkeleton
-    second: {fileID: 7334844542224723410, guid: 96f4b799369bd574b93ae1b15eaac9ae, type: 3}
+    second: {fileID: 2100000, guid: dfbaed0c8ba923749a39a51f04ee06d2, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: FTorso
-    second: {fileID: -4083060472872842070, guid: 96f4b799369bd574b93ae1b15eaac9ae, type: 3}
+    second: {fileID: 2100000, guid: 2fdecafd72721b44c9fb7c6052106a71, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

@@ -43,7 +43,7 @@
     <UnityVersion>6000.3.24f1</UnityVersion>
   </PropertyGroup>
   <ItemGroup>
-    <Analyzer Include="C:\Users\user\.vscode\extensions\visualstudiotoolsforunity.vstuc-1.3.2\Analyzers\Microsoft.Unity.Analyzers.dll" />
+    <Analyzer Include="C:\Program Files\Microsoft Visual Studio\18\Community\Common7\IDE\Extensions\Microsoft\Visual Studio Tools for Unity\Analyzers\Microsoft.Unity.Analyzers.dll" />
     <Analyzer Include="C:\Program Files\Unity\Hub\Editor\6000.3.24f1\Editor\Data\Tools\BuildPipeline\Unity.SourceGenerators\Unity.SourceGenerators.dll" />
     <Analyzer Include="C:\Program Files\Unity\Hub\Editor\6000.3.24f1\Editor\Data\Tools\BuildPipeline\Unity.SourceGenerators\Unity.Properties.SourceGenerator.dll" />
     <Analyzer Include="C:\Program Files\Unity\Hub\Editor\6000.3.24f1\Editor\Data\Tools\BuildPipeline\Unity.SourceGenerators\Unity.UIToolkit.SourceGenerator.dll" />
@@ -53,36 +53,36 @@
     <Compile Include="Assets\Photon\Fusion\Runtime\Statistics\Scripts\RadialChart.cs" />
     <Compile Include="Assets\Photon\Fusion\Runtime\FusionBootstrap.cs" />
     <Compile Include="Assets\Photon\Fusion\Runtime\Statistics\Scripts\FusionStatisticsForecastObjectPage.cs" />
-    <Compile Include="Assets\Photon\Fusion\Runtime\Utilities\RunnerVisibility\RunnerLagCompensationGizmos.cs" />
     <Compile Include="Assets\Photon\Fusion\Runtime\Statistics\Scripts\LineChart.cs" />
     <Compile Include="Assets\Photon\Fusion\Runtime\Statistics\Scripts\FusionStatisticsNetworkPage.cs" />
     <Compile Include="Assets\Photon\Fusion\Runtime\NetworkCharacterController.cs" />
-    <Compile Include="Assets\Photon\Fusion\Runtime\Statistics\Scripts\FusionBehaviourStatisticsPage.cs" />
     <Compile Include="Assets\Photon\Fusion\Runtime\Utilities\RunnerVisibility\RunnerEnableVisibility.cs" />
-    <Compile Include="Assets\Photon\Fusion\Runtime\Statistics\Scripts\FusionStatisticsNetworkObjectStats.cs" />
     <Compile Include="Assets\Photon\Fusion\Runtime\Fusion.Unity.AssemblyAttributes.cs" />
-    <Compile Include="Assets\Photon\Fusion\Runtime\FusionBootstrapDebugGUI.cs" />
     <Compile Include="Assets\Photon\Fusion\Runtime\FusionBasicBillboard.cs" />
-    <Compile Include="Assets\Photon\Fusion\Runtime\Statistics\Scripts\LagCompensationStatisticsPage.cs" />
-    <Compile Include="Assets\Photon\Fusion\Runtime\Utilities\RunnerVisibility\RunnerVisibilityLinksRoot.cs" />
-    <Compile Include="Assets\Photon\Fusion\Runtime\Statistics\Scripts\FusionStatisticsSimulationPage.cs" />
     <Compile Include="Assets\Photon\Fusion\Runtime\Statistics\Scripts\FusionStatisticsForecastObjectStats.cs" />
-    <Compile Include="Assets\Photon\Fusion\Runtime\NetworkObjectProviderDefault.cs" />
-    <Compile Include="Assets\Photon\Fusion\Runtime\Utilities\RunnerVisibility\RunnerAOIGizmos.cs" />
     <Compile Include="Assets\Photon\Fusion\Runtime\Statistics\Scripts\FusionStatisticsNetworkObjectPage.cs" />
-    <Compile Include="Assets\Photon\Fusion\Runtime\Utilities\RunnerVisibility\EnableOnSingleRunner.cs" />
-    <Compile Include="Assets\Photon\Fusion\Runtime\Utilities\RunnerVisibility\RunnerVisibilityLink.cs" />
     <Compile Include="Assets\Photon\Fusion\Runtime\Statistics\Scripts\FusionBehaviourStats.cs" />
     <Compile Include="Assets\Photon\Fusion\Runtime\FusionMenuSceneInfo.cs" />
-    <Compile Include="Assets\Photon\Fusion\Runtime\Statistics\Scripts\MultipleOptionsPanel.cs" />
-    <Compile Include="Assets\Photon\Fusion\Runtime\FusionAddressablePrefabsPreloader.cs" />
     <Compile Include="Assets\Photon\Fusion\Runtime\Fusion.Unity.cs" />
-    <Compile Include="Assets\Photon\Fusion\Runtime\Statistics\Scripts\FusionStatistics.cs" />
     <Compile Include="Assets\Photon\Fusion\Runtime\Statistics\Scripts\MultilineGraph.cs" />
     <Compile Include="Assets\Photon\Fusion\Runtime\NetworkSceneManagerDefault.cs" />
     <Compile Include="Assets\Photon\Fusion\Runtime\Statistics\Scripts\TimeStatisticsPage.cs" />
     <Compile Include="Assets\Photon\Fusion\Runtime\Statistics\Scripts\MultilineGraphLegendItem.cs" />
     <Compile Include="Assets\Photon\Fusion\Runtime\Statistics\Scripts\FusionStatisticsRoot.cs" />
+    <Compile Include="Assets\Photon\Fusion\Runtime\Utilities\RunnerVisibility\RunnerLagCompensationGizmos.cs" />
+    <Compile Include="Assets\Photon\Fusion\Runtime\Statistics\Scripts\FusionBehaviourStatisticsPage.cs" />
+    <Compile Include="Assets\Photon\Fusion\Runtime\Statistics\Scripts\FusionStatisticsNetworkObjectStats.cs" />
+    <Compile Include="Assets\Photon\Fusion\Runtime\FusionBootstrapDebugGUI.cs" />
+    <Compile Include="Assets\Photon\Fusion\Runtime\Statistics\Scripts\LagCompensationStatisticsPage.cs" />
+    <Compile Include="Assets\Photon\Fusion\Runtime\Utilities\RunnerVisibility\RunnerVisibilityLinksRoot.cs" />
+    <Compile Include="Assets\Photon\Fusion\Runtime\Statistics\Scripts\FusionStatisticsSimulationPage.cs" />
+    <Compile Include="Assets\Photon\Fusion\Runtime\NetworkObjectProviderDefault.cs" />
+    <Compile Include="Assets\Photon\Fusion\Runtime\Utilities\RunnerVisibility\RunnerAOIGizmos.cs" />
+    <Compile Include="Assets\Photon\Fusion\Runtime\Utilities\RunnerVisibility\EnableOnSingleRunner.cs" />
+    <Compile Include="Assets\Photon\Fusion\Runtime\Utilities\RunnerVisibility\RunnerVisibilityLink.cs" />
+    <Compile Include="Assets\Photon\Fusion\Runtime\Statistics\Scripts\MultipleOptionsPanel.cs" />
+    <Compile Include="Assets\Photon\Fusion\Runtime\FusionAddressablePrefabsPreloader.cs" />
+    <Compile Include="Assets\Photon\Fusion\Runtime\Statistics\Scripts\FusionStatistics.cs" />
     <Compile Include="Assets\Photon\Fusion\Runtime\Statistics\Scripts\FusionStatisticsConfig.cs" />
   </ItemGroup>
   <ItemGroup>
@@ -697,6 +697,10 @@
       <HintPath>Library\PackageCache\com.unity.collab-proxy@4628d2ba6ea4\Lib\Editor\TextMateSharp\Onigwrap\OnigwrapPlastic.dll</HintPath>
       <Private>False</Private>
     </Reference>
+    <Reference Include="UnityPipeline.Microsoft.CodeAnalysis.CSharp">
+      <HintPath>Library\PackageCache\com.unity.pipeline@c0af79690db1\Runtime\Plugins\CodeAnalysis\UnityPipeline.Microsoft.CodeAnalysis.CSharp.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
     <Reference Include="Unity.Plastic.Newtonsoft.Json">
       <HintPath>Library\PackageCache\com.unity.collab-proxy@4628d2ba6ea4\Lib\Editor\Unity.Plastic.Newtonsoft.Json.dll</HintPath>
       <Private>False</Private>
@@ -717,6 +721,14 @@
       <HintPath>Library\PackageCache\com.unity.visualscripting@4edfcc09512f\Runtime\VisualScripting.Flow\Dependencies\NCalc\Unity.VisualScripting.Antlr3.Runtime.dll</HintPath>
       <Private>False</Private>
     </Reference>
+    <Reference Include="UnityPipeline.System.Runtime.CompilerServices.Unsafe">
+      <HintPath>Library\PackageCache\com.unity.pipeline@c0af79690db1\Runtime\Plugins\CodeAnalysis\UnityPipeline.System.Runtime.CompilerServices.Unsafe.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityPipeline.System.Collections.Immutable">
+      <HintPath>Library\PackageCache\com.unity.pipeline@c0af79690db1\Runtime\Plugins\CodeAnalysis\UnityPipeline.System.Collections.Immutable.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
     <Reference Include="Newtonsoft.Json">
       <HintPath>Library\PackageCache\com.unity.nuget.newtonsoft-json@4dfd81071c64\Runtime\Newtonsoft.Json.dll</HintPath>
       <Private>False</Private>
@@ -731,6 +743,14 @@
     </Reference>
     <Reference Include="Fusion.Realtime">
       <HintPath>Assets\Photon\Fusion\Assemblies\Fusion.Realtime.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityPipeline.System.Reflection.Metadata">
+      <HintPath>Library\PackageCache\com.unity.pipeline@c0af79690db1\Runtime\Plugins\CodeAnalysis\UnityPipeline.System.Reflection.Metadata.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityPipeline.Microsoft.CodeAnalysis">
+      <HintPath>Library\PackageCache\com.unity.pipeline@c0af79690db1\Runtime\Plugins\CodeAnalysis\UnityPipeline.Microsoft.CodeAnalysis.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="Unity.Android.Types">

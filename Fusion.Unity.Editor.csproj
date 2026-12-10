@@ -43,27 +43,27 @@
     <UnityVersion>6000.3.24f1</UnityVersion>
   </PropertyGroup>
   <ItemGroup>
-    <Analyzer Include="C:\Users\user\.vscode\extensions\visualstudiotoolsforunity.vstuc-1.3.2\Analyzers\Microsoft.Unity.Analyzers.dll" />
+    <Analyzer Include="C:\Program Files\Microsoft Visual Studio\18\Community\Common7\IDE\Extensions\Microsoft\Visual Studio Tools for Unity\Analyzers\Microsoft.Unity.Analyzers.dll" />
     <Analyzer Include="C:\Program Files\Unity\Hub\Editor\6000.3.24f1\Editor\Data\Tools\BuildPipeline\Unity.SourceGenerators\Unity.SourceGenerators.dll" />
     <Analyzer Include="C:\Program Files\Unity\Hub\Editor\6000.3.24f1\Editor\Data\Tools\BuildPipeline\Unity.SourceGenerators\Unity.Properties.SourceGenerator.dll" />
     <Analyzer Include="C:\Program Files\Unity\Hub\Editor\6000.3.24f1\Editor\Data\Tools\BuildPipeline\Unity.SourceGenerators\Unity.UIToolkit.SourceGenerator.dll" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Assets\Photon\Fusion\Editor\FusionEditorAssetLibrary.cs" />
+    <Compile Include="Assets\Photon\Fusion\Editor\Fusion.Unity.Editor.AssemblyAttributes.cs" />
+    <Compile Include="Assets\Photon\Fusion\Editor\NetworkPrefabsInspector.cs" />
+    <Compile Include="Assets\Photon\Fusion\Editor\FusionWeaverTriggerImporter.cs" />
+    <Compile Include="Assets\Photon\Fusion\Editor\FusionEditorHubWindowSdk.cs" />
+    <Compile Include="Assets\Photon\Fusion\Editor\NetworkProjectConfigImporter.cs" />
     <Compile Include="Assets\Photon\Fusion\Editor\FusionEditorSkin.cs" />
     <Compile Include="Assets\Photon\Fusion\Editor\FusionRunnerVisibilityControlsWindow.cs" />
     <Compile Include="Assets\Photon\Fusion\Editor\FusionHubWindow.cs" />
-    <Compile Include="Assets\Photon\Fusion\Editor\FusionEditorAssetLibrary.cs" />
     <Compile Include="Assets\Photon\Fusion\Editor\NetworkProjectConfigImporterEditor.cs" />
     <Compile Include="Assets\Photon\Fusion\Editor\FusionEditorHubModeSelectionWindow.cs" />
-    <Compile Include="Assets\Photon\Fusion\Editor\Fusion.Unity.Editor.AssemblyAttributes.cs" />
-    <Compile Include="Assets\Photon\Fusion\Editor\NetworkPrefabsInspector.cs" />
     <Compile Include="Assets\Photon\Fusion\Editor\FusionEditorHubPageSO.cs" />
     <Compile Include="Assets\Photon\Fusion\Editor\Fusion.Unity.Editor.cs" />
     <Compile Include="Assets\Photon\Fusion\Editor\FusionEditorHubWindow.cs" />
-    <Compile Include="Assets\Photon\Fusion\Editor\FusionWeaverTriggerImporter.cs" />
     <Compile Include="Assets\Photon\Fusion\Editor\FusionPluginProjectSettings.cs" />
-    <Compile Include="Assets\Photon\Fusion\Editor\FusionEditorHubWindowSdk.cs" />
-    <Compile Include="Assets\Photon\Fusion\Editor\NetworkProjectConfigImporter.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Assets\Photon\Fusion\Editor\EditorResources\Fusion.Unity.xml" />
