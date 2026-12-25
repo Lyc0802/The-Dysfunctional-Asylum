@@ -16,7 +16,11 @@ public class RunnerPeerSettings : MonoBehaviour
 
     void Update()
     {
-        mouseDelta += Mouse.current.delta.ReadValue();;
+        var mouse = Mouse.current;
+        if (Device == DeviceType.PC && mouse != null && Cursor.lockState == CursorLockMode.Locked)
+            mouseDelta += mouse.delta.ReadValue();
+        else
+            mouseDelta = Vector2.zero;
     }
     public void Initialize(DeviceType device, string playerName)
     {
@@ -57,7 +61,7 @@ public class RunnerPeerSettings : MonoBehaviour
         if (Keyboard.current.dKey.isPressed) data.Move.x += 1;
 
         data.Move = data.Move.normalized;
-        data.Look = mouseDelta;
+        data.Look = Cursor.lockState == CursorLockMode.Locked ? mouseDelta : Vector2.zero;
         mouseDelta = Vector2.zero;
 
         // 指揮官地圖技能開啟中：不能移動也不能轉視角

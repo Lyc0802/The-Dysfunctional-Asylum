@@ -38,6 +38,12 @@ public class MonsterCursorLock : MonoBehaviour
             return;
         }
 
+        if (!Application.isFocused)
+        {
+            Release();
+            return;
+        }
+
         // 選角面板開著：放開滑鼠讓玩家點按鈕
         if (IsCharacterPanelOpen())
         {
@@ -93,8 +99,11 @@ public class MonsterCursorLock : MonoBehaviour
 
         if (!runner.TryGetPlayerObject(runner.LocalPlayer, out NetworkObject obj) || obj == null) return false;
         if (!obj.TryGetComponent(out PlayerInfo info)) return false;
+        if (info.Object == null || !info.Object.IsValid || !info.HasInputAuthority) return false;
 
-        return info.character == PCPlayerCharacter.Commander ||
+        // Unknown uses Freddy movement until a character is selected (PlayerInfo.UpdatePC).
+        return info.character == PCPlayerCharacter.Unknown ||
+               info.character == PCPlayerCharacter.Commander ||
                info.character == PCPlayerCharacter.Glitch ||
                info.character == PCPlayerCharacter.Freddy;
     }

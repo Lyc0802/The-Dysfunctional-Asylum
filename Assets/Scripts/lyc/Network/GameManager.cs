@@ -136,6 +136,22 @@ public class GameManager : NetworkBehaviour
 
     public void StartGame()
     {
+        if (Object == null || !Object.IsValid) return;
+        if (HasStateAuthority) StartRound();
+        else RPC_RequestStartGame();
+    }
+
+    [Rpc(RpcSources.All, RpcTargets.StateAuthority, HostMode = RpcHostMode.SourceIsHostPlayer)]
+    private void RPC_RequestStartGame(RpcInfo info = default)
+    {
+        if (info.Source == PlayerRef.None || !Runner.TryGetPlayerObject(info.Source, out var player) ||
+            player == null || !player.IsValid || player.InputAuthority != info.Source ||
+            player.GetComponent<PlayerInfo>() == null) return;
+        StartRound();
+    }
+
+    private void StartRound()
+    {
         if (!HasStateAuthority || State != GameState.Lobby) return;
 
         ResetBearTrapsForRound();
